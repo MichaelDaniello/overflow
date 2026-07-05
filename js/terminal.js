@@ -332,8 +332,8 @@
         '',
         '  <span class="highlight">darkfort</span>    Boot DARK FORT // a Mörk Borg dungeon crawl',
         '              <span class="dim">aliases: game, play</span>',
-        '  <span class="highlight">blacklog</span>    Boot BLACK LOG // solo pirate-horror campaign cockpit',
-        '              <span class="dim">alias: log</span>',
+        '  <span class="highlight">pirate</span>      Boot BLACK LOG // solo pirate-horror campaign cockpit',
+        '              <span class="dim">aliases: blacklog, log</span>',
         '',
         '  <span class="highlight">─── FILESYSTEM ───</span>',
         '',
@@ -464,6 +464,7 @@
       },
     },
     log: { hidden: true, desc: 'alias: blacklog', run: (a) => COMMANDS.blacklog.run(a) },
+    pirate: { desc: 'Boot BLACK LOG // solo pirate-horror campaign cockpit', run: (a) => COMMANDS.blacklog.run(a) },
 
     pwd: {
       desc: 'Print working directory',
