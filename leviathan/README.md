@@ -4,10 +4,28 @@ A coastal RPG of lanterns, steam, and something old stirring beyond the
 breakwater. Start in Gulvane Harbor, crew up, sail the Gullwing between
 shores, and listen to what the deep is saying back.
 
-Exported from the Muse artifact build (`leviathan-coastal-town`, v42) for
+Exported from the Muse artifact build (`leviathan-coastal-town`, Sothmere HD) for
 PC playtesting inside [overflow](https://github.com/MichaelDaniello/overflow).
 Game behavior is identical to the artifact; the only additions are the
 standalone layer described below.
+
+Sothmere Isle and the Drowned Undercroft are HD in this build: painted
+standing stones and flooded arch, Brine Wraith sprite sheet, flooded
+flagstone undercroft with a spiral sanctum medallion, and state sprites
+for the Tide Orb reliquary and Brass Heart (670 KB of art, lazy-loaded
+on approach). Gulvane HD, all shores, saves and systems unchanged.
+
+Sothmere Isle and the Drowned Undercroft are HD in this build: painted
+standing stones and flooded arch, Brine Wraith sprite sheet, flooded
+flagstone undercroft with a spiral sanctum medallion, and state sprites
+for the Tide Orb reliquary and Brass Heart (670 KB of art, lazy-loaded
+on approach). Gulvane HD, all shores, saves and systems unchanged.
+
+Sothmere Isle and the Drowned Undercroft are HD in this build: painted
+standing stones and flooded arch, Brine Wraith sprite sheet, flooded
+flagstone undercroft with a spiral sanctum medallion, and state sprites
+for the Tide Orb reliquary and Brass Heart (670 KB of art, lazy-loaded
+on approach). Gulvane HD, all shores, saves and systems unchanged.
 
 ## Run it
 
