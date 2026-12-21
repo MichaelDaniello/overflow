@@ -4,7 +4,7 @@ A coastal RPG of lanterns, steam, and something old stirring beyond the
 breakwater. Start in Gulvane Harbor, crew up, sail the Gullwing between
 shores, and listen to what the deep is saying back.
 
-Exported from the Muse artifact build (`leviathan-coastal-town`, Sothmere HD) for
+Exported from the Muse artifact build (`leviathan-coastal-town`, Lantern Rock biome) for
 PC playtesting inside [overflow](https://github.com/MichaelDaniello/overflow).
 Game behavior is identical to the artifact; the only additions are the
 standalone layer described below.
@@ -15,17 +15,15 @@ flagstone undercroft with a spiral sanctum medallion, and state sprites
 for the Tide Orb reliquary and Brass Heart (670 KB of art, lazy-loaded
 on approach). Gulvane HD, all shores, saves and systems unchanged.
 
-Sothmere Isle and the Drowned Undercroft are HD in this build: painted
-standing stones and flooded arch, Brine Wraith sprite sheet, flooded
-flagstone undercroft with a spiral sanctum medallion, and state sprites
-for the Tide Orb reliquary and Brass Heart (670 KB of art, lazy-loaded
-on approach). Gulvane HD, all shores, saves and systems unchanged.
-
-Sothmere Isle and the Drowned Undercroft are HD in this build: painted
-standing stones and flooded arch, Brine Wraith sprite sheet, flooded
-flagstone undercroft with a spiral sanctum medallion, and state sprites
-for the Tide Orb reliquary and Brass Heart (670 KB of art, lazy-loaded
-on approach). Gulvane HD, all shores, saves and systems unchanged.
+Lantern Rock is a full biome in this build, not just a reskin: an
+expanded lighthouse islet overworld (dock, tide pools, rocky shore
+paths, fishing pier, beam sweep), Maren Quill's enterable keeper's
+cottage and chart room, a tide cave system beneath the rock (chambers,
+treasure, Tideclamps and wraiths, a lore tablet, and a keeper's-ladder
+shortcut back to the yard), and a climbable lighthouse tower with
+landings, sea windows, and the lamp room. Frost Orb state sprite,
+Maren's recruitment, and the storm-lantern gate are unchanged
+(661 KB of new art, lazy-loaded on approach).
 
 ## Run it
 

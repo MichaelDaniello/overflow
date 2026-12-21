@@ -29,7 +29,9 @@
     "assets/tideclamp-hd.webp": "js/assets/tideclamp-hd.js",
     "assets/undercroft-ground-hd.webp": "js/assets/undercroft-ground-hd.js",
     "assets/wren-hd.webp": "js/assets/wren-hd.js",
-    "assets/wren-walk-hd.webp": "js/assets/wren-walk-hd.js"
+    "assets/wren-walk-hd.webp": "js/assets/wren-walk-hd.js",
+    "assets/lantern-props-hd.webp": "js/assets/lantern-props-hd.js",
+    "assets/lantern-chartroom-hd.webp": "js/assets/lantern-chartroom-hd.js"
   };
 
   var pending = {}; // path -> [callbacks]
