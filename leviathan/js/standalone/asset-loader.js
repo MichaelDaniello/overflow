@@ -24,9 +24,14 @@
     "assets/gulvane-npcs-b-hd.webp": "js/assets/gulvane-npcs-b-hd.js",
     "assets/gulvane-plaza-hd.webp": "js/assets/gulvane-plaza-hd.js",
     "assets/gulvane-props-hd.webp": "js/assets/gulvane-props-hd.js",
+    "assets/brine-wraith-hd.webp": "js/assets/brine-wraith-hd.js",
+    "assets/sothmere-props-hd.webp": "js/assets/sothmere-props-hd.js",
     "assets/tideclamp-hd.webp": "js/assets/tideclamp-hd.js",
+    "assets/undercroft-ground-hd.webp": "js/assets/undercroft-ground-hd.js",
     "assets/wren-hd.webp": "js/assets/wren-hd.js",
-    "assets/wren-walk-hd.webp": "js/assets/wren-walk-hd.js"
+    "assets/wren-walk-hd.webp": "js/assets/wren-walk-hd.js",
+    "assets/lantern-props-hd.webp": "js/assets/lantern-props-hd.js",
+    "assets/lantern-chartroom-hd.webp": "js/assets/lantern-chartroom-hd.js"
   };
 
   var pending = {}; // path -> [callbacks]
