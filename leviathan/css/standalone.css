@@ -1,0 +1,6 @@
+/* Leviathan standalone (PC / overflow) tweaks.
+   The game stylesheet (game.css) already pins #game/canvas to the full
+   window; this only makes that robust in a desktop browser tab. */
+html, body { height: 100dvh; }
+#game { width: 100dvw; height: 100dvh; }
+#cv { outline: none; }
