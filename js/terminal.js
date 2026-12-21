@@ -334,6 +334,8 @@
         '              <span class="dim">aliases: game, play</span>',
         '  <span class="highlight">pirate</span>      Boot BLACK LOG // solo pirate-horror campaign cockpit',
         '              <span class="dim">aliases: blacklog, log</span>',
+        '  <span class="highlight">leviathan</span>   Boot LEVIATHAN // coastal RPG of the listening deep',
+        '              <span class="dim">aliases: lev, gulvane</span>',
         '',
         '  <span class="highlight">─── FILESYSTEM ───</span>',
         '',
@@ -465,6 +467,26 @@
     },
     log: { hidden: true, desc: 'alias: blacklog', run: (a) => COMMANDS.blacklog.run(a) },
     pirate: { desc: 'Boot BLACK LOG // solo pirate-horror campaign cockpit', run: (a) => COMMANDS.blacklog.run(a) },
+
+    leviathan: {
+      desc: 'Boot LEVIATHAN // coastal RPG of the listening deep',
+      run: () => {
+        setTimeout(() => { window.location.href = 'leviathan/index.html'; }, 900);
+        return [
+          '',
+          '  <span class="magenta">─── LOADING CARTRIDGE: LEVIATHAN.rom ───</span>',
+          '',
+          '  <span class="dim">charting Gulvane Harbor................</span> <span class="success">OK</span>',
+          '  <span class="dim">waking the Gullwing...................</span> <span class="success">OK</span>',
+          '  <span class="dim">listening to the deep.................</span> <span class="success">OK</span>',
+          '',
+          '  <span class="highlight">THE TIDE KEEPS ITS SECRETS.</span> Fair winds, captain...',
+          '',
+        ];
+      },
+    },
+    lev: { hidden: true, desc: 'alias: leviathan', run: (a) => COMMANDS.leviathan.run(a) },
+    gulvane: { hidden: true, desc: 'alias: leviathan', run: (a) => COMMANDS.leviathan.run(a) },
 
     pwd: {
       desc: 'Print working directory',

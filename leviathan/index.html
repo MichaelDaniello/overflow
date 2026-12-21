@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Leviathan — a coastal RPG of lanterns, steam, and something old stirring beyond the breakwater.">
+<link rel="icon" href="data:,">
+<title>Leviathan — Gulvane Harbor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/standalone.css">
+</head>
+<body>
+<div id="game"><canvas id="cv"></canvas></div>
+<div id="err"></div>
+
+<template id="hudTpl"><div id="hud">
+  <div id="status" class="panel">
+    <div class="name"><span>ADVENTURER</span><span id="lvLabel">Lv 1</span></div>
+    <div class="bar"><i id="hpfill" style="width:100%"></i><b id="hptext">HP 42 / 42</b></div>
+    <div class="bar"><i id="mpfill" style="width:100%"></i><b id="mptext">MP 14 / 14</b></div>
+    <div id="goldrow"><span id="goldLabel">◆ 85 gold</span><span class="xp" id="xpLabel">XP 0 / 30</span></div>
+  </div>
+  <div id="objective">Explore <b>Gulvane Harbor</b>, visit the shops, then take the south path to the <b>beach</b> — mind the Tideclamps.</div>
+  <div id="topright">
+    <div id="location" class="panel">Gulvane Plaza</div>
+    <div id="topbtns">
+      <button class="hudbtn" id="muteBtn" aria-label="Sound settings" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15z"/></svg></button>
+      <button class="hudbtn" id="menuBtn"><svg viewBox="0 0 24 24"><path d="M4 5h16v2.4H4zM4 10.8h16v2.4H4zM4 16.6h16V19H4z"/></svg>MENU</button>
+    </div>
+  </div>
+  <div id="volPanel" class="panel" role="group" aria-label="Sound settings">
+    <h3>SOUND</h3>
+    <label class="volRow"><span>Music</span><input id="musicVol" type="range" min="0" max="100" step="1" value="45" aria-label="Music volume"><output id="musicVolOut">45%</output></label>
+    <label class="volRow"><span>Effects</span><input id="sfxVol" type="range" min="0" max="100" step="1" value="85" aria-label="Sound effects volume"><output id="sfxVolOut">85%</output></label>
+    <button id="muteToggle" type="button">MUTE ALL</button>
+  </div>
+  <div id="toast" class="panel"></div>
+  <div id="prompt" class="panel"></div>
+  <div id="joy"><div id="joyKnob"></div></div>
+  <div id="actions">
+    <button class="actbtn" id="castBtn" disabled><svg viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg><span id="castLabel">CAST</span><span class="sub" id="castSub">no spell yet</span></button>
+    <button class="actbtn" id="atkBtn"><svg viewBox="0 0 24 24"><path d="M20.7 3.3a1 1 0 0 0-1.4 0L8 14.6V11H5v3H2v2h3v3h2v-3h3.6v-3h3.6L20.7 7.5a1 1 0 0 0 0-1.4L19 4.4l1.7-1.1z" transform="rotate(8 12 12)"/></svg>ATTACK<span class="sub">F</span></button>
+    <button class="actbtn" id="useBtn"><svg viewBox="0 0 24 24"><path d="M11 3h2v3.2c2.4.8 4 2.9 4 5.8 0 3.6-2.2 6-5 6s-5-2.4-5-6c0-2.9 1.6-5 4-5.8V3zm1 17.5c2.8 0 5-2 5-5 0-1-.3-1.9-.8-2.7H7.8c-.5.8-.8 1.7-.8 2.7 0 3 2.2 5 5 5z" transform="translate(0 1)"/></svg>POTION<span class="sub" id="potionCount">× 2 · Q</span></button>
+    <button class="actbtn" id="talkBtn"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/></svg><span id="talkLabel">TALK</span><span class="sub">E</span></button>
+  </div>
+  <div id="keysHint">WASD / arrows move · click to walk · E talk / use · F attack · R cast · Q potion · M menu · Shift run</div>
+</div></template>
+
+<div id="start">
+  <div id="title">
+    <div class="over">The world of</div>
+    <h1>LEVIATHAN</h1>
+    <div class="sub">— Gulvane Harbor, where the tide keeps its secrets —</div>
+  </div>
+  <div id="startCard" class="panel">
+    <p>A sunny harbor town of lanterns, steam, and something old stirring beyond the breakwater. No chosen one — just a crew, a ship with debts, and a deep that has started listening back. Explore, talk, choose, fight what crawls from the tide, and gear up.</p>
+    <div class="controls">Move: WASD / joystick / click &nbsp;·&nbsp; E talk &amp; enter the inn &nbsp;·&nbsp; F attack &nbsp;·&nbsp; M menu &amp; inventory</div>
+    <button id="beginBtn">BEGIN EXPLORING</button>
+  </div>
+</div>
+
+<div id="dialogue" class="panel">
+  <div id="dlgName"></div>
+  <div id="dlgText"></div>
+  <button id="dlgNext">NEXT ▸</button>
+</div>
+
+<div class="overlay" id="menuOverlay">
+  <div class="sheet panel">
+    <div class="head"><h2>ADVENTURER</h2><span id="menuGold"></span><button class="closeBtn" data-close="menuOverlay">CLOSE ✕</button></div>
+    <div class="tabs">
+      <button class="tab on" data-tab="status">STATUS</button>
+      <button class="tab" data-tab="items">ITEMS</button>
+      <button class="tab" data-tab="gear">GEAR</button>
+      <button class="tab" data-tab="orbs">ORBS</button>
+      <button class="tab" data-tab="crew">CREW &amp; SHIP</button>
+    </div>
+    <div id="tabBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="shopOverlay">
+  <div class="sheet panel">
+    <div class="head"><h2 id="shopTitle">SHOP</h2><span id="shopGold"></span><button class="closeBtn" data-close="shopOverlay">LEAVE ✕</button></div>
+    <p id="shopGreet"></p>
+    <div id="shopBody"></div>
+  </div>
+</div>
+
+<div id="fade"></div>
+<script src="js/standalone/asset-loader.js"></script>
+<script src="js/game/000-error-handler.js"></script>
+<script src="js/game/001-core-gulvane-harbor.js"></script>
+<script src="js/game/002-world-layout.js"></script>
+<script src="js/game/003-game-state.js"></script>
+<script src="js/game/004-canvas-camera.js"></script>
+<script src="js/game/005-sprites.js"></script>
+<script src="js/game/006-buildings.js"></script>
+<script src="js/game/007-scene-render.js"></script>
+<script src="js/game/008-hud-toast-dialogue.js"></script>
+<script src="js/game/009-interaction.js"></script>
+<script src="js/game/010-entity-updates.js"></script>
+<script src="js/game/011-wick-expansion-deeper-dialogue-choices-quests.js"></script>
+<script src="js/game/012-wick-expansion-iii-frostmere-reach-the-fourth.js"></script>
+<script src="js/game/013-wick-expansion-iii-continued-crew-chart-and-the.js"></script>
+<script src="js/game/014-wick-expansion-iii-continued-day-night-ships-at.js"></script>
+<script src="js/game/015-wick-expansion-iii-frost-on-the-foe-sprites.js"></script>
+<script src="js/game/016-wick-expansion-iv-cindermere-coast-crew-combos.js"></script>
+<script src="js/game/017-wick-expansion-iv-continued-cindermere-coast.js"></script>
+<script src="js/game/018-wick-expansion-iv-continued-combos-fishing.js"></script>
+<script src="js/game/019-wick-expansion-v-the-tempest-reach-galehaven.js"></script>
+<script src="js/game/020-wick-expansion-v-continued-storm-combat.js"></script>
+<script src="js/game/021-wick-expansion-v-continued-galehaven-dialogue.js"></script>
+<script src="js/game/022-wick-expansion-vi-castle-vaelmere-the-seventh.js"></script>
+<script src="js/game/023-wick-expansion-vi-continued-court-combat-the.js"></script>
+<script src="js/game/024-wick-expansion-vi-continued-vaelmere-dialogue.js"></script>
+<script src="js/game/025-wick-expansion-vii-port-serein-on-the-saltglass.js"></script>
+<script src="js/game/026-wick-expansion-vii-continued-saltglass-below.js"></script>
+<script src="js/game/027-wick-expansion-vii-continued-serein-dialogue.js"></script>
+<script src="js/game/028-wick-expansion-viii-aurelith-the-listening-above.js"></script>
+<script src="js/game/029-wick-expansion-viii-continued-belfry-combat.js"></script>
+<script src="js/game/030-wick-expansion-viii-continued-aurelith-dialogue.js"></script>
+<script src="js/game/031-wick-expansion-ix-the-second-listening-new-game.js"></script>
+<script src="js/game/032-wick-expansion-ix-continued-odessa-dialogue.js"></script>
+<script src="js/game/033-uncharted-shores-verse-shores-are-not-on-the.js"></script>
+<script src="js/game/034-shorepre-vesperine.js"></script>
+<script src="js/game/035-wick-expansion-x-vesperine-the-listening-between.js"></script>
+<script src="js/game/036-wick-expansion-x-continued-vespers-combat.js"></script>
+<script src="js/game/037-wick-expansion-x-continued-vesperine-dialogue.js"></script>
+<script src="js/game/038-shorepost-vesperine.js"></script>
+<script src="js/game/039-shorepre-marginalia.js"></script>
+<script src="js/game/040-wick-expansion-xi-marginalia-the-annotated-shore.js"></script>
+<script src="js/game/041-wick-expansion-xi-continued-vault-combat-crew.js"></script>
+<script src="js/game/042-wick-expansion-xi-continued-marginalia-dialogue.js"></script>
+<script src="js/game/043-shorepost-marginalia.js"></script>
+<script src="js/game/044-shorepre-errata.js"></script>
+<script src="js/game/045-wick-expansion-xii-errata-the-shore-of.js"></script>
+<script src="js/game/046-wick-expansion-xii-continued-deep-combat-crew.js"></script>
+<script src="js/game/047-wick-expansion-xii-continued-errata-dialogue.js"></script>
+<script src="js/game/048-shorepost-errata.js"></script>
+<script src="js/game/049-shorepre-remainder.js"></script>
+<script src="js/game/050-wick-expansion-xiii-remainder-the.js"></script>
+<script src="js/game/051-wick-expansion-xiii-continued-deep-combat-crew.js"></script>
+<script src="js/game/052-wick-expansion-xiii-continued-remainder.js"></script>
+<script src="js/game/053-shorepost-remainder.js"></script>
+<script src="js/game/054-shorepre-bloomfall.js"></script>
+<script src="js/game/055-wick-expansion-xiv-bloomfall-the-growing.js"></script>
+<script src="js/game/056-wick-expansion-xiv-continued-deep-combat-crew.js"></script>
+<script src="js/game/057-wick-expansion-xiv-continued-bloomfall-dialogue.js"></script>
+<script src="js/game/058-shorepost-bloomfall.js"></script>
+<script src="js/game/059-shorepre-tendermere.js"></script>
+<script src="js/game/060-wick-expansion-xv-tendermere-the-tended.js"></script>
+<script src="js/game/061-wick-expansion-xv-continued-deep-combat-crew.js"></script>
+<script src="js/game/062-wick-expansion-xv-continued-tendermere-dialogue.js"></script>
+<script src="js/game/063-shorepost-tendermere.js"></script>
+<script src="js/game/064-shorepre-keptmere.js"></script>
+<script src="js/game/065-wick-expansion-xvi-keptmere-the-kept.js"></script>
+<script src="js/game/066-wick-expansion-xvi-continued-deep-combat-crew.js"></script>
+<script src="js/game/067-wick-expansion-xvi-continued-keptmere-dialogue.js"></script>
+<script src="js/game/068-shorepost-keptmere.js"></script>
+<script src="js/game/069-shorepre-nextmere.js"></script>
+<script src="js/game/070-wick-expansion-xvii-nextmere-the.js"></script>
+<script src="js/game/071-wick-expansion-xvii-continued-deep-combat-crew.js"></script>
+<script src="js/game/072-wick-expansion-xvii-continued-nextmere-dialogue.js"></script>
+<script src="js/game/073-shorepost-nextmere.js"></script>
+<script src="js/game/074-shorepre-aftermere.js"></script>
+<script src="js/game/075-wick-expansion-xviii-aftermere-the.js"></script>
+<script src="js/game/076-wick-expansion-xviii-continued-deep-combat-crew.js"></script>
+<script src="js/game/077-wick-expansion-xviii-continued-aftermere.js"></script>
+<script src="js/game/078-shorepost-aftermere.js"></script>
+<script src="js/game/079-shorepre-latermere.js"></script>
+<script src="js/game/080-wick-expansion-xix-latermere-the.js"></script>
+<script src="js/game/081-wick-expansion-xix-continued-deep-combat-crew.js"></script>
+<script src="js/game/082-wick-expansion-xix-continued-latermere-dialogue.js"></script>
+<script src="js/game/083-shorepost-latermere.js"></script>
+<script src="js/game/084-shorepre-somedaymere.js"></script>
+<script src="js/game/085-wick-expansion-xx-somedaymere-the.js"></script>
+<script src="js/game/086-wick-expansion-xx-continued-deep-combat-crew.js"></script>
+<script src="js/game/087-wick-expansion-xx-continued-somedaymere-dialogue.js"></script>
+<script src="js/game/088-shorepost-somedaymere.js"></script>
+<script src="js/game/089-shorepre-welcomemere.js"></script>
+<script src="js/game/090-wick-expansion-xxi-welcomemere-the.js"></script>
+<script src="js/game/091-wick-expansion-xx-continued-deep-combat-crew.js"></script>
+<script src="js/game/092-wick-expansion-xx-continued-welcomemere-dialogue.js"></script>
+<script src="js/game/093-shorepost-welcomemere.js"></script>
+<script src="js/game/094-shorepre-returnmere.js"></script>
+<script src="js/game/095-wick-expansion-xxii-returnmere-the.js"></script>
+<script src="js/game/096-wick-expansion-xxii-continued-deep-combat-crew.js"></script>
+<script src="js/game/097-wick-expansion-xxii-continued-returnmere.js"></script>
+<script src="js/game/098-shorepost-returnmere.js"></script>
+<script src="js/game/099-shorepre-homemere.js"></script>
+<script src="js/game/100-wick-expansion-xxiii-homemere-the.js"></script>
+<script src="js/game/101-wick-expansion-xxiii-continued-deep-combat-crew.js"></script>
+<script src="js/game/102-wick-expansion-xxiv-continued-homemere-dialogue.js"></script>
+<script src="js/game/103-shorepost-homemere.js"></script>
+<script src="js/game/104-shorepre-windowmere.js"></script>
+<script src="js/game/105-wick-expansion-xxiv-windowmere-the.js"></script>
+<script src="js/game/106-wick-expansion-xxv-continued-deep-combat-crew.js"></script>
+<script src="js/game/107-wick-expansion-xxv-continued-windowmere-dialogue.js"></script>
+<script src="js/game/108-shorepost-windowmere.js"></script>
+<script src="js/game/109-shorepre-kettlemere.js"></script>
+<script src="js/game/110-wick-expansion-xxv-kettlemere-the.js"></script>
+<script src="js/game/111-wick-expansion-xxvi-continued-deep-combat-crew.js"></script>
+<script src="js/game/112-wick-expansion-xxvi-continued-kettlemere.js"></script>
+<script src="js/game/113-shorepost-kettlemere.js"></script>
+<script src="js/game/114-shorepre-tablemere.js"></script>
+<script src="js/game/115-wick-expansion-xxvi-tablemere-the.js"></script>
+<script src="js/game/116-wick-expansion-xxvi-continued-deep-combat-crew.js"></script>
+<script src="js/game/117-wick-expansion-xxvi-continued-tablemere-dialogue.js"></script>
+<script src="js/game/118-shorepost-tablemere.js"></script>
+<script src="js/game/119-shorepre-latchmere.js"></script>
+<script src="js/game/120-wick-expansion-xxvii-latchmere-the.js"></script>
+<script src="js/game/121-wick-expansion-xxvii-continued-deep-combat-crew.js"></script>
+<script src="js/game/122-wick-expansion-xxvii-continued-latchmere.js"></script>
+<script src="js/game/123-shorepost-latchmere.js"></script>
+<script src="js/game/124-shorepre-porchmere.js"></script>
+<script src="js/game/125-wick-expansion-xxviii-porchmere-the.js"></script>
+<script src="js/game/126-wick-expansion-xxviii-continued-deep-combat.js"></script>
+<script src="js/game/127-wick-expansion-xxviii-continued-porchmere.js"></script>
+<script src="js/game/128-shorepost-porchmere.js"></script>
+<script src="js/game/129-shorepre-stepmere.js"></script>
+<script src="js/game/130-wick-expansion-xxix-stepmere-the.js"></script>
+<script src="js/game/131-wick-expansion-xxix-continued-deep-combat-crew.js"></script>
+<script src="js/game/132-wick-expansion-xxix-continued-stepmere-dialogue.js"></script>
+<script src="js/game/133-shorepost-stepmere.js"></script>
+<script src="js/game/134-shorepre-matmere.js"></script>
+<script src="js/game/135-wick-expansion-xxx-matmere-the.js"></script>
+<script src="js/game/136-wick-expansion-xxx-continued-deep-combat-crew.js"></script>
+<script src="js/game/137-wick-expansion-xxx-continued-matmere-dialogue.js"></script>
+<script src="js/game/138-shorepost-matmere.js"></script>
+<script src="js/game/139-shorepre-hookmere.js"></script>
+<script src="js/game/140-wick-expansion-xxxi-hookmere-the.js"></script>
+<script src="js/game/141-wick-expansion-xxxi-continued-deep-combat-crew.js"></script>
+<script src="js/game/142-wick-expansion-xxxi-continued-hookmere-dialogue.js"></script>
+<script src="js/game/143-shorepost-hookmere.js"></script>
+<script src="js/game/144-shorepre-drymere.js"></script>
+<script src="js/game/145-wick-expansion-xxxii-drymere-the.js"></script>
+<script src="js/game/146-wick-expansion-xxxii-continued-deep-combat-crew.js"></script>
+<script src="js/game/147-wick-expansion-xxxii-continued-drymere-dialogue.js"></script>
+<script src="js/game/148-shorepost-drymere.js"></script>
+<script src="js/game/149-shorepre-chairmere.js"></script>
+<script src="js/game/150-wick-expansion-xxxiii-chairmere-the.js"></script>
+<script src="js/game/151-wick-expansion-xxxiii-continued-deep-combat.js"></script>
+<script src="js/game/152-wick-expansion-xxxiii-continued-chairmere.js"></script>
+<script src="js/game/153-shorepost-chairmere.js"></script>
+<script src="js/game/154-shorepre-cupmere.js"></script>
+<script src="js/game/155-wick-expansion-xxxiv-cupmere-the.js"></script>
+<script src="js/game/156-wick-expansion-xxxiv-continued-deep-combat-crew.js"></script>
+<script src="js/game/157-wick-expansion-xxxiv-continued-cupmere-dialogue.js"></script>
+<script src="js/game/158-fix-cycle-save-slots-intro.js"></script>
+<script src="js/game/159-engine-bake-off.js"></script>
+<script src="js/game/160-hd-gulvane-reskin.js"></script>
+<script src="js/game/161-finish-gulvane-reskin.js"></script>
+<script src="js/standalone/pc.js"></script>
+</body>
+</html>
