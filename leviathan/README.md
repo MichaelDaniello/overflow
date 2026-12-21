@@ -4,7 +4,7 @@ A coastal RPG of lanterns, steam, and something old stirring beyond the
 breakwater. Start in Gulvane Harbor, crew up, sail the Gullwing between
 shores, and listen to what the deep is saying back.
 
-Exported from the Muse artifact build (`leviathan-coastal-town`, Lantern Rock biome) for
+Exported from the Muse artifact build (`leviathan-coastal-town`, Vharune biome) for
 PC playtesting inside [overflow](https://github.com/MichaelDaniello/overflow).
 Game behavior is identical to the artifact; the only additions are the
 standalone layer described below.
@@ -24,6 +24,17 @@ shortcut back to the yard), and a climbable lighthouse tower with
 landings, sea windows, and the lamp room. Frost Orb state sprite,
 Maren's recruitment, and the storm-lantern gate are unchanged
 (661 KB of new art, lazy-loaded on approach).
+
+Vharune is a full biome in this build: an expanded bell-foundry village
+(foundry yard with ringing bells and forge glow, enterable foundry
+interior, the Second Bell Inn, Sefra's Stores, painted villagers,
+fishing, trade board), the Sunken Choir cave system HD (flooded bell
+chamber, choir stalls, the Three Bells puzzle with swinging painted
+bells, Gale Orb sanctum, a bell-wraith sheet, and a founders'-ladder
+shortcut back to the yard), and a new climbable bell tower above the
+village — guarded mid landing, sea windows, and a great-bell choice at
+the top: ring it, or just listen. Fuel-tank gate, sailing, saves and
+systems unchanged (1.08 MB of new art, lazy-loaded on approach).
 
 ## Run it
 

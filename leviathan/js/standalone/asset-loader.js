@@ -31,7 +31,11 @@
     "assets/wren-hd.webp": "js/assets/wren-hd.js",
     "assets/wren-walk-hd.webp": "js/assets/wren-walk-hd.js",
     "assets/lantern-props-hd.webp": "js/assets/lantern-props-hd.js",
-    "assets/lantern-chartroom-hd.webp": "js/assets/lantern-chartroom-hd.js"
+    "assets/lantern-chartroom-hd.webp": "js/assets/lantern-chartroom-hd.js",
+    "assets/vharune-props-hd.webp": "js/assets/vharune-props-hd.js",
+    "assets/vharune-npcs-hd.webp": "js/assets/vharune-npcs-hd.js",
+    "assets/bell-wraith-hd.webp": "js/assets/bell-wraith-hd.js",
+    "assets/vharune-foundry-hd.webp": "js/assets/vharune-foundry-hd.js"
   };
 
   var pending = {}; // path -> [callbacks]
