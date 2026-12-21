@@ -1,0 +1,95 @@
+/* Leviathan standalone asset loader.
+ *
+ * The game code requests images as "assets/<name>.webp" (the layout of the
+ * Muse artifact build). In this repo package the WebP files are embedded as
+ * base64 in js/assets/<name>.js so the whole tree is UTF-8 text and can be
+ * pushed through tooling that cannot carry binary files.
+ *
+ * This shim intercepts Image src assignments for those paths, lazily loads
+ * the matching asset module the first time each image is requested (so
+ * decode timing matches the artifact build: nothing is fetched or decoded
+ * until the game asks for it), then sets the real data: URI, which fires
+ * the image's normal load/error handlers.
+ */
+(function () {
+  "use strict";
+
+  var MANIFEST = {
+    "assets/captain-hd.webp": "js/assets/captain-hd.js",
+    "assets/captain-walk-hd.webp": "js/assets/captain-walk-hd.js",
+    "assets/gulvane-buildings-hd.webp": "js/assets/gulvane-buildings-hd.js",
+    "assets/gulvane-ground-hd.webp": "js/assets/gulvane-ground-hd.js",
+    "assets/gulvane-inn-hd.webp": "js/assets/gulvane-inn-hd.js",
+    "assets/gulvane-npcs-a-hd.webp": "js/assets/gulvane-npcs-a-hd.js",
+    "assets/gulvane-npcs-b-hd.webp": "js/assets/gulvane-npcs-b-hd.js",
+    "assets/gulvane-plaza-hd.webp": "js/assets/gulvane-plaza-hd.js",
+    "assets/gulvane-props-hd.webp": "js/assets/gulvane-props-hd.js",
+    "assets/tideclamp-hd.webp": "js/assets/tideclamp-hd.js",
+    "assets/wren-hd.webp": "js/assets/wren-hd.js",
+    "assets/wren-walk-hd.webp": "js/assets/wren-walk-hd.js"
+  };
+
+  var pending = {}; // path -> [callbacks]
+
+  function loadAsset(path, done) {
+    window.__leviathanAssetData = window.__leviathanAssetData || {};
+    if (window.__leviathanAssetData[path]) { done(window.__leviathanAssetData[path]); return; }
+    if (pending[path]) { pending[path].push(done); return; }
+    pending[path] = [done];
+    var s = document.createElement("script");
+    s.src = MANIFEST[path];
+    s.onload = function () {
+      var uri = window.__leviathanAssetData[path] || null;
+      var cbs = pending[path] || [];
+      delete pending[path];
+      cbs.forEach(function (cb) { cb(uri); });
+    };
+    s.onerror = function () {
+      var cbs = pending[path] || [];
+      delete pending[path];
+      cbs.forEach(function (cb) { cb(null); });
+    };
+    document.head.appendChild(s);
+  }
+
+  var proto = window.HTMLImageElement && HTMLImageElement.prototype;
+  var desc = proto && Object.getOwnPropertyDescriptor(proto, "src");
+  if (!desc || !desc.set || !desc.get) return; // very old browser: leave native behavior
+
+  Object.defineProperty(proto, "src", {
+    configurable: true,
+    enumerable: desc.enumerable,
+    get: function () { return desc.get.call(this); },
+    set: function (value) {
+      var v = String(value == null ? "" : value);
+      // Normalize: game code uses plain relative "assets/x.webp"; Phaser may
+      // resolve it against the page URL before assigning.
+      var key = null;
+      if (MANIFEST[v]) key = v;
+      else {
+        for (var k in MANIFEST) {
+          if (v.slice(-(k.length + 1)) === "/" + k) { key = k; break; }
+        }
+      }
+      if (!key) { desc.set.call(this, value); return; }
+      var img = this;
+      loadAsset(key, function (uri) {
+        if (uri) {
+          desc.set.call(img, uri);
+        } else {
+          // Asset module failed to load: fall back to the literal path so
+          // the game's own onerror handling runs exactly as in the artifact.
+          desc.set.call(img, key);
+        }
+      });
+    }
+  });
+
+  // Exposed for debugging / verification.
+  window.__leviathanAssets = {
+    manifest: MANIFEST,
+    loaded: function () {
+      return Object.keys(window.__leviathanAssetData || {});
+    }
+  };
+})();
