@@ -121,3 +121,16 @@
     slots: function () { var a = slots(); return a ? a.slice() : null; }
   };
 })();
+
+/* Menu item icons use the shared painted sheet as a CSS background;
+   point the CSS variable at the embedded asset once it loads. */
+(function () {
+  var im = new Image();
+  im.onload = function () {
+    if (window.__leviathanAssetData &&
+        window.__leviathanAssetData["assets/shared-items-hd.webp"])
+      document.documentElement.style.setProperty("--shared-items-img",
+        "url(" + window.__leviathanAssetData["assets/shared-items-hd.webp"] + ")");
+  };
+  im.src = "assets/shared-items-hd.webp";
+})();
