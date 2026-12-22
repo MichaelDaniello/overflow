@@ -424,7 +424,7 @@ function frame(now){
     render(t);
     if(P.started)updatePrompt();
   }catch(err){
-    if(window.__levError)window.__levError(err);else console.error(err);
+    window.__levError(err);
   }
   requestAnimationFrame(frame);
 }

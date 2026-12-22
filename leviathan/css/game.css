@@ -1,4 +1,4 @@
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#7ec8e8;font-family:"Alegreya Sans",system-ui,sans-serif;color:#fff8e6;user-select:none;-webkit-user-select:none}
   #game{position:fixed;inset:0;touch-action:none}
   canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
@@ -154,7 +154,7 @@
   #prompt{bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:calc(100vw - 320px)}
   #status{width:168px}
 }
-.paintIcon{display:block;width:38px;height:38px;background-image:var(--shared-items-img,none);background-size:400% 400%;background-repeat:no-repeat}
+.paintIcon{display:block;width:38px;height:38px;background-image:url(assets/shared-items-hd.webp);background-size:400% 400%;background-repeat:no-repeat}
 /* playtest fix cycle: HUD gives the game back its screen, both orientations */
 @media (max-width:640px),(max-height:520px){
   #status{width:138px;padding:4px 7px 5px}

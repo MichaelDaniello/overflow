@@ -4,8 +4,8 @@ A coastal RPG of lanterns, steam, and something old stirring beyond the
 breakwater. Start in Gulvane Harbor, crew up, sail the Gullwing between
 shores, and listen to what the deep is saying back.
 
-Exported from the Muse artifact build (`leviathan-coastal-town`, Vharune biome +
-dock departure fix) for
+Exported from the Muse artifact build (`leviathan-coastal-town`, spacing II +
+kill-the-old-assets flicker fix) for
 PC playtesting inside [overflow](https://github.com/MichaelDaniello/overflow).
 Game behavior is identical to the artifact; the only additions are the
 standalone layer described below.
@@ -45,6 +45,17 @@ boarding always starts in clear water, dock fingers don't collide
 while departing, and a wedged hull can always work itself free.
 Verified by held-input sailing away from and back to Gulvane,
 Sothmere, Lantern Rock and Vharune, plus save/load.
+
+Kill-the-old-assets in this build: the PC flicker between old and new
+ground was the painted-ground chunk cache (cap 30) evicting visible
+chunks on wide viewports and repainting them with the old procedural
+tiles. The cache is now viewport-sized with visible chunks protected,
+the procedural tile painters are deleted (a baking chunk shows one
+flat painted-palette tone), every HD draw's procedural fallback is
+gone (shadow/glow only until its sheet lands, and all early-route
+sheets preload at idle), the Gullwing draws once, and the teal market
+stall is teal again. Verified at 1920x1080 and 3440x1440: zero
+fallback tiles while walking the plaza; phone size holds 60 FPS.
 
 ## Run it
 
@@ -97,17 +108,18 @@ leviathan/
     game.css            game stylesheet (extracted verbatim)
     standalone.css      full-window sizing for desktop tabs
   js/
-    game/               162 modules, one per <script> block of the artifact
+    game/               172 modules, one per <script> block of the artifact
                         build, numbered in load order: 000–010 core engine,
                         011+ one file per expansion/shore, 158 fix cycle
-                        (save slots, intro), 159 engine bake-off,
-                        160–161 HD Gulvane reskin, 162 Sothmere HD,
-                        163 Lantern Rock biome, 164 Vharune biome,
-                        165 dock departure fix,
-                        166 HD completion, 167 playtest fix cycle II,
-                        168 FPS meter, 169 perf pass,
-                        170 Hollow Crown biome,
-                        171 real-spacing pass (early route)
+                        (save slots, intro),
+                        159–160 HD Gulvane reskin, 161 Sothmere HD,
+                        162 Lantern Rock biome, 163 Vharune biome,
+                        164 dock departure fix,
+                        165 HD completion, 166 playtest fix cycle II,
+                        167 FPS meter, 168 perf pass,
+                        169 Hollow Crown biome,
+                        170 real-spacing pass (early route),
+                        171 kill-the-old-assets (PC flicker fix)
     assets/             the 12 HD WebP atlases, base64-embedded as JS
                         modules (see "Why base64?" below)
     standalone/
@@ -117,7 +129,7 @@ leviathan/
                         the game first asks for that image
       pc.js             localStorage save-slot persistence + keyboard focus
     vendor/
-      phaser-3.80.1.min.js   only loaded if the engine bake-off tab is opened
+      phaser-3.80.1.min.js   retained from the engine bake-off; unused
 ```
 
 ### Why base64?
