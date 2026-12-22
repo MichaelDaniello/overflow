@@ -1,4 +1,3 @@
-/* Leviathan game script 106 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion XXV, continued — Deep combat, crew shore
    leave chapter fifteen, crew personal quests fourteenth chapters,
    the thirteenth rematch season against the whole rival

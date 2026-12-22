@@ -1,4 +1,3 @@
-/* Leviathan game script 135 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXX — Matmere, the
    Shore of the Mat Left Out, the thirtieth shore, in the
    south water between Nextmere and Porchmere, above

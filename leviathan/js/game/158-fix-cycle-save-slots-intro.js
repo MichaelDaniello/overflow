@@ -1,4 +1,3 @@
-/* Leviathan game script 158 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build except standalone path/text tweaks noted in README.md. */
 /* =====================================================================
    WICK FIX CYCLE — playtest repairs, no new shore.
    1. Real save files: SAVE tab + title Continue, three slots with
@@ -372,12 +371,12 @@ function saveToSlot(i,btn){
   }
   var code=L.makeSaveCode();
   saveSlots[i]={code:code,savedAt:new Date().toISOString(),summary:slotSummary(code)};
-  setSaveStatus("Saved to slot "+(i+1)+" — "+saveSlots[i].summary+". Kept in this browser; download the file for a portable backup.");
+  setSaveStatus("Saved to slot "+(i+1)+" — "+saveSlots[i].summary+". Download the file to keep it between visits.");
   toast("SAVED — SLOT "+(i+1),saveSlots[i].summary,4200);SFX.coin();
   refreshSaveUI();
 }
 function savePanelHTML(){
-  var html='<p class="fixNote">Three save files, classic style. Slots are kept in this browser between visits; '+
+  var html='<p class="fixNote">Three save files, classic style. Slots hold your voyage for this visit; '+
     '<b>Download</b> keeps a slot as a file on your device, and <b>Import</b> brings it back on any visit. '+
     'The code at the bottom is a copy-and-paste backup of wherever you stand right now.</p>';
   for(var i=0;i<3;i++){

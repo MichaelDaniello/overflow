@@ -86,9 +86,9 @@ enterGrotto=function(){loadVharuneArt();_enterGrottoV()};
     var ex=(x+.5-88.5)/13,ey=(y+.5-88.5)/10.3,ed=ex*ex+ey*ey;
     var t=worldTiles[y][x];
     if(ed<1&&(t===T.SEA||t===T.SHALLOW)){
-      worldTiles[y][x]=ed<.78?T.IGRASS:T.ISAND;
+      worldTiles[y][x]=ed<.90?T.IGRASS:T.ISAND;
       worldSolid[y][x]=false;
-    }else if(ed<.78&&t===T.ISAND){
+    }else if(ed<.90&&t===T.ISAND){
       worldTiles[y][x]=T.IGRASS;   /* grass heart, sand only at the rim */
     }else if(ed>=1&&ed<1.18&&t===T.SEA){
       worldTiles[y][x]=T.SHALLOW;worldSolid[y][x]=true;
@@ -158,8 +158,9 @@ enterGrotto=function(){loadVharuneArt();_enterGrottoV()};
       c.x=98.5;c.y=79.5;worldSolid[79][98]=true;}
   });
   /* villagers take their biome posts */
-  var anselm=npcByName("Anselm Rye"),sefra=npcByName("Sefra Marrow"),
-      pip=npcByName("Pip Rye"),ivo=npcByName("Ivo Pell");
+  function byName(n){return npcs.filter(function(m){return m.name===n})[0]}
+  var anselm=byName("Anselm Rye"),sefra=byName("Sefra Marrow"),
+      pip=byName("Pip Rye"),ivo=byName("Ivo Pell");
   if(anselm){anselm.x=84.8;anselm.y=91.3;anselm.dir="down";
     if(anselm.lines.length<3)anselm.lines.push(
       "Yard's yours to wander, captain — forge west, bells east, Sanna's inn past the mold, and the tower up the north shore. It rings sometimes when nothing's touched it. We don't discuss the tower before breakfast.");}
@@ -509,12 +510,11 @@ var DRESS_V=[
   ["pine",78.5,84.1,4.5],["pine",98.8,88.9,4.3],["pine",80.8,97.6,4.1]
 ];
 var DRESS_L=[
-  ["bench",86.3,94.1,1.85],["bench",91.8,89.3,1.8],
-  ["dockpost",84.3,79.9,2.0],["dockpost",88.7,79.9,2.0],
-  ["gull",83.9,77.4,1.9],["gull",99.4,94.8,1.9],
-  ["wall",93.6,95.6,1.7],["bush",90.6,89.2,1.5],
-  ["bush",81.6,88.9,1.45],["bush",97.9,89.4,1.5],
-  ["driftwood",97.8,95.4,1.9],["crates",79.8,89.0,1.8]
+  ["bench",86.3,94.1,1.85],
+  ["dockpost",88.7,79.9,2.0],
+  ["gull",99.4,94.8,1.9],
+  ["bush",97.9,89.4,1.5],
+  ["crates",79.8,89.0,1.8]
 ];
 var _extraPropsV=window.__extraProps;
 window.__extraProps=function(add,vis,t){

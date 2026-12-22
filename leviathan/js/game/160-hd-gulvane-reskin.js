@@ -1,4 +1,3 @@
-/* Leviathan game script 160 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* =====================================================================
    HD GULVANE RESKIN — the authored look, integrated into the main game.
    Mike approved the HD pixel plaza and chose: reskin, don't rebuild.
@@ -914,6 +913,7 @@ drawShip=function(t){
   _drawShipHD(t);
 };
 function drawRowboat(x,y,t,flip,hull){
+  if(window.__paintedRowboat&&__paintedRowboat(x,y,t,flip,hull))return;
   var bobY=Math.sin(t*1.7+x)*2.4,tilt=Math.sin(t*1.3+x*2)*.045;
   ell(x*TILE,y*TILE+12,44,12,"rgba(16,70,100,.32)");
   ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=2;
@@ -981,53 +981,13 @@ function harborExtras(t){
   /* moored rowboats by the quay */
   if(near(64,60)){
     drawRowboat(58.6,62.8,t,false,"#8a5a3e");
-    drawRowboat(71.8,63.6,t+2,true,"#7a4a3a");
-    drawRowboat(64.5,66.8,t+4,false,"#96684a");
-    /* quay posts + rope along the pier */
-    ctx.strokeStyle="rgba(216,188,140,.9)";ctx.lineWidth=3;ctx.lineCap="round";
-    [61.7,66.3].forEach(function(px3){
-      for(var py3=51;py3<62;py3+=2.4){
-        var X=px3*TILE,Y=py3*TILE;
-        ell(X,Y+4,8,3.4,"rgba(16,70,100,.4)");
-        R(X-4.4,Y-17,8.8,21,"#7a5234");R(X-5.4,Y-20,10.8,5,"#96754c");
-        if(py3<59.6){
-          ctx.beginPath();ctx.moveTo(X,Y-15);
-          ctx.quadraticCurveTo(X,Y+16,X,(py3+2.4)*TILE-15);ctx.stroke();
-        }
-      }
-    });
-    /* crates, barrels, nets on the platform */
-    [[60.8,58.6],[67.4,58.4],[61.2,61.8]].forEach(function(c3,ci){
-      var X2=c3[0]*TILE,Y2=c3[1]*TILE;
-      ell(X2,Y2+12,20,6,"rgba(24,58,44,.3)");
-      if(ci===1){ell(X2,Y2-16,15,7,"#a8784e");R(X2-15,Y2-16,30,26,"#bc8a5c");
-        ctx.strokeStyle="#6e6a72";ctx.lineWidth=3.4;
-        ctx.beginPath();ctx.moveTo(X2-15,Y2-6);ctx.lineTo(X2+15,Y2-6);ctx.stroke();
-        ctx.beginPath();ctx.moveTo(X2-15,Y2+4);ctx.lineTo(X2+15,Y2+4);ctx.stroke();}
-      else{R(X2-16,Y2-18,32,30,"#c89864");
-        ctx.strokeStyle="#8a5f3a";ctx.lineWidth=2.6;ctx.strokeRect(X2-16,Y2-18,32,30);
-        ctx.beginPath();ctx.moveTo(X2-16,Y2-18);ctx.lineTo(X2+16,Y2+12);
-        ctx.moveTo(X2+16,Y2-18);ctx.lineTo(X2-16,Y2+12);ctx.stroke()}
-    });
+    drawRowboat(72.6,57.8,t+2,true,"#7a4a3a");
+    drawRowboat(57.4,66.6,t+4,false,"#96684a");
+    if(window.__drawQuayRail)__drawQuayRail(t);
+    /* quay crates are the painted CRATES props now — no procedural
+       crates floating over the dock chest */
   }
-  /* beach umbrellas + towels */
-  if(near(45,52)){
-    [[24.5,50.6,"#e0654f"],[70.5,50.9,"#2a9d8f"],[38.5,53.4,"#f2cd72"]].forEach(function(u3,ui){
-      var X3=u3[0]*TILE,Y3=u3[1]*TILE;
-      ell(X3,Y3+16,34,9,"rgba(160,120,70,.35)");
-      R(X3-14,Y3+8,42,17,ui%2?"#7ac8dc":"#ff9ec0");
-      R(X3-14,Y3+13,42,4,"#ffffff");
-      ctx.strokeStyle="#8a6a44";ctx.lineWidth=3.6;ctx.lineCap="round";
-      ctx.beginPath();ctx.moveTo(X3,Y3+14);ctx.lineTo(X3+7,Y3-34);ctx.stroke();
-      for(var s3=0;s3<8;s3++){
-        ctx.fillStyle=s3%2?u3[2]:"#fff6e0";
-        ctx.beginPath();ctx.moveTo(X3+7,Y3-38);
-        ctx.arc(X3+7,Y3-30,40,Math.PI+s3*Math.PI/8,Math.PI+(s3+1)*Math.PI/8);
-        ctx.closePath();ctx.fill();
-      }
-      circ(X3+7,Y3-40,3.6,"#c8983a");
-    });
-  }
+  if(near(45,52)&&window.__drawBeachShade)__drawBeachShade(t);
   /* warm sunlight wash + gentle vignette over the home coast */
   if(P.x<112&&P.y<72){
     ctx.setTransform(1,0,0,1,0,0);

@@ -1,4 +1,3 @@
-/* Leviathan game script 100 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXIII — Homemere, the
    Shore of the Welcomed Home, the twenty-third shore, in
    the far west sea west of Sothmere Isle, past the sunset

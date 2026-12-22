@@ -1,4 +1,3 @@
-/* Leviathan game script 159 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build except standalone path/text tweaks noted in README.md. */
 /* =====================================================================
    ENGINE BAKE-OFF — playable HD Gulvane, built twice.
    Mike approved the HD pixel sample ("THIS is it!") and asked whether
@@ -544,7 +543,7 @@ var phaserEngine=(function(){
     if(window.Phaser){done();return}
     if(loading)return;loading=true;
     statusEl.style.display="flex";
-    statusEl.innerHTML="Summoning Phaser 3.80.1 (bundled with the game)…<br><small>1.18 MB minified, loaded only for this tab.</small>";
+    statusEl.innerHTML="Summoning Phaser 3.80.1 (bundled with the artifact)…<br><small>1.18 MB minified, loaded only for this tab.</small>";
     var t0=performance.now(),s=document.createElement("script");
     s.src="js/vendor/phaser-3.80.1.min.js";
     s.onload=function(){

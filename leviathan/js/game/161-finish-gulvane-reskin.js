@@ -1,4 +1,3 @@
-/* Leviathan game script 161 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* =====================================================================
    WICK — FINISH GULVANE PROPERLY (full-reskin fix)
    Mike's verdict on HD Gulvane: halfway. Painted facades + HD crew,
@@ -141,7 +140,7 @@ function edgeStrip(g,cell,tx,ty,dx,dy,side,width,alpha){
   gr.addColorStop(1,"rgba(0,0,0,0)");
   tg.fillStyle=gr;tg.fillRect(0,0,CPT,CPT);
   /* scallops: the boundary wanders instead of ruling a straight line */
-  tg.fillStyle="rgba(0,0,0,"+(alpha*.85)+")";
+  tg.fillStyle="rgba(0,0,0,0)"; /* scallops off: they painted black blobs over the feather */
   for(var sc=0;sc<7;sc++){
     var off=4+hash2(tx*11+sc,ty*13+side)*(CPT-8);
     var depth=width*(.45+hash2(sc,tx+ty+side)*.95);
@@ -226,7 +225,7 @@ function buildChunk(map,cx,cy){
         g.fillStyle=wg;g.fillRect(dx,dy,CPT,CPT);
       }else if(grassy(nt)&&(paved(ty2)||ty2===T.DIRT)){
         /* grass creeping over street and path edges, with tufts */
-        edgeStrip(g,CELL.grass,nx,ny,dx,dy,side,15,.92);
+        edgeStrip(g,CELL.grass,nx,ny,dx,dy,side,42,.95);
         g.strokeStyle="rgba(34,116,52,.85)";g.lineWidth=2;g.lineCap="round";
         for(var s2=0;s2<6;s2++){
           var off=6+hash2(tx*7+s2,ty*7+side)*(CPT-12);
@@ -237,17 +236,17 @@ function buildChunk(map,cx,cy){
           g.stroke();
         }
       }else if(grassy(ty2)&&(paved(nt)||nt===T.DIRT||nt===T.DOCK)){
-        edgeStrip(g,CELL.dirt,nx,ny,dx,dy,side,11,.5); /* worn verge */
+        edgeStrip(g,CELL.dirt,nx,ny,dx,dy,side,34,.6); /* worn verge */
       }else if(sandy(nt)&&grassy(ty2)){
-        edgeStrip(g,CELL.sand,nx,ny,dx,dy,side,14,.85);
+        edgeStrip(g,CELL.sand,nx,ny,dx,dy,side,38,.9);
       }else if(grassy(nt)&&sandy(ty2)){
-        edgeStrip(g,CELL.grass,nx,ny,dx,dy,side,12,.8);
+        edgeStrip(g,CELL.grass,nx,ny,dx,dy,side,36,.85);
       }else if(paved(nt)&&paved(ty2)){
         edgeStrip(g,typeInfo(nt).cell,nx,ny,dx,dy,side,9,.65);
       }else if(nt===T.PATH&&ty2===T.DIRT){
-        edgeStrip(g,CELL.cobble,nx,ny,dx,dy,side,10,.7);
+        edgeStrip(g,CELL.cobble,nx,ny,dx,dy,side,26,.75);
       }else if(isWater2(nt)&&grassy(ty2)){
-        edgeStrip(g,CELL.dirt,tx,ty,dx,dy,side,10,.45); /* crumbling bank */
+        edgeStrip(g,CELL.dirt,tx,ty,dx,dy,side,24,.55); /* crumbling bank */
       }
     }
   }
@@ -333,7 +332,7 @@ window.__groundChunks=function(t,tx0,tx1,ty0,ty1){
     return;
   }
   ctx.imageSmoothingEnabled=true;
-  chunkBudget=1;
+  chunkBudget=2;
   var cx0=Math.floor(tx0/CS),cx1=Math.floor(tx1/CS);
   var cy0=Math.floor(ty0/CS),cy1=Math.floor(ty1/CS);
   for(var cy=cy0;cy<=cy1;cy++)for(var cx=cx0;cx<=cx1;cx++){
@@ -566,18 +565,13 @@ window.__rockProp=function(r){
 };
 /* flowering bushes + picket fences dressing the frontages */
 var EXTRA_PROPS=[
-  ["bush",30.2,19.75,1.55],["bush",36.8,19.75,1.55],
-  ["bush",54.2,19.75,1.55],["bush",60.8,19.75,1.55],
-  ["bush",22.7,35.75,1.55],["bush",28.8,35.75,1.55],
-  ["bush",62.7,35.75,1.55],["bush",68.8,35.75,1.55],
-  ["bush",72.7,44.75,1.5],["bush",79.8,44.75,1.5],
-  ["bush",40.2,33.6,1.45],["bush",50.8,33.6,1.45],
-  ["bush",16.2,18.75,1.4],["bush",20.8,18.75,1.4],
-  ["fence",14.6,19.1,1.5],["fence",16.1,19.1,1.5],
-  ["fence",20.9,19.1,1.5],["fence",22.4,19.1,1.5],
-  ["fence",68.6,18.1,1.5],["fence",73.4,18.1,1.5],
-  ["bush",35.2,44.6,1.4],["bush",39.8,44.6,1.4],
-  ["bush",17.7,45.6,1.4],["bush",22.3,45.6,1.4]
+  ["bush",30.2,19.75,1.45],["bush",60.8,19.75,1.45],
+  ["bush",22.7,35.75,1.45],["bush",68.8,35.75,1.45],
+  ["bush",72.7,44.75,1.4],
+  ["bush",40.2,33.6,1.35],
+  ["fence",14.6,19.1,1.4],["fence",22.4,19.1,1.4],
+  ["bush",35.2,44.6,1.3],
+  ["bush",17.7,45.6,1.3]
 ];
 window.__extraProps=function(add,vis,t){
   if(!ready2(imgs2.props))return;
