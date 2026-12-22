@@ -331,7 +331,16 @@ function texTile(g,cell,tx,ty,dx,dy,size,span){
      mirrored at the period edge, so flagstones flow across tile and
      chunk boundaries instead of patchworking per tile */
   var per=span||6,src=512/per;
-  window.__texWrap(g,imgs.ground,cell,tx,ty,dx,dy,size,src);
+  var bx=Math.floor(tx/per),by=Math.floor(ty/per);
+  var fx=((tx%per)+per)%per,fy=((ty%per)+per)%per;
+  if(bx%2!==0)fx=per-1-fx;
+  if(by%2!==0)fy=per-1-fy;
+  var sx=cell[0]*512+fx*src,sy=cell[1]*512+fy*src;
+  g.save();
+  g.translate(dx+size/2,dy+size/2);
+  g.scale(bx%2!==0?-1:1,by%2!==0?-1:1);
+  g.drawImage(imgs.ground,sx+.5,sy+.5,src-1,src-1,-size/2-.5,-size/2-.5,size+1,size+1);
+  g.restore();
 }
 function cellFor(map,tx,ty,type){
   if(type===T.DWALL)return CELL.wall;
@@ -389,11 +398,9 @@ function buildChunk(map,cx,cy){
     }
   }
   /* macro blotches crossing tile boundaries — kills the grid */
-  for(var ncy=cy-1;ncy<=cy+1;ncy++)for(var ncx=cx-1;ncx<=cx+1;ncx++)
   for(var bi=0;bi<11;bi++){
-    var bx2=(ncx-cx)*CS*CPT+hash2(ncx*13+bi,ncy*7)*CS*CPT,
-        by2=(ncy-cy)*CS*CPT+hash2(ncx*7,ncy*13+bi)*CS*CPT;
-    var br=42+hash2(bi,ncx+ncy)*105;
+    var bx2=hash2(cx*13+bi,cy*7)*CS*CPT,by2=hash2(cx*7,cy*13+bi)*CS*CPT;
+    var br=42+hash2(bi,cx+cy)*105;
     var bg=g.createRadialGradient(bx2,by2,2,bx2,by2,br);
     bg.addColorStop(0,bi%2?"rgba(150,240,230,.06)":"rgba(6,20,38,.09)");
     bg.addColorStop(1,"rgba(0,0,0,0)");
@@ -564,15 +571,15 @@ window.__groundChunks=function(t,tx0,tx1,ty0,ty1){
 };
 
 /* ---------- island dressing, y-sorted with everything else ---------- */
-var DRESSING=[
-  ["pine",18.5,74.6,4.7],["pine",33.6,75.4,4.5],
-  ["pine",24.2,95.6,4.4],
-  ["fallen",32.1,87.9,2.15],
-  ["driftwood",15.4,95.9,1.8],
-  ["tidepool",41.9,79.9,2.15],
+var DRESSING=[ /* spacing II: dressing pushed to the rim */
+  ["pine",16.5,73.6,4.7],["pine",36.5,73.4,4.5],
+  ["pine",22.2,97.6,4.4],
+  ["fallen",34.1,89.9,2.15],
+  ["driftwood",13.4,97.9,1.8],
+  ["tidepool",43.5,78.5,2.15],
   ["dockpost",40.35,83.1,2.05],["dockpost",40.35,87.3,2.05],
   ["dockpost",45.55,83.1,2.05],
-  ["tidepool",22.6,73.5,2.25],["tidepool",30.6,93.5,2.1]
+  ["tidepool",20.6,72.5,2.25],["tidepool",32.6,95.5,2.1]
 ];
 var _extraPropsS=window.__extraProps;
 window.__extraProps=function(add,vis,t){

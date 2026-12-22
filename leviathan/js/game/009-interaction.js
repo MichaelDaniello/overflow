@@ -526,7 +526,7 @@ function faintPlayer(){
   var f=$("fade");f.style.opacity="1";SFX.die();
   setTimeout(function(){
     var shipWasAway=!shipAtHarbor();
-    P.map="world";P.mode="foot";P.x=32.5;P.y=20.6;P.dir="down";clickTarget=null;
+    P.map="world";P.mode="foot";P.x=26.5;P.y=18.6;P.dir="down";clickTarget=null;
     projectiles.length=0;
     /* The Gullwing comes home with you, every time. Wren gets her back to
        Gulvane while Hessa patches you up — the ship is never stranded. */

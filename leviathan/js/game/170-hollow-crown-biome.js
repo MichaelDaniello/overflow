@@ -380,16 +380,16 @@ drawPortal=function(cx,cy,t){
   glowH("teal",x,y-6,64,.34+.1*Math.sin(t*2.8+1));
 };
 /* dressing, y-sorted with everything else */
-var DRESS_H=[
-  ["stoneA",55.4,102.6,3.6],["stoneB",55.0,100.6,3.3],
-  ["stoneA",56.2,98.9,3.9],["stoneB",60.8,98.9,3.7],
-  ["stoneA",62.1,100.6,3.4],["stoneB",61.6,102.6,3.2],
-  ["stoneA",59.7,103.8,3.0],
+var DRESS_H=[ /* spacing II: ring stones pushed outward */
+  ["stoneA",54.4,102.9,3.6],["stoneB",54.0,100.6,3.3],
+  ["stoneA",55.4,98.6,3.9],["stoneB",61.6,98.6,3.7],
+  ["stoneA",62.8,100.6,3.4],["stoneB",62.4,102.9,3.2],
+  ["stoneA",59.9,104.1,3.0],
   ["tower",64.5,98.1,6.6],
-  ["cairn",54.5,103.1,2.0],
-  ["lantern",56.5,97.1,2.5],["lantern",60.5,104.1,2.5],
-  ["pine",53.5,98.1,4.2],["pine",65.5,102.1,4.0],
-  ["tidepool",63.6,103.0,2.3]
+  ["cairn",53.5,103.6,2.0],
+  ["lantern",55.5,96.6,2.5],["lantern",61.5,104.2,2.5],
+  ["pine",52.8,97.6,4.2],["pine",65.2,102.1,4.0],
+  ["tidepool",64.6,103.4,2.3]
 ];
 var _extraPropsH=window.__extraProps;
 window.__extraProps=function(add,vis,t){

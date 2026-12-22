@@ -344,16 +344,16 @@ drawLighthouse=function(t){
   glowL("warm",92.5*TILE,61.15*TILE,54,.55+.25*dark()+.07*Math.sin(t*6));
 };
 /* dressing, y-sorted with everything else */
-  var DRESS=[ /* spacing pass: landmarks + a few accents, paths breathe */
+  var DRESS=[ /* spacing II: landmarks + accents at the rim, yard breathes */
   ["cottage",99.5,65.25,5.3],["cavemouth",94.5,73.25,3.5],
-  ["tidepool",101.5,71.7,2.7],
-  ["pine",90.5,62.1,4.6],["pine",102.5,69.1,4.4],
-  ["bench",96.5,70.05,1.85],
-  ["wall",93.5,60.9,1.6],
-  ["bush",103,66.6,1.5],
+  ["tidepool",103.5,72.2,2.7],
+  ["pine",89.5,62.6,4.6],["pine",104.5,68.6,4.4],
+  ["bench",97.5,70.6,1.85],
+  ["wall",93.5,61.4,1.6],
+  ["bush",105,65.6,1.5],
   ["gull",88.4,63.9,1.9],
   ["dockpost",88.2,64.1,2.0],
-  ["plinth",98.5,68.4,1.5],["steps",95.8,66.15,1.55]
+  ["plinth",101.5,68.9,1.5],["steps",95.8,66.15,1.55]
 ];
 var _extraPropsL=window.__extraProps;
 window.__extraProps=function(add,vis,t){
@@ -403,7 +403,15 @@ function buildChunkL(map,cx,cy){
              type===T.BRIDGE?CELL.planks:
              (map==="lamp"&&hash2(tx,ty)>.72)?CELL.moss:CELL.floor;
     var per=type===T.DWATER?5:type===T.BRIDGE?3:6,src=512/per;
-    window.__texWrap(g,imgs.ground,cell,tx,ty,dx,dy,CPT,src);
+    var bx=Math.floor(tx/per),by=Math.floor(ty/per);
+    var fx=((tx%per)+per)%per,fy=((ty%per)+per)%per;
+    if(bx%2!==0)fx=per-1-fx;
+    if(by%2!==0)fy=per-1-fy;
+    g.save();g.translate(dx+CPT/2,dy+CPT/2);
+    g.scale(bx%2!==0?-1:1,by%2!==0?-1:1);
+    g.drawImage(imgs.ground,cell[0]*512+fx*src+.5,cell[1]*512+fy*src+.5,
+      src-1,src-1,-CPT/2-.5,-CPT/2-.5,CPT+1,CPT+1);
+    g.restore();
     var h=hash2(tx*5+type,ty*3-type);
     g.fillStyle=h>.5?"rgba(190,240,235,"+((h-.5)*.05)+")"
                     :"rgba(6,18,34,"+((.5-h)*.08)+")";
@@ -418,11 +426,9 @@ function buildChunkL(map,cx,cy){
       }else{g.fillStyle="rgba(4,12,24,.28)";g.fillRect(dx,dy,CPT+1,CPT+1)}
     }
   }
-  for(var ncy=cy-1;ncy<=cy+1;ncy++)for(var ncx=cx-1;ncx<=cx+1;ncx++)
   for(var bi=0;bi<10;bi++){
-    var bx2=(ncx-cx)*CS*CPT+hash2(ncx*13+bi,ncy*7)*CS*CPT,
-        by2=(ncy-cy)*CS*CPT+hash2(ncx*7,ncy*13+bi)*CS*CPT;
-    var br=42+hash2(bi,ncx+ncy)*100;
+    var bx2=hash2(cx*13+bi,cy*7)*CS*CPT,by2=hash2(cx*7,cy*13+bi)*CS*CPT;
+    var br=42+hash2(bi,cx+cy)*100;
     var bg=g.createRadialGradient(bx2,by2,2,bx2,by2,br);
     bg.addColorStop(0,bi%2?"rgba(150,240,230,.06)":"rgba(6,20,38,.09)");
     bg.addColorStop(1,"rgba(0,0,0,0)");

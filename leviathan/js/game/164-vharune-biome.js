@@ -498,23 +498,23 @@ drawDoorArch=function(t,ax,ay){
   ctx.globalAlpha=1;
 };
 /* dressing, y-sorted with everything else */
-var DRESS_V=[
+var DRESS_V=[ /* spacing II: yard spread, east shore dressed */
   ["tower",96.5,82.25,8.8],["inn",83.3,96.55,6.1],
-  ["greatbell",82.3,91.15,3.5],["smallbell",88.6,90.85,2.7],
-  ["forge",80.6,90.9,2.3],["mold",83.4,93.1,2.0],
-  ["stall",94.8,91.1,3.1],["cart",89.4,94.2,2.4],
+  ["greatbell",80.3,93.15,3.5],["smallbell",89.6,91.85,2.7],
+  ["forge",78.6,91.9,2.3],["mold",82.4,94.1,2.0],
+  ["stall",95.8,92.6,3.1],["cart",90.4,95.2,2.4],
   ["board",88.9,82.15,2.5],
-  ["candelabra",86.7,96.3,1.9],["candelabra",90.3,96.3,1.9],
-  ["tidepool",77.8,88.4,2.4],["tidepool",98.9,92.4,2.2],
+  ["candelabra",85.7,96.3,1.9],["candelabra",91.3,96.3,1.9],
+  ["tidepool",76.8,87.4,2.4],["tidepool",100.9,93.4,2.2],
   ["tidepool",85.9,99.0,2.0],
-  ["pine",78.5,84.1,4.5],["pine",98.8,88.9,4.3],["pine",80.8,97.6,4.1]
+  ["pine",77.5,83.1,4.5],["pine",100.8,88.4,4.3],["pine",80.8,97.6,4.1]
 ];
 var DRESS_L=[
-  ["bench",86.3,94.1,1.85],
+  ["bench",85.3,95.1,1.85],
   ["dockpost",88.7,79.9,2.0],
-  ["gull",99.4,94.8,1.9],
-  ["bush",97.9,89.4,1.5],
-  ["crates",79.8,89.0,1.8]
+  ["gull",101.4,95.3,1.9],
+  ["bush",99.9,88.9,1.5],
+  ["crates",78.8,89.5,1.8]
 ];
 var _extraPropsV=window.__extraProps;
 window.__extraProps=function(add,vis,t){
@@ -741,7 +741,15 @@ function buildChunkV(map,cx,cy){
     var cell=type===T.DWALL?CELL_V.wall:
              (hash2(tx,ty)>.74)?CELL_V.moss:CELL_V.floor;
     var per=6,src=512/per;
-    window.__texWrap(g,imgs.ground,cell,tx,ty,dx,dy,CPT,src);
+    var bx=Math.floor(tx/per),by=Math.floor(ty/per);
+    var fx=((tx%per)+per)%per,fy=((ty%per)+per)%per;
+    if(bx%2!==0)fx=per-1-fx;
+    if(by%2!==0)fy=per-1-fy;
+    g.save();g.translate(dx+CPT/2,dy+CPT/2);
+    g.scale(bx%2!==0?-1:1,by%2!==0?-1:1);
+    g.drawImage(imgs.ground,cell[0]*512+fx*src+.5,cell[1]*512+fy*src+.5,
+      src-1,src-1,-CPT/2-.5,-CPT/2-.5,CPT+1,CPT+1);
+    g.restore();
     var h=hash2(tx*5+type,ty*3-type);
     g.fillStyle=h>.5?"rgba(255,230,190,"+((h-.5)*.05)+")"
                     :"rgba(10,14,30,"+((.5-h)*.09)+")";
@@ -756,11 +764,9 @@ function buildChunkV(map,cx,cy){
       }else{g.fillStyle="rgba(6,10,22,.3)";g.fillRect(dx,dy,CPT+1,CPT+1)}
     }
   }
-  for(var ncy=cy-1;ncy<=cy+1;ncy++)for(var ncx=cx-1;ncx<=cx+1;ncx++)
   for(var bi=0;bi<10;bi++){
-    var bx2=(ncx-cx)*CS*CPT+hash2(ncx*13+bi,ncy*7)*CS*CPT,
-        by2=(ncy-cy)*CS*CPT+hash2(ncx*7,ncy*13+bi)*CS*CPT;
-    var br=42+hash2(bi,ncx+ncy)*100;
+    var bx2=hash2(cx*13+bi,cy*7)*CS*CPT,by2=hash2(cx*7,cy*13+bi)*CS*CPT;
+    var br=42+hash2(bi,cx+cy)*100;
     var bg=g.createRadialGradient(bx2,by2,2,bx2,by2,br);
     bg.addColorStop(0,bi%2?"rgba(255,220,170,.05)":"rgba(8,14,30,.1)");
     bg.addColorStop(1,"rgba(0,0,0,0)");
