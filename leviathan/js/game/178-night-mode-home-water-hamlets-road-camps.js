@@ -100,7 +100,7 @@ function plaque(cx,baseY,label,bg){
   if(!hit){
     var fs0=12.5;
     ctx.font="800 "+fs0+"px Cinzel,serif";
-    while(ctx.measureText(label).width>210&&fs0>8){
+    while(ctx.measureText(label).width>262&&fs0>7){
       fs0-=.8;ctx.font="800 "+fs0+"px Cinzel,serif";
     }
     hit=pc[label]={fs:fs0,sw:ctx.measureText(label).width+30};
