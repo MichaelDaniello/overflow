@@ -4,7 +4,8 @@ A coastal RPG of lanterns, steam, and something old stirring beyond the
 breakwater. Start in Gulvane Harbor, crew up, sail the Gullwing between
 shores, and listen to what the deep is saying back.
 
-Exported from the Muse artifact build (`leviathan-coastal-town`, Vharune biome) for
+Exported from the Muse artifact build (`leviathan-coastal-town`, Vharune biome +
+dock departure fix) for
 PC playtesting inside [overflow](https://github.com/MichaelDaniello/overflow).
 Game behavior is identical to the artifact; the only additions are the
 standalone layer described below.
@@ -35,6 +36,15 @@ shortcut back to the yard), and a new climbable bell tower above the
 village — guarded mid landing, sea windows, and a great-bell choice at
 the top: ring it, or just listen. Fuel-tank gate, sailing, saves and
 systems unchanged (1.08 MB of new art, lazy-loaded on approach).
+
+Dock departure fix in this build: several moorings (Gulvane, Lantern
+Rock, Galehaven, and a dozen verse-shores) sat inside the hull
+collision circle, so the Gullwing could turn at the dock but never
+translate — stuck fast. Moorings are now audited into clear water,
+boarding always starts in clear water, dock fingers don't collide
+while departing, and a wedged hull can always work itself free.
+Verified by held-input sailing away from and back to Gulvane,
+Sothmere, Lantern Rock and Vharune, plus save/load.
 
 ## Run it
 
@@ -91,7 +101,9 @@ leviathan/
                         build, numbered in load order: 000–010 core engine,
                         011+ one file per expansion/shore, 158 fix cycle
                         (save slots, intro), 159 engine bake-off,
-                        160–161 HD Gulvane reskin
+                        160–161 HD Gulvane reskin, 162 Sothmere HD,
+                        163 Lantern Rock biome, 164 Vharune biome,
+                        165 dock departure fix
     assets/             the 12 HD WebP atlases, base64-embedded as JS
                         modules (see "Why base64?" below)
     standalone/

@@ -158,8 +158,9 @@ enterGrotto=function(){loadVharuneArt();_enterGrottoV()};
       c.x=98.5;c.y=79.5;worldSolid[79][98]=true;}
   });
   /* villagers take their biome posts */
-  var anselm=npcByName("Anselm Rye"),sefra=npcByName("Sefra Marrow"),
-      pip=npcByName("Pip Rye"),ivo=npcByName("Ivo Pell");
+  function byName(n){return npcs.filter(function(m){return m.name===n})[0]}
+  var anselm=byName("Anselm Rye"),sefra=byName("Sefra Marrow"),
+      pip=byName("Pip Rye"),ivo=byName("Ivo Pell");
   if(anselm){anselm.x=84.8;anselm.y=91.3;anselm.dir="down";
     if(anselm.lines.length<3)anselm.lines.push(
       "Yard's yours to wander, captain — forge west, bells east, Sanna's inn past the mold, and the tower up the north shore. It rings sometimes when nothing's touched it. We don't discuss the tower before breakfast.");}
