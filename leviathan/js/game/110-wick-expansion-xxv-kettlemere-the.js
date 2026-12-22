@@ -324,7 +324,7 @@ addPickup("warmpear","kettledeep",21,18,1);
 clearPoint25(34,98);clearPoint25(50,104);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"kettlemere",label:"Land at Kettlemere",verb:"LAND",
+LANDINGS.push({id:"kettlemere",label:"Land at Kettlemere",verb:"GO",
   x:35.5,y:101.5,dir:"right",shipX:32.5,shipY:102.5,heading:Math.PI,music:.8,
   toast:"Ashore at Kettlemere",sub:"Steamlight terraces, steamfoam paths, and one lit kettle in every house."});
 var _shipLocation25=shipLocation;

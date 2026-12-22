@@ -180,7 +180,7 @@ addPickup("tonic","kiln",27,20,1);
 addPickup("emberpepper","kiln",20,25,1);
 
 /* ---------- landing, the ember current gate, vents ---------- */
-LANDINGS.push({id:"cindermere",label:"Land on the Cindermere Coast",verb:"LAND",
+LANDINGS.push({id:"cindermere",label:"Walk to the Cindermere Coast",verb:"GO",
   x:114.5,y:67.5,dir:"right",shipX:110.5,shipY:67.5,heading:Math.PI,music:.66,
   toast:"Ashore on the Cindermere Coast",sub:"Kiln smoke, pepper gardens, and a mountain breathing in."});
 var _shipLocation4=shipLocation;

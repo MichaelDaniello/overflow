@@ -323,7 +323,7 @@ addPickup("lamppear","windowdeep",21,18,1);
 clearPoint24(87,98);clearPoint24(103,104);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"windowmere",label:"Land at Windowmere",verb:"LAND",
+LANDINGS.push({id:"windowmere",label:"Land at Windowmere",verb:"GO",
   x:88.5,y:101.5,dir:"right",shipX:85.5,shipY:102.5,heading:Math.PI,music:.8,
   toast:"Ashore at Windowmere",sub:"Windowlight terraces, mothfoam paths, and one lit window in every house."});
 var _shipLocation24=shipLocation;

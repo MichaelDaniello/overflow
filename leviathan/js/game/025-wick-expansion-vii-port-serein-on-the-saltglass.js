@@ -394,7 +394,7 @@ addPickup("tonic","below",27,19,1);
 addPickup("elixir","below",19,16,1);
 
 /* ---------- landing, the prism-current gate, the doors ---------- */
-LANDINGS.push({id:"serein",label:"Land at Port Serein",verb:"LAND",
+LANDINGS.push({id:"serein",label:"Land at Port Serein",verb:"GO",
   x:52.5,y:111.5,dir:"right",shipX:46.5,shipY:111.5,heading:Math.PI,music:.7,
   toast:"Ashore at Port Serein",sub:"White sand, glass spires, and light with opinions."});
 var _shipLocation7=shipLocation;

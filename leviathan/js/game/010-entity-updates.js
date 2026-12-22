@@ -313,13 +313,9 @@ addEventListener("keydown",function(e){
   else if(k==="m")openMenu();
 });
 addEventListener("keyup",function(e){keys[e.key.toLowerCase()]=false});
-cv.addEventListener("pointerdown",function(e){
-  audio();
-  if(!P.started||uiOpen||P.mode!=="foot")return;
-  var dpr=cv.dataset.dpr||1,s=SCALE/dpr;
-  var wx=(e.clientX-VW/2)/s+cam.x,wy=(e.clientY-VH/2)/s+cam.y;
-  clickTarget={x:wx/TILE,y:wy/TILE};
-});
+/* tap/click-to-move removed (Mike, cycle 9): joystick + buttons only.
+   A thumb slipping off the pad must never steer the captain. */
+cv.addEventListener("pointerdown",function(e){audio()});
 function ensureHUD(){
   if($("hud"))return;
   document.body.insertBefore($("hudTpl").content.firstElementChild.cloneNode(true),$("start"));

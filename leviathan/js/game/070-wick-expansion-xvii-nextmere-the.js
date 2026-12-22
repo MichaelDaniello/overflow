@@ -317,7 +317,7 @@ addPickup("dawnpear","nextward",21,18,1);
 clearPoint17(71,80);clearPoint17(55,86);
 
 /* ---------- landing, the next-current gate, doors ---------- */
-LANDINGS.push({id:"nextmere",label:"Land at Nextmere",verb:"LAND",
+LANDINGS.push({id:"nextmere",label:"Land at Nextmere",verb:"GO",
   x:70.5,y:83.5,dir:"left",shipX:75.5,shipY:84.5,heading:0,music:.8,
   toast:"Ashore at Nextmere",sub:"Tomorrow meadows, dawnpear terraces, and light kept next."});
 var _shipLocation17=shipLocation;

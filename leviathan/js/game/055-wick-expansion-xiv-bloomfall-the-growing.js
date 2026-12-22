@@ -309,7 +309,7 @@ addPickup("tonic","rootward",31,20,1);
 addPickup("goldberry","rootward",21,18,1);
 
 /* ---------- landing, the growing-current gate, doors -------- */
-LANDINGS.push({id:"bloomfall",label:"Land at Bloomfall",verb:"LAND",
+LANDINGS.push({id:"bloomfall",label:"Land at Bloomfall",verb:"GO",
   x:124.5,y:41.5,dir:"right",shipX:117.5,shipY:42.5,heading:Math.PI,music:.78,
   toast:"Ashore at Bloomfall",sub:"Blossom terraces, seed gardens, and light left growing."});
 var _shipLocation14=shipLocation;

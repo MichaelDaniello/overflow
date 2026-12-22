@@ -281,7 +281,7 @@ addPickup("tonic","belfry",31,20,1);
 addPickup("cloudberry","belfry",21,18,1);
 
 /* ---------- landing, the above-current gate, the doors ---------- */
-LANDINGS.push({id:"aurelith",label:"Land at Aurelith",verb:"LAND",
+LANDINGS.push({id:"aurelith",label:"Land at Aurelith",verb:"GO",
   x:85.5,y:113.5,dir:"right",shipX:79.5,shipY:113.5,heading:Math.PI,music:.72,
   toast:"Ashore at Aurelith",sub:"Dawn meadow, glass chimes, and light with opinions."});
 var _shipLocation8=shipLocation;

@@ -314,7 +314,7 @@ addPickup("amberplum","keptward",21,18,1);
 clearPoint16(45,59);clearPoint16(29,65);
 
 /* ---------- landing, the kept-current gate, doors ---------- */
-LANDINGS.push({id:"keptmere",label:"Land at Keptmere",verb:"LAND",
+LANDINGS.push({id:"keptmere",label:"Land at Keptmere",verb:"GO",
   x:44.5,y:62.5,dir:"left",shipX:49.5,shipY:63.5,heading:0,music:.8,
   toast:"Ashore at Keptmere",sub:"Amber terraces, lantern rows, and light left kept."});
 var _shipLocation16=shipLocation;

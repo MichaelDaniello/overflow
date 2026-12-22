@@ -338,7 +338,7 @@ addPickup("hearthplum","drydeep",21,18,1);
 clearPoint32(167,59);clearPoint32(178,64);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"drymere",label:"Land at Drymere",verb:"LAND",
+LANDINGS.push({id:"drymere",label:"Land at Drymere",verb:"GO",
   x:174.5,y:57.5,dir:"down",shipX:174.5,shipY:54.5,heading:Math.PI,music:.8,
   toast:"Ashore at Drymere",sub:"Emberlight terraces, ashfoam paths, and one rack left warm at every house."});
 var _shipLocation32=shipLocation;

@@ -317,7 +317,7 @@ addPickup("homeplum","homeward",21,18,1);
 clearPoint22(127,81);clearPoint22(143,87);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"returnmere",label:"Land at Returnmere",verb:"LAND",
+LANDINGS.push({id:"returnmere",label:"Land at Returnmere",verb:"GO",
   x:128.5,y:84.5,dir:"right",shipX:125.5,shipY:85.5,heading:Math.PI,music:.8,
   toast:"Ashore at Returnmere",sub:"Return terraces, returnfoam paths, and light welcomed home."});
 var _shipLocation22=shipLocation;

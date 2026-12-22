@@ -316,7 +316,7 @@ addPickup("guestplum","guestward",21,18,1);
 clearPoint21(127,3);clearPoint21(143,9);
 
 /* ---------- landing, the welcome-current gate, doors -------- */
-LANDINGS.push({id:"welcomemere",label:"Land at Welcomemere",verb:"LAND",
+LANDINGS.push({id:"welcomemere",label:"Land at Welcomemere",verb:"GO",
   x:128.5,y:6.5,dir:"right",shipX:125.5,shipY:7.5,heading:Math.PI,music:.8,
   toast:"Ashore at Welcomemere",sub:"Lantern terraces, lanternfoam paths, and light kept for whoever comes next."});
 var _shipLocation21=shipLocation;

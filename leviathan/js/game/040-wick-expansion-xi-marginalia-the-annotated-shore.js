@@ -285,7 +285,7 @@ addPickup("tonic","marginvault",31,20,1);
 addPickup("inkberry","marginvault",21,18,1);
 
 /* ---------- landing, the ink-current gate, the doors ---------- */
-LANDINGS.push({id:"marginalia",label:"Land at Marginalia",verb:"LAND",
+LANDINGS.push({id:"marginalia",label:"Land at Marginalia",verb:"GO",
   x:119.5,y:28.5,dir:"right",shipX:111.5,shipY:28.5,heading:Math.PI,music:.72,
   toast:"Ashore at Marginalia",sub:"Annotation terraces, ink pools, and light with footnotes."});
 var _shipLocation11=shipLocation;

@@ -315,7 +315,7 @@ addPickup("silverplum","afterward",21,18,1);
 clearPoint18(117,76);clearPoint18(101,82);
 
 /* ---------- landing, the after-current gate, doors -------- */
-LANDINGS.push({id:"aftermere",label:"Land at Aftermere",verb:"LAND",
+LANDINGS.push({id:"aftermere",label:"Land at Aftermere",verb:"GO",
   x:116.5,y:79.5,dir:"left",shipX:121.5,shipY:80.5,heading:0,music:.8,
   toast:"Ashore at Aftermere",sub:"Silver-reed lagoons, wakefoam paths, and light kept after next."});
 var _shipLocation18=shipLocation;

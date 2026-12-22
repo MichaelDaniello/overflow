@@ -314,7 +314,7 @@ addPickup("opalplum","laterward",21,18,1);
 clearPoint19(19,95);clearPoint19(3,101);
 
 /* ---------- landing, the later-current gate, doors -------- */
-LANDINGS.push({id:"latermere",label:"Land at Latermere",verb:"LAND",
+LANDINGS.push({id:"latermere",label:"Land at Latermere",verb:"GO",
   x:18.5,y:98.5,dir:"left",shipX:23.5,shipY:99.5,heading:0,music:.8,
   toast:"Ashore at Latermere",sub:"Opal salt terraces, mirrorfoam paths, and light kept after after."});
 var _shipLocation19=shipLocation;

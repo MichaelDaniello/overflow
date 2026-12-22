@@ -288,7 +288,7 @@ addPickup("tonic","vespers",31,20,1);
 addPickup("vesperberry","vespers",21,18,1);
 
 /* ---------- landing, the dusk-current gate, the doors ---------- */
-LANDINGS.push({id:"vesperine",label:"Land at Vesperine",verb:"LAND",
+LANDINGS.push({id:"vesperine",label:"Land at Vesperine",verb:"GO",
   x:125.5,y:56.5,dir:"right",shipX:118.5,shipY:56.5,heading:Math.PI,music:.7,
   toast:"Ashore at Vesperine",sub:"Lamp terraces, mirror pools, and light with opinions."});
 var _shipLocation10=shipLocation;

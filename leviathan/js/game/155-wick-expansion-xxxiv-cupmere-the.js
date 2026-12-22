@@ -338,7 +338,7 @@ addPickup("sipplum","cupdeep",21,18,1);
 clearPoint34(203,59);clearPoint34(214,64);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"cupmere",label:"Land at Cupmere",verb:"LAND",
+LANDINGS.push({id:"cupmere",label:"Land at Cupmere",verb:"GO",
   x:210.5,y:57.5,dir:"down",shipX:210.5,shipY:54.5,heading:Math.PI,music:.8,
   toast:"Ashore at Cupmere",sub:"Porcelainlight terraces, glazefoam paths, and one cup left filled at every house."});
 var _shipLocation34=shipLocation;
