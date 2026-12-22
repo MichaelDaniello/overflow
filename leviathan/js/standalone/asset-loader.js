@@ -34,7 +34,9 @@
     "assets/bell-wraith-hd.webp": "js/assets/bell-wraith-hd.js",
     "assets/vharune-foundry-hd.webp": "js/assets/vharune-foundry-hd.js",
     "assets/gullwing-hd.webp": "js/assets/gullwing-hd.js",
-    "assets/shared-items-hd.webp": "js/assets/shared-items-hd.js"
+    "assets/shared-items-hd.webp": "js/assets/shared-items-hd.js",
+    "assets/hollow-props-hd.webp": "js/assets/hollow-props-hd.js",
+    "assets/warden-hd.webp": "js/assets/warden-hd.js"
   };
 
   var pending = {}; // path -> [callbacks]
