@@ -367,7 +367,7 @@ function saveToSlot(i,btn){
   }
   var code=L.makeSaveCode();
   saveSlots[i]={code:code,savedAt:new Date().toISOString(),summary:slotSummary(code)};
-  setSaveStatus("Saved to slot "+(i+1)+" — "+saveSlots[i].summary+". Download the file to keep it between visits.");
+  setSaveStatus("Saved to slot "+(i+1)+" — "+saveSlots[i].summary+". Slots are kept in this browser between visits.");
   toast("SAVED — SLOT "+(i+1),saveSlots[i].summary,4200);SFX.coin();
   refreshSaveUI();
 }
@@ -641,8 +641,7 @@ function openGenericBoard(sign){
 }
 
 /* ---- drawn boards + channel buoys ---- */
-var BUOYS=[[72.5,63.5],[72.5,69.5],[50.5,79.5],[50.5,88.5],[83.5,61.5],
-           [83.5,71.5],[53.5,90.5],[63.5,90.5],[24.5,58.5]];
+var BUOYS=[]; /* night mode: the cone buoys are gone — roads now, not channels */
 function drawBoardProp(x,y,big,t){{if(typeof P!=="undefined"&&P.map==="world"&&typeof worldTiles!=="undefined"){var _bt=worldTiles[Math.floor(y)]&&worldTiles[Math.floor(y)][Math.floor(x)];if(_bt===T.SEA||_bt===T.SHALLOW)return;}}
   var bx=(x+.5)*TILE,by=(y+1)*TILE,w=big?86:56,h=big?58:40;
   ell(bx,by+4,w*.55,7,"rgba(20,50,80,.3)");
@@ -703,21 +702,21 @@ function introLines(){
   {who:"Wren Halloway",text:"You're awake. Good. I was about to start without you, and we both know how that ends — me, up a mast, explaining myself to gulls."},
   {who:"Gulvane Harbor",text:"Wren Halloway: scout, slinger, and the other half of this crew since you were both knee-high and stealing plums off the inn roof. She has been up for hours. She is always up for hours."},
   {who:"Wren Halloway",text:"Read it again? I have. 'She's yours, if you want her. Debts and all. Don't sail her alone.' The old captain knew us too well, that's the trouble. Took us aboard as kids, taught you the sword and me the sling, and left us the ship like a dare."},
-  {who:"You",text:"The Gullwing waits at the pier, bow to open water. Your ship. Your debts. Your crew of two.",choice:[
+  {who:"You",text:"The Gullwing waits at the pier, lanterns lit, kettle on. Your ship. Your debts. Your crew of two — and a whole coast of roads to walk them off on.",choice:[
     {label:"“Then we pay her off together. Same as always.”",effect:function(){
       P.q.aff["Wren Halloway"]=(P.q.aff["Wren Halloway"]||0)+2;
-      return["“Same as always.” She bumps your shoulder with hers, hard enough to count as punctuation. “Split what we earn, put the rest toward her refit. Lanterns, tanks, engine — Tomas has the list and most of our dignity already.”"]}},
+      return["“Same as always.” She bumps your shoulder with hers, hard enough to count as punctuation. “Split what we earn, put the rest toward the expedition fund. Lanterns for the dark road, stores for the bridges, the Mk II for the Crown pumps — Tomas has the list and most of our dignity already.”"]}},
     {label:"“You could still walk away, Wren.”",effect:function(){
       P.q.aff["Wren Halloway"]=(P.q.aff["Wren Halloway"]||0)+1;
-      return["She stares at you like you've suggested swimming to Sothmere. “Walk away? Captain, I have been crew since I was nine and hiding in her sail locker. You're stuck with me. The gulls have voted.”"]}},
+      return["She stares at you like you've suggested walking to Sothmere barefoot. “Walk away? Captain, I have been crew since I was nine and hiding in her sail locker. You're stuck with me. The gulls have voted.”"]}},
     {label:"“First, breakfast. Then destiny.”",effect:function(){
       P.q.aff["Wren Halloway"]=(P.q.aff["Wren Halloway"]||0)+1;
       return["“Hessa's broth, then destiny.” She is already walking. “This is why you're captain. Priorities. Also the old captain wrote the same thing in the margin, so it runs in the ship.”"]}}
   ]},
-  {who:"Wren Halloway",text:"And there's the chart. One island circled, southwest of the harbor — Sothmere, under its standing stones — and underneath, in that careful hand: 'Start there. Don't go alone.'"},
+  {who:"Wren Halloway",text:"And there's the chart. One town circled, southwest down the south road — Sothmere, under its standing stones — and underneath, in that careful hand: 'Start there. Don't go alone.'"},
   {who:"Wren Halloway",text:"Sailors say the stones hum. In G, if Old Pell's ears still work, and they do — he hears a fish think. Whatever's under there has been waiting politely for someone to come and listen."},
   {who:"Gulvane Harbor",text:"The town is waking around you: Hessa at the Drowned Bell, Tomas already arguing with a boiler at the Steamworks, the message board filling with other people's errands. Yours is circled on the chart."},
-  {who:"Wren Halloway",text:"So. Gear up in the shops, read the board if you're feeling civic, mind the Tideclamps on the south beach — and when you're ready, she's moored at the pier, east side. Southwest, captain. Together, as always."}
+  {who:"Wren Halloway",text:"So. Gear up in the shops, read the board if you're feeling civic, mind the Tideclamps on the south beach — and when you're ready, the south road runs from the beach straight to Sothmere. Southwest, captain. Together, as always."}
   ];
 }
 function playIntro(replay){
@@ -735,7 +734,7 @@ function playIntro(replay){
     placeFollowers();
     if(P.q&&P.q.scenes)P.q.scenes.introSeen=true;
     updateObjective();
-    if(!replay)toast("GULVANE HARBOR","Explore freely — shops around the plaza, message board on the dock road, the Gullwing at the pier. Talk to Wren anytime.",5600);
+    if(!replay)toast("GULVANE HARBOR","Explore freely — shops around the plaza, message board on the dock road, the Gullwing home at the pier, and the south road when you're ready. Talk to Wren anytime.",5600);
   };
   if(L.playScene)L.playScene(introLines(),done);
   else{showDialogue("Gulvane Harbor",introLines().map(function(l){return l.text}),done)}

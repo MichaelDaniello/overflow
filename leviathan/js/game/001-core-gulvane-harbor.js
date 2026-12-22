@@ -173,7 +173,7 @@ var ITEMS={
   herb:{name:"Bitter Herb",icon:"herb",color:"#6ab85a",desc:"Restores 12 HP. Mother Vess grows them by the garden wall.",use:function(){return healPlayer(12)}},
   bread:{name:"Harbor Loaf",icon:"bread",color:"#e0b878",desc:"Restores 9 HP. Fenna's morning bake, still warm.",use:function(){return healPlayer(9)}},
   shell:{name:"Spiral Shell",icon:"shell",color:"#e8d8b8",desc:"A perfect spiral from the south beach. Ondine pays well for these."},
-  gear:{name:"Brass Gear",icon:"gear",color:"#e8bc4e",desc:"A toothed steamworks gear, cut for a Gullwing-sized boiler. Tomas fits each one into the refit for ◆20 of work — hand it over at Vane Steamworks, or fit it from MENU → CREW & SHIP, while the Gullwing is moored in Gulvane. Ondine will also buy them, if you'd rather have the gold."}
+  gear:{name:"Brass Gear",icon:"gear",color:"#e8bc4e",desc:"A toothed steamworks gear, cut for a Gullwing-sized boiler. Tomas fits each one into the expedition fittings for ◆20 of work — hand it over at Vane Steamworks, or fit it from MENU → CREW & SHIP. Ondine will also buy them, if you'd rather have the gold."}
 };
 var GEAR={
   traveler:{slot:"weapon",name:"Traveler's Sword",icon:"sword",color:"#d8e4ea",atk:4,sockets:2,desc:"Your starting blade. Two empty sockets hum faintly in the guard."},
@@ -209,11 +209,11 @@ var SHOPS={
     entries:[
       {kind:"orb",id:"ember",price:70},{kind:"orb",id:"tide",price:110},
       {kind:"orb",id:"mend",price:120},{kind:"item",id:"tonic",price:26}]},
-  workshop:{title:"VANE STEAMWORKS",greet:"Tomas shouts over the boiler. “Brass, fittings, and the Gullwing fund — that's the shop!”",
+  workshop:{title:"VANE STEAMWORKS",greet:"Tomas shouts over the boiler. “Brass, fittings, and the expedition fund — that's the shop! Roads don't mend themselves, captain.”",
     entries:[
       {kind:"item",id:"gear",price:35},
-      {kind:"service",id:"fitGear",price:0,name:"Fit a Brass Gear to the Gullwing",icon:"gear",color:"#e8bc4e",desc:"Tomas works one gear from your satchel into the boiler: ◆20 toward the refit, no gold needed. The Gullwing must be moored in Gulvane — he can't fit parts to a ship that isn't here."},
-      {kind:"service",id:"fund",price:25,name:"Gullwing refit fund",icon:"ship",color:"#e8bc4e",desc:"Pay ◆25 toward the refit (◆150 total): storm lanterns, fuel tanks, then the Mk II engine. Fitting happens here, with the Gullwing moored in Gulvane."}]}
+      {kind:"service",id:"fitGear",price:0,name:"Fit a Brass Gear to the expedition",icon:"gear",color:"#e8bc4e",desc:"Tomas works one gear from your satchel into the fittings: ◆20 toward the expedition fund, no gold needed. Lanterns, bridge stores, causeway pumps — brass turns all of it."},
+      {kind:"service",id:"fund",price:25,name:"Expedition fund",icon:"ship",color:"#e8bc4e",desc:"Pay ◆25 toward the expedition (◆150 total): storm lanterns for the dark road, long-range stores for the bridges, then the Mk II engine for the Crown pumps. Fitting happens here, with the Gullwing home in her bay."}]}
 };
 var ICON_PATHS={
   potion:'<path d="M10 2h4v3.4c2.6.9 4.2 3.1 4.2 6C18.2 15.4 15.6 18 12 18s-6.2-2.6-6.2-6.6c0-2.9 1.6-5.1 4.2-6V2z" fill="COLOR"/><path d="M7.6 12.4h8.8c-.5 2.5-2.2 4-4.4 4s-3.9-1.5-4.4-4z" fill="#fff" opacity=".45"/>',

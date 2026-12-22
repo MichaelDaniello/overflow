@@ -92,11 +92,11 @@ addNPC({name:"Ysolt the Pale",role:"Magic Shop · The Ninth Tide",x:65,y:36,acti
 addNPC({name:"Tomas Vane",role:"Steamwright · Vane Steamworks",x:72,y:45,action:"workshop",
   look:{skin:"#e0aa7e",hair:"#6a4a2e",hat:"#8a6a4a",tunic:"#c88a3a",pants:"#5e4a34",apron:"#a8845e"},
   lines:["Mind the boiler, she bites when she's cold. Tomas Vane — if it steams, smokes, or lifts, it's probably mine. Steamworks is right here, east end of town.",
-    "That ship of yours, the Gullwing? Sound hull, tired everything else. She'll make Sothmere easy. Further seas are darker, longer, and push back — you'll want a stronger lantern, bigger fuel tanks, and a Mk II engine, in that order. ◆150 in the fund, gold and brass both welcome."]});
+    "That ship of yours, the Gullwing? Sound hull, tired everything else — she's home now, and the roads do the traveling. The dark road east wants storm lanterns, the marsh bridges want stores and my bridge crew, and the Crown causeway wants a Mk II driving its pumps. ◆150 in the expedition fund, gold and brass both welcome."]});
 addNPC({name:"Wren Halloway",role:"Scout & slinger · your crew",x:44,y:34,action:"companion",
   look:{skin:"#e8b88a",hair:"#a85a2e",tunic:"#58a84a",pants:"#6a5a42",cloak:"#3e7a3a",satchel:true},
   lines:["Morning, captain. Gullwing's still floating, town's still standing, and I only had to chase two gulls off your hat. Good start.",
-    "Plan's the same as we said: sail southwest to Sothmere and see what's humming under those standing stones. Split what we earn, put the rest toward her refit.",
+    "Plan's the same as we said: walk the south road to Sothmere and see what's humming under those standing stones. Split what we earn, put the rest toward the expedition fund.",
     "I'll watch your back with this sling, same as always. Just say the word."]});
 addNPC({name:"Fenna Moss",role:"Market stall",x:35,y:25,
   look:{skin:"#e0aa7e",hair:"#c89858",bun:true,tunic:"#e8a13a",skirt:"#c47f24",apron:"#fff2d8"},

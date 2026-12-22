@@ -1,11 +1,11 @@
 # Leviathan
 
 A coastal RPG of lanterns, steam, and something old stirring beyond the
-breakwater. Start in Gulvane Harbor, crew up, sail the Gullwing between
-shores, and listen to what the deep is saying back.
+breakwater. Start in Gulvane Harbor, crew up, walk the roads between
+bright towns, and listen to what the deep is saying back.
 
-Exported from the Muse artifact build (`leviathan-coastal-town`, spacing II +
-kill-the-old-assets flicker fix) for
+Exported from the Muse artifact build (`leviathan-coastal-town`, night
+mode cycle 1: roads, not sailing) for
 PC playtesting inside [overflow](https://github.com/MichaelDaniello/overflow).
 Game behavior is identical to the artifact; the only additions are the
 standalone layer described below.
@@ -56,6 +56,23 @@ gone (shadow/glow only until its sheet lands, and all early-route
 sheets preload at idle), the Gullwing draws once, and the teal market
 stall is teal again. Verified at 1920x1080 and 3440x1440: zero
 fallback tiles while walking the plaza; phone size holds 60 FPS.
+
+Night mode cycle 1 in this build: the boat-and-islands traversal is
+retired. The early sea is now a walkable continent — Gulvane Harbor,
+Gull's Rest, Sothmere, Lantern Rock, Vharune and Hollow Crown joined by
+roads, a crossroads, rest stops, signposts and road encounters. The
+Gullwing stays moored in her harbor bay as home (rest aboard, expedition
+fund); the old refit tiers are expedition fittings that open the dark
+road (storm lanterns), the washed/marsh bridges (bridge stores) and the
+drowned Crown causeways (Mk II pumps). Later shores (Cindermere,
+Frostmere, Galehaven, Vaelmere, Serein, Aurelith, the verse shores) are
+charted but their causeways are washed out until a later cycle. Ocean
+clutter is gone: cone buoys deleted, stone portals and trade boards no
+longer draw in water or on unrisen shores, lamps/signs/props standing in
+water swept. Saves migrate: a sailing save (or one from a washed-out
+shore) wakes on foot at the nearest town gate, flags and gear intact.
+Verified by BFS + collision-steered walks per tier, clutter audit (zero
+in early water), save-migration cases, and probe screenshots.
 
 ## Run it
 
@@ -119,7 +136,10 @@ leviathan/
                         167 FPS meter, 168 perf pass,
                         169 Hollow Crown biome,
                         170 real-spacing pass (early route),
-                        171 kill-the-old-assets (PC flicker fix)
+                        171 kill-the-old-assets (PC flicker fix),
+                        172 night mode cycle 1 (roads continent,
+                        expedition fund, ocean-clutter sweep,
+                        save migration)
     assets/             the 12 HD WebP atlases, base64-embedded as JS
                         modules (see "Why base64?" below)
     standalone/

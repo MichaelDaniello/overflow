@@ -608,8 +608,8 @@ var HOLD_TIERS=[
 function holdTier(){return clamp(Math.round(num("#holdTier")),0,3)}
 function holdCap8(){return window.LEVIATHAN.cargo?window.LEVIATHAN.cargo.cap():12+6*holdTier()}
 var holdEntry={kind:"service",id:"holdExpand",price:400,
-  name:"Expand the Gullwing's hold",icon:"ship",color:"#e8bc4e",
-  desc:"Tomas widens the hold for cargo: 12 → 18 crates. The Gullwing must be moored in Gulvane — he can't widen a hold that isn't here."};
+  name:"Expand the Gullwing's stores",icon:"ship",color:"#e8bc4e",
+  desc:"Tomas widens her stores for expedition cargo: 12 → 18 crates. She's home in the bay, so the work is easy to reach."};
 if(SHOPS.workshop&&!SHOPS.workshop.entries.some(function(e){return e.id==="holdExpand"}))
   SHOPS.workshop.entries.push(holdEntry);
 function refreshHoldEntry(){
