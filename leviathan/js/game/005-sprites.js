@@ -1,4 +1,3 @@
-/* Leviathan game script 005 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ---------- sprites (original, drawn in code) ---------- */
 function shadow(x,y,rx){ell(x*TILE,y*TILE,rx*TILE,rx*TILE*.36,"rgba(20,60,40,.28)")}
 function drawPerson(x,y,look,dir,walkPh,moving,opts){

@@ -1,4 +1,3 @@
-/* Leviathan game script 031 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION IX — the Second Listening (New Game+),
    Captain Odessa Rusk's personal quest & the sixth-berth decision, the
    Shore-to-Shore Regatta, and the true-form encounter in the Still Water.

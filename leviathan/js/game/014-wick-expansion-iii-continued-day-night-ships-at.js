@@ -1,4 +1,3 @@
-/* Leviathan game script 014 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion III, continued — day & night, ships at sea, deck banter */
 (function(){
 "use strict";

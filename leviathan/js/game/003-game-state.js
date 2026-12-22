@@ -1,4 +1,3 @@
-/* Leviathan game script 003 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ---------- game state ---------- */
 var P={
   x:45.5,y:33.5,dir:"up",speed:0,mode:"foot",map:"world",started:false,

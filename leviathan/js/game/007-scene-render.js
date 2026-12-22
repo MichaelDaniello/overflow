@@ -1,4 +1,3 @@
-/* Leviathan game script 007 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ---------- scene render ---------- */
 var projectiles=[];
 function render(t){
@@ -70,7 +69,7 @@ function render(t){
     });
     if(P.map==="deep")add(22.5,function(){drawPortal(18,21.5,t)});
     /* sanctum tablet */
-    var tabletAt={dungeon:[26.5,7],grotto:[22.5,7],deep:[18,7]}[P.map];
+    var tabletAt={deep:[18,7]}[P.map]; /* dungeon/grotto: painted tablet only, no old one under it */
     if(tabletAt)add(tabletAt[1],function(){
       var x=tabletAt[0]*TILE,y=tabletAt[1]*TILE;
       ell(x,y+4,20,6,"rgba(0,0,0,.35)");

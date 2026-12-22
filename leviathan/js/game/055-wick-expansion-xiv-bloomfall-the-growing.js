@@ -1,4 +1,3 @@
-/* Leviathan game script 055 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XIV — Bloomfall, the Growing
    Shore, the fourteenth shore, south of Remainder between the
    margin and the dusk: whatever the fifth verse left growing,

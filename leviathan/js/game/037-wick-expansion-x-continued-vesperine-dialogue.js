@@ -1,4 +1,3 @@
-/* Leviathan game script 037 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion X, continued — Vesperine dialogue, objectives,
    chart, menu & journal, HUD, and drawing the dusk shore */
 (function(){

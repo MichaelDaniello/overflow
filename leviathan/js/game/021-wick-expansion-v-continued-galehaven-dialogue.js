@@ -1,4 +1,3 @@
-/* Leviathan game script 021 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion V, continued — Galehaven dialogue, the chart, menu,
    journal, the tick, and drawing the storm */
 (function(){
@@ -448,19 +447,7 @@ render=function(t){
         circ(lx,ly,3.6,"#ffe9a8");
       });
     }
-    /* fitting bench by the Steamworks door */
-    if(dist(P.x,P.y,75.5,44.5)<26){
-      var bx2=75.5*TILE,by2=44.5*TILE;
-      ell(bx2,by2+8,30,7,"rgba(20,50,80,.3)");
-      R(bx2-28,by2-12,56,10,"#8a6a4a");
-      R(bx2-24,by2-2,7,14,"#6e5238");R(bx2+17,by2-2,7,14,"#6e5238");
-      circ(bx2-16,by2-18,8,"#c83a4a");circ(bx2,by2-20,8,"#5a7aa8");
-      circ(bx2+16,by2-18,8,"#8af5c8");
-      ctx.font="800 11px 'Alegreya Sans',sans-serif";ctx.textAlign="center";
-      ctx.strokeStyle="rgba(10,40,70,.85)";ctx.lineWidth=3.4;
-      ctx.strokeText("FITTING BENCH",bx2,by2-34);
-      ctx.fillStyle="#fff3d0";ctx.fillText("FITTING BENCH",bx2,by2-34);
-    }
+    if(window.__drawFittingBench)__drawFittingBench(t);
   }else if(P.map==="sky"){
     /* clouds below and around the island */
     for(var ci=0;ci<34;ci++){

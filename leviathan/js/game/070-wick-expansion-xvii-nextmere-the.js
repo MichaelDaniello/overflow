@@ -1,4 +1,3 @@
-/* Leviathan game script 070 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XVII — Nextmere, the
    Kept-Next Shore, the seventeenth shore, in the middle sea
    south of Tendermere and north of the Hollow Crown: whatever

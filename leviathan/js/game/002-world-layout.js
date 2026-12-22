@@ -1,4 +1,3 @@
-/* Leviathan game script 002 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ---------- world layout (tile units; town, beach, sea, island = one map) ---------- */
 var MW=220,MH=124,DW=48,DH=34;
 var T={GRASS:0,PATH:1,PLAZA:2,SAND:3,SEA:4,DOCK:5,DIRT:6,HILL:7,IGRASS:8,ISAND:9,DFLOOR:10,DWALL:11,DWATER:12,BRIDGE:13,SHALLOW:14};

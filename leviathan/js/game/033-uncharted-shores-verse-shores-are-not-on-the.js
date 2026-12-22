@@ -1,4 +1,3 @@
-/* Leviathan game script 033 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ===== uncharted shores: verse-shores are not on the water until the
    deep answers them into the chart. Snapshot each shore's carve so it
    can rest below the surface — open sea where it will one day stand —

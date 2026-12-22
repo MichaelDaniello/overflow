@@ -1,4 +1,3 @@
-/* Leviathan game script 016 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION IV — Cindermere Coast, crew combos,
    fishing & cooking, and Captain Odessa Rusk =================
    A layer over the proven core and Expansions II–III, in the same

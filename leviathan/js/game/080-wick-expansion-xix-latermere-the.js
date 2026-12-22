@@ -1,4 +1,3 @@
-/* Leviathan game script 080 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XIX — Latermere, the
    Kept-After-After Shore, the nineteenth shore, in the far west
    sea, west of Sothmere and north of Vaelmere:

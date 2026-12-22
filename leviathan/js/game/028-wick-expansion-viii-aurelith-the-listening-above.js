@@ -1,4 +1,3 @@
-/* Leviathan game script 028 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION VIII — Aurelith, the Listening Above,
    the ninth shore; the Unstruck Belfry and its five chimes; second
    chapters for every crew personal quest; the Vaelmere trade-charter

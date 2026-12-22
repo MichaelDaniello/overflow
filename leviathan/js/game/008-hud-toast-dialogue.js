@@ -1,4 +1,3 @@
-/* Leviathan game script 008 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ---------- HUD / toast / dialogue ---------- */
 var uiOpen=false,toastTimer=null;
 function toast(main,sub,ms){

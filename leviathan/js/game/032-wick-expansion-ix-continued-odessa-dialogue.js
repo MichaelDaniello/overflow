@@ -1,4 +1,3 @@
-/* Leviathan game script 032 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion IX, continued — Odessa dialogue, objectives, chart,
    menu & journal, HUD, and drawing the regatta and the Still Water */
 (function(){

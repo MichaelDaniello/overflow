@@ -1,4 +1,3 @@
-/* Leviathan game script 036 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion X, continued — Vespers combat, Odessa Rusk's shore
    leave, the Regatta Season ladder, and the second verse of the
    Still Water */

@@ -1,4 +1,3 @@
-/* Leviathan game script 040 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XI — Marginalia, the Annotated Shore,
    the eleventh shore, in the margin east-northeast of everything that
    came back on the chart after the second verse; the Unwritten Vault

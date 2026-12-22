@@ -1,4 +1,3 @@
-/* Leviathan game script 057 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion XIV, continued — Bloomfall dialogue, objectives,
    chart, menu & journal, HUD, and drawing the growing shore */
 (function(){

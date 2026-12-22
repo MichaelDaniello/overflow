@@ -1,4 +1,3 @@
-/* Leviathan game script 009 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ---------- interaction ---------- */
 var staticInteract=[
   {map:"world",x:14.5,y:24.5,r:2.6,label:"Examine the shrine stones",verb:"EXAMINE",fn:function(){
@@ -254,7 +253,7 @@ var LANDINGS=[
   {id:"sothmere",label:"Land on Sothmere Isle",verb:"LAND",x:43.5,y:84.5,dir:"left",
    shipX:SHIP_ISLE.x,shipY:SHIP_ISLE.y,heading:SHIP_ISLE.heading,music:.72,
    toast:"Ashore on Sothmere Isle",sub:"The Gullwing is moored at the landing, bow to open water."},
-  {id:"lantern",label:"Land on Lantern Rock",verb:"LAND",x:91.5,y:65.5,dir:"right",
+  {id:"lantern",label:"Land on Lantern Rock",verb:"LAND",x:90.5,y:65.5,dir:"right",
    shipX:86.2,shipY:65.5,heading:Math.PI,music:.66,
    toast:"Ashore on Lantern Rock",sub:"The east light turns above you, steady as a heartbeat."},
   {id:"vharune",label:"Land on Vharune",verb:"LAND",x:86.5,y:80.5,dir:"down",

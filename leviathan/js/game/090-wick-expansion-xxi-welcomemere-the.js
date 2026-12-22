@@ -1,4 +1,3 @@
-/* Leviathan game script 090 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXI — Welcomemere, the
    Shore of the Kept Welcome, the twenty-first shore, at the
    far north-east edge of the chart, beyond Somedaymere:

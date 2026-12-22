@@ -1,4 +1,3 @@
-/* Leviathan game script 029 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion VIII, continued — Belfry combat, crew personal-quest
    second chapters, the Vaelmere trade-charter consequence arc,
    festival rival rematches, hold expansions, the Epilogue Voyage,

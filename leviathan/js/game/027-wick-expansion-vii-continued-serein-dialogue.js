@@ -1,4 +1,3 @@
-/* Leviathan game script 027 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion VII, continued — Serein dialogue, the chart, menu,
    journal, objectives, and drawing the eighth shore */
 (function(){
