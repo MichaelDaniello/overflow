@@ -287,7 +287,7 @@ function updatePrompt(){
   else if(dist(P.x,P.y,ISLAND.x,ISLAND.y)<19)label="Sothmere Isle";
   else if(P.y>57)label="Harbor Dock";
   else if(P.y>47.5)label="South Beach";
-  else if(dist(P.x,P.y,76,40)<11)label="Vane Steamworks";
+  else if(dist(P.x,P.y,79,42)<11)label="Vane Steamworks";
   else if(dist(P.x,P.y,45.5,25.5)<11)label="Gulvane Plaza";
   else if(P.y<10)label="North Road";
   else label="Gulvane Harbor";
@@ -424,7 +424,7 @@ function frame(now){
     render(t);
     if(P.started)updatePrompt();
   }catch(err){
-    var el=$("err");el.style.display="block";el.textContent="Error: "+err.message;
+    if(window.__levError)window.__levError(err);else console.error(err);
   }
   requestAnimationFrame(frame);
 }

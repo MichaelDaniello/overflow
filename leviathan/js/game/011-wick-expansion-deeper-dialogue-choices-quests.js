@@ -772,7 +772,7 @@ damageEnemy=function(e,dmg,kx,ky,knock,crit){
 };
 var _killEnemy=killEnemy;
 killEnemy=function(e){
-  if(!e.kind){_killEnemy(e);
+  if(!e.kind||!KIND[e.kind]){_killEnemy(e);
     if(P.q.bounty===1&&e.type==="tideclamp"&&e.map==="world"&&e.y<57){
       P.q.bountyKills++;
       if(P.q.bountyKills>=4)toast("Bounty complete","Report to Watchman Rook in Gulvane.",4600);
