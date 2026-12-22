@@ -52,6 +52,19 @@ var FPROP={post:[0,0],smithy:[1,0],tower:[2,0],arch:[3,0],pine:[0,1],
 var CPROP={kilnforge:[0,0],inn:[1,0],kitchen:[2,0],tower:[3,0],arch:[0,1],
   pine:[1,1],lava:[2,1],brazier:[3,1],peppers:[0,2],sign:[1,2],crates:[2,2],
   rune:[3,2],spring:[0,3],cottage:[1,3],pots:[2,3],reliquary:[3,3]};
+var cellCache3={};
+function cachedCell(im,sx,sy,sw,sh,dw,dh){
+  var key=im.src+"|"+sx+","+sy+"|"+Math.round(dw)+"x"+Math.round(dh);
+  if(cellCache3[key])return cellCache3[key];
+  var scale=Math.min(1.7,(typeof SCALE==="number"?SCALE:1.6)*1.05);
+  var c=document.createElement("canvas");
+  c.width=Math.max(2,Math.round(dw*scale));c.height=Math.max(2,Math.round(dh*scale));
+  var g=c.getContext("2d");g.imageSmoothingEnabled=true;
+  g.drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);
+  if(Object.keys(cellCache3).length>220)cellCache3={};
+  cellCache3[key]=c;
+  return c;
+}
 function drawCell(im,cell,cx,baseY,hTiles,opts){
   opts=opts||{};
   if(!ready(im))return false;
@@ -62,7 +75,8 @@ function drawCell(im,cell,cx,baseY,hTiles,opts){
   if(opts.rot)ctx.rotate(opts.rot);
   if(opts.flip)ctx.scale(-1,1);
   ctx.imageSmoothingEnabled=true;
-  ctx.drawImage(im,cell[0]*320,cell[1]*320,320,320,-w/2,-h*(312/320),w,h);
+  ctx.drawImage(cachedCell(im,cell[0]*320,cell[1]*320,320,320,w,h),
+    -w/2,-h*(312/320),w,h);
   ctx.restore();
   return true;
 }
@@ -85,12 +99,19 @@ function glow(kind,x,y,r,alpha){
   ctx.drawImage(glowCache[kind],x-r,y-r,r*2,r*2);ctx.restore();
 }
 function plaque(cx,baseY,label,bg){
-  var fs=12.5;
-  ctx.font="800 "+fs+"px Cinzel,serif";
-  while(ctx.measureText(label).width>190&&fs>8){
-    fs-=.8;ctx.font="800 "+fs+"px Cinzel,serif";
+  var pc=window.__plaqueCache||(window.__plaqueCache={});
+  var hit=pc[label];
+  if(!hit){
+    var fs0=12.5;
+    ctx.font="800 "+fs0+"px Cinzel,serif";
+    while(ctx.measureText(label).width>190&&fs0>8){
+      fs0-=.8;ctx.font="800 "+fs0+"px Cinzel,serif";
+    }
+    hit=pc[label]={fs:fs0,sw:ctx.measureText(label).width+30};
   }
-  var sw=ctx.measureText(label).width+30,sh=26,sx=cx-sw/2,sy=baseY-96;
+  var fs=hit.fs;
+  ctx.font="800 "+fs+"px Cinzel,serif";
+  var sw=hit.sw,sh=26,sx=cx-sw/2,sy=baseY-96;
   ctx.strokeStyle="#3a2c1e";ctx.lineWidth=3.4;ctx.lineCap="round";
   [-1,1].forEach(function(side){
     ctx.beginPath();
@@ -492,17 +513,17 @@ var DRESS2=[
   /* frostmere */
   ["frost","tower",140.5,90.2,8.6],
   ["frost","cottage",138.5,94.2,5.6],["frost","cottage",142.5,97.2,5.2],
-  ["frost","sled",114.5,98.2,2.4],["frost","crystal",134.5,86.2,2.6],
+  ["frost","sled",114.5,98.2,2.4],["frost","crystal",132.5,90.6,2.6],
   ["frost","crystal",118.5,104.2,2.2],["frost","rune",124.5,88.2,2.6],
   ["frost","rune",128.5,88.2,2.6],["frost","icehole",131.5,104.6,2.6],
   ["frost","reliquary",135.5,101.2,2.0],["frost","spire",116.5,90.2,3.2],
   ["frost","spire",144.5,92.2,3.6],
   /* cindermere */
   ["cinder","tower",141.5,64.2,8.6],
-  ["cinder","cottage",114.5,62.2,5.4],["cinder","cottage",143.5,74.2,5.2],
+  ["cinder","cottage",143.5,74.2,5.2],
   ["cinder","pots",118.5,65.2,2.4],["cinder","peppers",120.5,78.2,2.8],
   ["cinder","peppers",122.5,80.2,2.8],["cinder","peppers",118.5,82.2,2.6],
-  ["cinder","spring",119.5,76.4,3.4],["cinder","lava",137.5,69.6,4.2],
+  ["cinder","spring",119.5,76.4,3.4],["cinder","lava",142.5,70.2,4.2],
   ["cinder","rune",130.5,64.2,2.6],["cinder","rune",134.5,64.2,2.6],
   ["cinder","reliquary",136.5,76.2,2.0]
 ];
@@ -605,7 +626,7 @@ function tintChunk(cx,cy){
     else col=t===T.DIRT||t===T.BRIDGE?"rgba(156,124,96,.96)":
       t===T.ISAND?"rgba(82,72,70,.96)":"rgba(176,148,118,.96)";
     g.fillStyle=col;
-    g.fillRect(lx*48-1,ly*48-1,50,50);
+    g.beginPath();g.ellipse(lx*48+24,ly*48+24,37,37,0,0,6.283);g.fill();
     g.fillStyle=frost?"rgba(255,255,255,.28)":"rgba(158,130,102,.22)";
     g.beginPath();
     g.ellipse(lx*48+24,ly*48+26,30,20,hash2(tx,ty)*.6,0,6.283);
@@ -689,7 +710,7 @@ function drawFoe2(e,t){
     glow("forge",cx,feet-46*e.scale*big,60*e.scale*big,.36);
   var col=e.flash>0?3:(e.telegraph>0||e.lunge>0)?2:
     (e.moving?1+Math.floor(t*5+e.t)%2:Math.floor(t*1.6+e.t)%2);
-  var h=2.5*e.scale*big*TILE,w=h*1.12;
+  var h=2.15*e.scale*big*TILE,w=h*1.12;
   ctx.save();
   ctx.translate(cx,feet);
   if(e.dir==="right")ctx.scale(-1,1);
@@ -1121,103 +1142,10 @@ var mother={name:"Elowen",x:11.5,y:10.2,dir:"down",walkPh:0,moving:false,
 var homeBackdrop=null;
 function paintHome(){
   if(homeBackdrop)return homeBackdrop;
-  var S=2,c=document.createElement("canvas");
-  c.width=HOME_W*TILE*S;c.height=HOME_H*TILE*S;
-  var g=c.getContext("2d");g.scale(S,S);
-  function rr(x,y,w,h,col){g.fillStyle=col;g.fillRect(x*TILE,y*TILE,w*TILE,h*TILE)}
-  function ell2(x,y,rx,ry,col){
-    g.fillStyle=col;g.beginPath();
-    g.ellipse(x*TILE,y*TILE,rx*TILE,ry*TILE,0,0,6.283);g.fill();
-  }
-  /* floorboards */
-  rr(0,0,HOME_W,HOME_H,"#8a5f3a");
-  for(var y=0;y<HOME_H;y++)for(var x=0;x<HOME_W;x++){
-    var h=hash2(x*3.1,y*5.7);
-    rr(x,y,1,1,h>.5?"#96683f":"#7f5734");
-    g.fillStyle="rgba(60,38,20,.55)";
-    g.fillRect(x*TILE,(y+1)*TILE-2,TILE,2);
-    g.fillRect(x*TILE+((x+y)%2)*16,y*TILE,2,TILE);
-    g.fillStyle="rgba(255,220,170,.10)";
-    g.fillRect(x*TILE,y*TILE+3,TILE,3);
-  }
-  /* walls: plaster + timber, wainscot */
-  rr(0,0,HOME_W,1.6,"#e8d8b8");rr(0,HOME_H-1,HOME_W,1,"#e8d8b8");
-  rr(0,0,1,HOME_H,"#e0cda6");rr(HOME_W-1,0,1,HOME_H,"#e0cda6");
-  rr(0,6.6,HOME_W,.9,"#e8d8b8");
-  for(var bx=0;bx<HOME_W;bx+=4){rr(bx,0,.28,1.6,"#6e4a2c");rr(bx,6.6,.28,.9,"#6e4a2c")}
-  rr(0,1.45,HOME_W,.18,"#6e4a2c");rr(0,7.35,HOME_W,.18,"#6e4a2c");
-  /* dawn windows */
-  [[6,0.25],[12,0.25],[20,0.25],[4,13.9],[16,13.9]].forEach(function(w){
-    var gr=g.createLinearGradient(0,w[1]*TILE,0,(w[1]+1.3)*TILE);
-    gr.addColorStop(0,"#ffe9b8");gr.addColorStop(1,"#f2b878");
-    g.fillStyle=gr;g.fillRect(w[0]*TILE,w[1]*TILE,1.5*TILE,1.25*TILE);
-    g.strokeStyle="#6e4a2c";g.lineWidth=4;
-    g.strokeRect(w[0]*TILE,w[1]*TILE,1.5*TILE,1.25*TILE);
-    g.beginPath();
-    g.moveTo((w[0]+.75)*TILE,w[1]*TILE);g.lineTo((w[0]+.75)*TILE,(w[1]+1.25)*TILE);
-    g.stroke();
-    ell2(w[0]+.75,w[1]+2.6,1.5,.8,"rgba(255,224,160,.20)");
-  });
-  /* rugs */
-  ell2(7,4.6,3.4,1.5,"#a8483a");ell2(7,4.6,2.9,1.2,"#c85a4a");
-  ell2(11.5,12.6,3.6,1.4,"#3a6a8a");ell2(11.5,12.6,3.1,1.1,"#4a7a9a");
-  /* bed with quilt */
-  rr(2.7,1.8,2.6,2.6,"#6e4a2c");rr(2.85,1.95,2.3,2.3,"#fff2d8");
-  rr(2.85,2.9,2.3,1.35,"#3a7a8a");
-  for(var qx=0;qx<4;qx++)for(var qy=0;qy<2;qy++)
-    rr(2.95+qx*.55,3+qy*.6,.42,.48,(qx+qy)%2?"#4a8a9a":"#f2cd72");
-  rr(3,2.05,1.1,.62,"#ffffff");
-  /* desk + letter + chart */
-  rr(7.8,1.85,2.4,1.15,"#7a5230");rr(8,1.95,1.1,.8,"#f7ecd2");
-  g.strokeStyle="#8a6a4a";g.lineWidth=2;
-  g.beginPath();g.arc(8.55*TILE,2.35*TILE,11,0,6.283);g.stroke();
-  circ2(9.8,2.25,.16,"#2a4a7a");
-  function circ2(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x*TILE,y*TILE,r*TILE,0,6.283);g.fill()}
-  /* shelf with Orbs-that-aren't (jars, books) */
-  rr(13.8,1.8,3.4,.9,"#6e4a2c");
-  ["#c85a4a","#3a7a8a","#e8a13a","#58a84a","#7a5ac8"].forEach(function(col,i){
-    rr(14+i*.55,1.92,.4,.66,col);
-  });
-  circ2(16.7,2.2,.26,"#b8e2f8");
-  /* stairs */
-  for(var si=0;si<5;si++)rr(17.8,6.9-si*.0,2.4,.18,"#5e4028");
-  rr(17.8,6.55,2.4,1.1,"#7a5230");
-  for(var sj=0;sj<4;sj++)rr(17.8,6.65+sj*.26,2.4,.09,"#5e4028");
-  /* hearth with fire */
-  rr(1.7,9.7,3.4,2.2,"#7a7a82");rr(2.1,10.1,2.6,1.5,"#3a3438");
-  ell2(3.4,11.1,.85,.5,"#e07a3a");ell2(3.4,11.05,.5,.34,"#f2cd72");
-  ell2(3.4,11.6,2.2,.9,"rgba(255,190,110,.22)");
-  rr(2.6,10.85,1.6,.28,"#5e4028");
-  /* table + breakfast */
-  rr(9.8,10.8,3.4,1.9,"#7a5230");rr(9.95,10.95,3.1,1.6,"#96683f");
-  ell2(10.8,11.6,.42,.3,"#fff6e8");ell2(12.3,11.6,.42,.3,"#fff6e8");
-  ell2(11.55,11.35,.5,.34,"#c89864");
-  circ2(11.55,12.05,.2,"#8a5f3a");
-  /* counter + kettle */
-  rr(18.8,9.8,3.6,1.2,"#6e4a2c");
-  ell2(20,10.35,.45,.36,"#4a4a52");ell2(21.3,10.4,.34,.28,"#b8b8c0");
-  /* bench, door mat, boots */
-  rr(4.8,12.9,2.2,.7,"#7a5230");
-  rr(10.8,14.1,2.4,.8,"#a8483a");
-  rr(9.6,14.25,.5,.62,"#4a3423");rr(10.2,14.25,.5,.62,"#4a3423");
-  /* hanging herbs + lantern */
-  [6,8,15].forEach(function(hx){
-    g.strokeStyle="#4a6a3a";g.lineWidth=3;
-    g.beginPath();g.moveTo(hx*TILE,7.5*TILE);g.lineTo(hx*TILE,8.3*TILE);g.stroke();
-    ell2(hx,8.55,.34,.42,"#58a84a");
-  });
-  ell2(12,8.6,1.6,.9,"rgba(255,224,160,.20)");
-  circ2(12,8.35,.22,"#ffe9a8");
-  /* picture: the Gullwing, framed */
-  rr(10.4,.3,2.2,1.15,"#6e4a2c");rr(10.55,.42,1.9,.92,"#a8d8e8");
-  g.fillStyle="#7a4a28";g.beginPath();
-  g.moveTo(10.85*TILE,1.15*TILE);g.lineTo(12.15*TILE,1.15*TILE);
-  g.lineTo(11.9*TILE,1.32*TILE);g.lineTo(11.1*TILE,1.32*TILE);g.closePath();g.fill();
-  g.fillStyle="#fff6e0";g.beginPath();
-  g.moveTo(11.5*TILE,.55*TILE);g.lineTo(11.5*TILE,1.1*TILE);
-  g.lineTo(12.05*TILE,1.08*TILE);g.closePath();g.fill();
-  homeBackdrop=c;
-  return c;
+  var im=new Image();
+  im.src="assets/home-interior-hd.webp";
+  homeBackdrop=im;
+  return im;
 }
 function drawHome(t){
   var dpr=cv.dataset.dpr||1;
@@ -1225,7 +1153,10 @@ function drawHome(t){
   ctx.fillStyle="#2a1e14";ctx.fillRect(0,0,cv.width,cv.height);
   ctx.setTransform(SCALE,0,0,SCALE,VW*dpr/2-cam.x*SCALE,VH*dpr/2-cam.y*SCALE);
   ctx.imageSmoothingEnabled=true;
-  ctx.drawImage(paintHome(),0,0,HOME_W*TILE,HOME_H*TILE);
+  var _hb=paintHome();
+  if(_hb.complete&&_hb.naturalWidth)
+    ctx.drawImage(_hb,0,0,HOME_W*TILE,HOME_H*TILE);
+  else{ctx.fillStyle="#5e4028";ctx.fillRect(0,0,HOME_W*TILE,HOME_H*TILE)}
   /* hearth flicker */
   glow("forge",3.4*TILE,11*TILE,74,.5+.14*Math.sin(t*9));
   glow("warm",12*TILE,8.4*TILE,58,.42+.08*Math.sin(t*7));
@@ -1431,19 +1362,21 @@ render=function(t){
 function openingSteps(){
   return[
   {fn:function(){
-      P.map="home";P.mode="foot";P.x=3.9;P.y=3.4;P.dir="right";P.moving=false;
+      /* beside the bed, not on it: the painted bed ends near x=7.9,
+         so he wakes standing on the floorboards at its foot */
+      P.map="home";P.mode="foot";P.x=9.7;P.y=6.55;P.dir="down";P.moving=false;
       wrenNPC.x=20.5;wrenNPC.y=12.8;wrenNPC.dir="left";
       mother.x=11.5;mother.y=10.2;mother.dir="down";
       cam.x=7*TILE;cam.y=4.5*TILE;
       if(P.q&&P.q.scenes)P.q.scenes.introSeen=true;
     },cam:[7,4.5],emote:["captain","zzz"]},
   {wait:1.1},
-  {say:{who:"Home",text:"Dawn, and the house smells of broth and lamp oil. Upstairs, the captain of the Gullwing is asleep in his own bed, in his own house, with a letter sealed in blue wax on the desk and absolutely no intention of waking up for it."}},
-  {move:["wren",[[18.6,12.8],[18.6,7.6],[18.6,4.6],[10.5,4.6],[6.2,4.4]]],speed:3.1},
+  {say:{who:"Home",text:"Dawn, and the house smells of broth and lamp oil. Upstairs, the captain of the Gullwing is asleep on his feet beside his own bed, in his own house, with a letter sealed in blue wax on the desk and absolutely no intention of waking up for it."}},
+  {move:["wren",[[18.6,12.8],[18.6,7.6],[18.6,6.2],[13.4,6.3],[11.9,6.6]]],speed:3.1},
   {face:["wren","left"],emote:["wren","bang"]},
   {say:{who:"Wren Halloway",text:"Up. The mail packet's gone, the letter's read itself twice out of boredom, and your mother has made enough breakfast for a crew of six. There are two of us, captain. Two."}},
   {emote:["captain","bang"],wait:.5},
-  {move:["captain",[[5.2,4.4]]],speed:1.6},
+  {move:["captain",[[11.1,6.8]]],speed:1.6},
   {face:["captain","right"],face2:null},
   {say:{who:"You",text:"Wren is already armed. Wren is always already armed. She has a key to this house, a bowl for her sling stones by the door, and opinions about your sleep schedule that she delivers like weather reports.",choice:[
     {label:"“You have a key. You could knock.”",effect:function(){aff("Wren Halloway",1);
@@ -1453,12 +1386,14 @@ function openingSteps(){
     {label:"“Five more minutes.”",effect:function(){aff("Wren Halloway",1);
       return["“Five more minutes and your mother feeds your share to the gulls and tells them your secrets.” She holds up the letter. “Gullwing's yours, captain. Debts and all. Sothmere's circled. 'Don't go alone.' The old captain knew us too well.”"]}}
   ]}},
-  {move:["wren",[[10.5,4.6],[18.6,4.6],[18.6,7.6]]],speed:3.0},
-  {move:["captain",[[10.5,4.8],[18.6,4.8],[18.6,8.6],[14.5,10.8]]],speed:2.9},
-  {fn:function(){wrenNPC.x=13.4;wrenNPC.y=10.9;wrenNPC.dir="left"},
-   cam:[11.5,11],emote:["mother","heart"]},
+  /* down the stairs and west along the south floor to the rug by the
+     table — not onto the bench by the stairs */
+  {move:["wren",[[13.4,6.3],[18.6,6.2],[18.6,7.6],[18.2,10.5],[17.2,13.4],[14.8,14.4],[12.4,14.55]]],speed:3.0},
+  {move:["captain",[[13.4,6.8],[18.6,6.8],[18.6,8.6],[18.0,11.5],[16.8,13.8],[13.5,14.6],[10.3,14.55]]],speed:2.9},
+  {fn:function(){wrenNPC.dir="up"},
+   cam:[11.3,11.8],emote:["mother","heart"]},
   {face:["captain","up"]},
-  {say:{who:"Elowen — your mother",text:"There's my captain, vertical at last. Sit. Eat. And Wren, love, sit where I can see you — is that your... friend... going to want the good jam, or shall I pretend I didn't make it?"}},
+  {say:{who:"Elowen — your mother",text:"There's my captain, vertical at last. Sit. Eat. And Wren, love, sit where I can see you — is that your Orb-runner... friend... going to want the good jam, or shall I pretend I didn't make it?"}},
   {emote:["wren","sweat"],wait:.6},
   {say:{who:"Wren Halloway",text:"Friend, scout, and Orb-runner, in that order on weekdays. I run the shore roads ahead of crews — read the crab sign, mark the washed bridges, carry Orbs between towns in a padded satchel so they don't dream at each other. The harbor pays me. The roads tolerate me. Your son feeds me, when he remembers he's a captain."}},
   {say:{who:"Elowen — your mother",text:"Orb-runner. Hm. When I was your age we called it 'the girl who checks his door at dawn.' Eat, both of you. A crew of two, a ship with debts, and a road to Sothmere — you'll want the good jam. I made it for the... friend."}},
@@ -1470,11 +1405,11 @@ function openingSteps(){
     {label:"“First, more jam. Then destiny.”",effect:function(){aff("Wren Halloway",1);aff("Elowen",1);
       return["“Priorities,” Wren says, passing the jam before you finish asking, the way she passes everything: early, and exactly where your hand was going to be."]}}
   ]}},
-  {move:["mother",[[11.5,11.8]]],speed:1.4},
+  {move:["mother",[[13.2,11.4],[13.8,12.6]]],speed:1.4},
   {say:{who:"Elowen — your mother",text:"Gear up in the shops, read the board if you're feeling civic, mind the Tideclamps on the south beach. And Wren — bring him home in the same number of pieces. That's the whole of my asking."}},
   {say:{who:"Wren Halloway",text:"Same number of pieces, Elowen. Scout's honor. Southwest, captain — together, as always."}},
-  {move:["wren",[[12.6,12.8],[12,13.8]]],speed:2.8},
-  {move:["captain",[[12,12.6],[12,13.9]]],speed:2.8},
+  {move:["wren",[[12.2,14.3]]],speed:2.8},
+  {move:["captain",[[11.2,14.2],[12,14.3]]],speed:2.8},
   {fn:function(){
       exitHome();
       P.x=37.5;P.y=45.2;P.dir="down";
@@ -1569,6 +1504,10 @@ function triggerCheck(){
 
 /* ---------- save migration + re-assert ---------- */
 function reassertEast(){
+  var gen=window.__shoreSyncGen||0;
+  reassertEast._n=(reassertEast._n||0)+1;
+  if(reassertEast._gen===gen&&reassertEast._n%12!==0){assertGates2();return}
+  reassertEast._gen=gen;
   for(var k in laid){
     var p=k.split(","),x=+p[0],y=+p[1],rec=laid[k];
     var cur=tileAt(x,y);
