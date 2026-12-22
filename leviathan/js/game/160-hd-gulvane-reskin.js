@@ -14,7 +14,7 @@
    - the Drowned Bell Inn is enterable: authored interior, Hessa at
      the bar (same dialogue, same rest shop), hearth, exit door
    - gorgeous animated water everywhere the sea shows
-   Bake-off / art-test tabs stay for comparison. — Wick
+   — Wick
    ===================================================================== */
 (function(){
 "use strict";

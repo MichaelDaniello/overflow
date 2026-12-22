@@ -29,7 +29,11 @@
   .volRow{display:grid;grid-template-columns:52px 1fr 38px;align-items:center;gap:9px;margin:9px 0;font-weight:800;font-size:13px;color:#eaf7ff}
   .volRow output{text-align:right;color:#ffe08a;font-variant-numeric:tabular-nums}
   .volRow input[type=range]{width:100%;accent-color:#f2cd72;height:28px;cursor:pointer}
-  #muteToggle{width:100%;margin-top:8px;min-height:40px;border-radius:7px;border:2px solid #f2cd72;background:rgba(242,205,114,.16);color:#fff3d0;font-weight:800;letter-spacing:.06em}
+  #muteToggle,#fpsToggle{width:100%;margin-top:8px;min-height:40px;border-radius:7px;border:2px solid #f2cd72;background:rgba(242,205,114,.16);color:#fff3d0;font-weight:800;letter-spacing:.06em}
+  #fpsMeter{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:6;padding:4px 11px;border-radius:999px;background:rgba(16,44,84,.82);border:1.5px solid rgba(242,205,114,.75);color:#fff3d0;font-size:12px;font-weight:800;letter-spacing:.08em;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}
+  #fpsMeter.warn{color:#ffd98a;border-color:rgba(255,190,90,.9)}
+  #fpsMeter.low{color:#ffb09a;border-color:rgba(240,130,100,.95)}
+  @media (max-width:640px){#fpsMeter{top:calc(88px + env(safe-area-inset-top,0px));font-size:11px;padding:3px 9px}}
   #objective{position:absolute;top:calc(118px + env(safe-area-inset-top,0px));left:12px;max-width:252px;padding:7px 11px;font-size:13px;line-height:1.35;color:#eaf7ff;background:rgba(16,52,96,.78);border-left:3px solid #f2cd72;border-radius:0 8px 8px 0}
   #objective b{color:#ffe08a}
   #prompt{position:absolute;left:50%;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(8px);padding:9px 18px;font-weight:800;font-size:15px;color:#fff8e6;opacity:0;transition:opacity .18s,transform .18s;white-space:nowrap;max-width:calc(100vw - 20px);overflow:hidden;text-overflow:ellipsis}
