@@ -331,7 +331,7 @@ addPickup("hingefig","latchdeep",21,18,1);
 clearPoint27(37,69);clearPoint27(52,74);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"latchmere",label:"Land at Latchmere",verb:"LAND",
+LANDINGS.push({id:"latchmere",label:"Land at Latchmere",verb:"GO",
   x:38.5,y:72.5,dir:"right",shipX:34.5,shipY:71,heading:Math.PI,music:.8,
   toast:"Ashore at Latchmere",sub:"Latchlight terraces, hingefoam paths, and one door unlatched in every house."});
 var _shipLocation27=shipLocation;

@@ -338,7 +338,7 @@ addPickup("restplum","chairdeep",21,18,1);
 clearPoint33(185,59);clearPoint33(196,64);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"chairmere",label:"Land at Chairmere",verb:"LAND",
+LANDINGS.push({id:"chairmere",label:"Land at Chairmere",verb:"GO",
   x:192.5,y:57.5,dir:"down",shipX:192.5,shipY:54.5,heading:Math.PI,music:.8,
   toast:"Ashore at Chairmere",sub:"Honeylight terraces, cushionfoam paths, and one chair left pulled up at every house."});
 var _shipLocation33=shipLocation;

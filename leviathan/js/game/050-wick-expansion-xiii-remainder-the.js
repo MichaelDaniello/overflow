@@ -173,11 +173,10 @@ var REMAINDER={x:138,y:15.5,rx:8,ry:4.4};
   });
   LAMPS.push({x:136,y:15},{x:142,y:15},{x:138,y:18});
   LAMPS.slice(-3).forEach(function(l){worldSolid[l.y][l.x]=true});
-  CRATES.push({x:131,y:16,barrel:true},{x:146,y:18,barrel:false});
-  CRATES.slice(-2).forEach(function(c){worldSolid[c.y][c.x]=true});
-  ROCKS.push({x:146,y:11,s:1.1,remainder:true},{x:130,y:13,s:1,remainder:true},
-             {x:147,y:19,s:1.05,remainder:true});
-  ROCKS.slice(-3).forEach(function(r){worldSolid[r.y][r.x]=true});
+  CRATES.push({x:131,y:16,barrel:true});
+  CRATES.slice(-1).forEach(function(c){worldSolid[c.y][c.x]=true});
+  ROCKS.push({x:130,y:13,s:1,remainder:true});
+  ROCKS.slice(-1).forEach(function(r){worldSolid[r.y][r.x]=true});
   PALMS.push({x:130,y:17,lean:.16},{x:146,y:16,lean:-.13});
   worldSolid[17][130]=true;worldSolid[16][146]=true;
   SIGNS.push({x:132,y:15,name:"Remainder Board",lines:[
@@ -296,7 +295,7 @@ addPickup("tonic","unrevised",31,20,1);
 addPickup("wildberry","unrevised",21,18,1);
 
 /* ---------- landing, the uncorrected-current gate, doors ---- */
-LANDINGS.push({id:"remainder",label:"Land at Remainder",verb:"LAND",
+LANDINGS.push({id:"remainder",label:"Land at Remainder",verb:"GO",
   x:132.5,y:17.5,dir:"right",shipX:126.5,shipY:18.5,heading:Math.PI,music:.76,
   toast:"Ashore at Remainder",sub:"Wild terraces, unpruned hedges, and light with no editor."});
 var _shipLocation13=shipLocation;

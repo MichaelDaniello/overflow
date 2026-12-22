@@ -636,15 +636,7 @@ if(window.LEVIATHAN&&typeof LEVIATHAN.loadSaveCode==="function"){
     return _loadSaveL(code);
   };
 }
-cv.addEventListener("pointerdown",function(e){
-  if(!COT.open||uiOpen)return;
-  e.stopPropagation();e.preventDefault();
-  var dpr=cv.dataset.dpr||1;
-  COT.click={
-    x:COT.cam.x+(e.clientX*dpr)/COT.cam.zoom,
-    y:COT.cam.y+(e.clientY*dpr)/COT.cam.zoom
-  };
-},true);
+/* interior tap-to-move removed (cycle 9): joystick + buttons only */
 function sheetSpriteL(im,row,col,x,feetY,hPx,flip){
   var cw=im.naturalWidth/4,ch=im.naturalHeight/4;
   var w=cw*hPx/ch;
@@ -755,17 +747,12 @@ function overlayL(t){
         4.5+ph*11,"#f4f6f8");
       ctx.globalAlpha=1;
     }
-    /* gulls circling the light */
-    ctx.strokeStyle="rgba(255,255,255,.92)";ctx.lineWidth=2.8;ctx.lineCap="round";
-    for(i=0;i<3;i++){
+    /* gulls circling: painted sprites */
+    if(window.__purgeGull)for(i=0;i<3;i++){
       var ga=t*(.16+i*.04)+i*2.2;
-      var gx=(95+Math.cos(ga)*(6+i*2.2))*TILE;
-      var gy=(66+Math.sin(ga)*(3+i*.8))*TILE-66-i*15;
-      var flap=Math.sin(t*7+i*2)*6.5;
-      ctx.beginPath();
-      ctx.moveTo(gx-12,gy-flap);ctx.quadraticCurveTo(gx-4,gy+2,gx,gy);
-      ctx.quadraticCurveTo(gx+4,gy+2,gx+12,gy-flap);ctx.stroke();
-      circ(gx,gy+1,2.8,"#ffffff");
+      __purgeGull(95+Math.cos(ga)*(6+i*2.2),
+        66+Math.sin(ga)*(3+i*.8)-(66+i*15)/TILE-.5,
+        t,Math.sin(ga)>0,.85);
     }
     /* mooring rope to the Gullwing */
     if(P.mode==="foot"&&dist(ship.x,ship.y,86.2,65.5)<3){

@@ -199,7 +199,7 @@ addPickup("potion","vault",12,20,1);
 addPickup("tonic","vault",27,20,1);
 
 /* ---------- landing, braziers, vault door & rune stones ---------- */
-LANDINGS.push({id:"frostmere",label:"Land on Frostmere Reach",verb:"LAND",
+LANDINGS.push({id:"frostmere",label:"Walk to Frostmere Reach",verb:"GO",
   x:115.5,y:95.5,dir:"right",shipX:109.5,shipY:95.5,heading:Math.PI,music:.58,
   toast:"Ashore on Frostmere Reach",sub:"Rimewatch smoke, frozen lake, and the sky rehearsing its colors."});
 var _shipLocation3=shipLocation;

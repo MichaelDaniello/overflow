@@ -339,7 +339,7 @@ addPickup("brineplum","hookdeep",21,18,1);
 clearPoint31(149,59);clearPoint31(160,64);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"hookmere",label:"Land at Hookmere",verb:"LAND",
+LANDINGS.push({id:"hookmere",label:"Land at Hookmere",verb:"GO",
   x:156.5,y:57.5,dir:"down",shipX:156.5,shipY:54.5,heading:Math.PI,music:.8,
   toast:"Ashore at Hookmere",sub:"Hooklight terraces, brinefoam paths, and one hook left ready at every house."});
 var _shipLocation31=shipLocation;

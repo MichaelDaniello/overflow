@@ -979,15 +979,7 @@ if(window.LEVIATHAN&&typeof LEVIATHAN.loadSaveCode==="function"){
     return _loadSaveV(code);
   };
 }
-cv.addEventListener("pointerdown",function(e){
-  if(!FND.open||uiOpen)return;
-  e.stopPropagation();e.preventDefault();
-  var dpr=cv.dataset.dpr||1;
-  FND.click={
-    x:FND.cam.x+(e.clientX*dpr)/FND.cam.zoom,
-    y:FND.cam.y+(e.clientY*dpr)/FND.cam.zoom
-  };
-},true);
+/* interior tap-to-move removed (cycle 9): joystick + buttons only */
 function sheetSpriteV(im,row,col,x,feetY,hPx,flip){
   var cw=im.naturalWidth/4,ch=im.naturalHeight/4;
   if(im===imgs.npcs)ch=im.naturalHeight/6;
@@ -1140,17 +1132,11 @@ function overlayV(t){
         4.5+ph2*11,"#f4f6f8");
       ctx.globalAlpha=1;
     }
-    /* gulls circling the tower */
-    ctx.strokeStyle="rgba(255,255,255,.92)";ctx.lineWidth=2.8;ctx.lineCap="round";
-    for(i=0;i<3;i++){
+    /* gulls circling the tower: painted sprites */
+    if(window.__purgeGull)for(i=0;i<3;i++){
       var ga=t*(.15+i*.04)+i*2.2;
-      var gx=(96.5+Math.cos(ga)*(5+i*2))*TILE;
-      var gy=(82+Math.sin(ga)*(2.6+i*.7))*TILE-72-i*15;
-      var flap=Math.sin(t*7+i*2)*6.5;
-      ctx.beginPath();
-      ctx.moveTo(gx-12,gy-flap);ctx.quadraticCurveTo(gx-4,gy+2,gx,gy);
-      ctx.quadraticCurveTo(gx+4,gy+2,gx+12,gy-flap);ctx.stroke();
-      circ(gx,gy+1,2.8,"#ffffff");
+      __purgeGull(96.5+Math.cos(ga)*(5+i*2),
+        82+Math.sin(ga)*(2.6+i*.7)-2.2-i*.5,t,Math.sin(ga)>0,.85);
     }
     /* petals drifting down the street */
     for(i=0;i<14;i++){

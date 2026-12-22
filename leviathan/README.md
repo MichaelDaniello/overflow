@@ -4,11 +4,54 @@ A coastal RPG of lanterns, steam, and something old stirring beyond the
 breakwater. Start in Gulvane Harbor, crew up, walk the roads between
 bright towns, and listen to what the deep is saying back.
 
-Exported from the Muse artifact build (`leviathan-coastal-town`, night
-mode cycle 1: roads, not sailing) for
-PC playtesting inside [overflow](https://github.com/MichaelDaniello/overflow).
+Exported from the Muse artifact build (`leviathan-coastal-town`,
+cycle 11: Tern's audit reassessment) for PC playtesting inside [overflow](https://github.com/MichaelDaniello/overflow).
 Game behavior is identical to the artifact; the only additions are the
 standalone layer described below.
+
+Cycles 9–11 in this build: no tap-to-move (joystick/buttons/keys
+only) and props on their own terrain with a guard that also clears
+suppressed props' solids (9); the 2026-12-22 playtest audit batch —
+cutscene HUD stands down, NEXT advance, Elowen names the Orb-runner,
+Serein loot/enemy/prompt fixes, follower separation, stale sailing
+text swept, objective flags backfilled on foot (10); and Tern's
+fresh-eyes reassessment — opening placement on the floorboards,
+wider follower marks, mobile prompt clear of the action buttons,
+title backdrop over the fountain (11). Wick built cycles 1–10 and
+parted ways; Tern maintains from 11.
+
+Cycle 8 in this build: the old-art purge. An audit script enumerated
+every canvas draw path in the game; every path that still painted flat
+procedural shapes — the home interior, the beach-shade double-draw
+under the painted umbrellas, campfires, boards, bunting, shore tint
+ovals, crystal triangles, castle rectangles, gull chevrons, and the
+procedural base functions the painted layers delegated down to — was
+removed or replaced with painted atlas art by codemod across the
+earlier modules, with module 180 as the painted substitute library
+those paths now call. Two new atlases ship with it
+(`purge-props-hd`, `home-interior-hd`); effects (shadows, glows,
+motes, snow, sparks, markers) stay effects. Saves untouched.
+
+Night mode cycle 7 in this build: verse hamlets batch four —
+Nextmere (eighth verse) south of Tendermere over the tomorrow
+causeway, Aftermere (ninth verse) east of Vharune over the afterward
+causeway, each a painted road hamlet gated by its verse with an
+arrival cutscene (new `hamlet4-npcs-hd` sheet); nine of the
+twenty-five verse shores are now painted Listening Road hamlets,
+Latermere and Somedaymere stay charted beyond washed-out lanes.
+Elowen is painted, and the early route (opening → Gulvane →
+Sothmere → Lantern Rock) has a step-by-step objective chain and
+signposts that point, in Wren's hand.
+
+Night mode cycle 6 in this build: verse hamlets batch three — the
+chain Bloomfall began walks home. Tendermere (sixth verse) is a
+painted road hamlet east of the crossroads over the hearth
+causeway, Keptmere (seventh verse) west of the south road down
+the kept lane, each gated by its verse with an arrival cutscene.
+Romance road camps, second set: three staged, regard-gated
+Captain/Wren cutscenes at any road rest stop. Spacing audit of
+the early route thinned the Gull's Rest tree cluster (the worst
+jam) and cleared continent dressing off both hamlet sites.
 
 Sothmere Isle and the Drowned Undercroft are HD in this build: painted
 standing stones and flooded arch, Brine Wraith sprite sheet, flooded
@@ -74,6 +117,23 @@ shore) wakes on foot at the nearest town gate, flags and gear intact.
 Verified by BFS + collision-steered walks per tier, clutter audit (zero
 in early water), save-migration cases, and probe screenshots.
 
+Night mode cycles 2–5 in this build: the east causeways (Frostmere,
+Cindermere) and a real cutscene system with the wake-up opening
+(cycle 2); the south causeways (Galehaven, Castle Vaelmere, Port
+Serein) and the music overhaul (cycle 3); the dawn causeway to
+Aurelith and Listening Road hamlets batch one — Vesperine, Bloomfall,
+Marginalia (cycle 4); and batch two — Errata over the correction
+causeway, Remainder over the wild causeway, each gated by its verse,
+painted folk/foes/buildings, arrival cutscenes (cycle 5). Cycle 5
+also carries a painted-biome performance pass (spatial prop buckets
+in the renderer, shore-flip-gated road re-asserts, cached sign
+plaques) and fixes the Squall Caves coffer duplicating Sanna's
+Tempest Charm (it now holds the Squall Charm). This export refresh
+brings the package fully in sync with the artifact: modules 176–177,
+the aurelith/hamlet/south-foes/painted-icons asset modules, and a
+complete asset-loader manifest (the south/serein sheets were missing
+from it, so those images 404'd in overflow).
+
 ## Run it
 
 Any static file server works — no build step, no dependencies:
@@ -125,7 +185,7 @@ leviathan/
     game.css            game stylesheet (extracted verbatim)
     standalone.css      full-window sizing for desktop tabs
   js/
-    game/               172 modules, one per <script> block of the artifact
+    game/               184 modules, one per <script> block of the artifact
                         build, numbered in load order: 000–010 core engine,
                         011+ one file per expansion/shore, 158 fix cycle
                         (save slots, intro),
@@ -139,8 +199,19 @@ leviathan/
                         171 kill-the-old-assets (PC flicker fix),
                         172 night mode cycle 1 (roads continent,
                         expedition fund, ocean-clutter sweep,
-                        save migration)
-    assets/             the 12 HD WebP atlases, base64-embedded as JS
+                        save migration),
+                        173 cycle 2 (east causeways + cutscenes),
+                        174 music overhaul, 175 cycle 3 (south
+                        causeways), 176 cycle 4 (dawn causeway +
+                        Listening Road batch one), 177 cycle 5
+                        (Listening Road batch two + perf pass),
+                        178 cycle 6 (home-water hamlets + road
+                        camps), 179 cycle 7 (Nextmere/Afternere +
+                        early-road objectives), 180 cycle 8
+                        (old-art purge substitute library; the
+                        purge itself is a codemod across the
+                        earlier modules)
+    assets/             the 43 HD WebP atlases, base64-embedded as JS
                         modules (see "Why base64?" below)
     standalone/
       asset-loader.js   lazy image loader: intercepts the game's
@@ -174,6 +245,9 @@ already asks for those paths.
    - Save-panel copy: slots "are kept in this browser between visits"
    - "bundled with the artifact" → "bundled with the game"
 4. Keep `js/standalone/*` and `css/standalone.css` as-is; they are not part
-   of the artifact build.
+   of the artifact build. `index.html` must load
+   `js/standalone/asset-loader.js` before the game modules (it
+   intercepts the `assets/*.webp` requests) and `js/standalone/pc.js`
+   after them.
 5. Smoke-test: title → BEGIN EXPLORING → intro → Gulvane plaza, save to a
    slot, reload, confirm the slot is still there.

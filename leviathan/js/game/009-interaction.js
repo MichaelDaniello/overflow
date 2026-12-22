@@ -247,19 +247,19 @@ function boardShip(){
   setMusicLevel(.62);
 }
 var LANDINGS=[
-  {id:"harbor",label:"Dock at Gulvane Harbor",verb:"DOCK",x:65.5,y:60.5,dir:"left",
+  {id:"harbor",label:"Walk to Gulvane Harbor",verb:"GO",x:65.5,y:60.5,dir:"left",
    shipX:SHIP_HOME.x,shipY:SHIP_HOME.y,heading:SHIP_HOME.heading,music:.9,
    toast:"Docked at Gulvane Harbor"},
-  {id:"sothmere",label:"Land on Sothmere Isle",verb:"LAND",x:43.5,y:84.5,dir:"left",
+  {id:"sothmere",label:"Walk to Sothmere Isle",verb:"GO",x:43.5,y:84.5,dir:"left",
    shipX:SHIP_ISLE.x,shipY:SHIP_ISLE.y,heading:SHIP_ISLE.heading,music:.72,
    toast:"Ashore on Sothmere Isle",sub:"The Gullwing is moored at the landing, bow to open water."},
-  {id:"lantern",label:"Land on Lantern Rock",verb:"LAND",x:90.5,y:65.5,dir:"right",
+  {id:"lantern",label:"Walk to Lantern Rock",verb:"GO",x:90.5,y:65.5,dir:"right",
    shipX:86.2,shipY:65.5,heading:Math.PI,music:.66,
    toast:"Ashore on Lantern Rock",sub:"The east light turns above you, steady as a heartbeat."},
-  {id:"vharune",label:"Land on Vharune",verb:"LAND",x:86.5,y:80.5,dir:"down",
+  {id:"vharune",label:"Walk to Vharune",verb:"GO",x:86.5,y:80.5,dir:"down",
    shipX:86.5,shipY:74.5,heading:-Math.PI/2,music:.7,
    toast:"Ashore on Vharune",sub:"Bells, somewhere below the cliff, ring once under water."},
-  {id:"hollow",label:"Land on the Hollow Crown",verb:"LAND",x:58.5,y:96.5,dir:"down",
+  {id:"hollow",label:"Walk to the Hollow Crown",verb:"GO",x:58.5,y:96.5,dir:"down",
    shipX:58.5,shipY:91.5,heading:-Math.PI/2,music:.45,
    toast:"Ashore on the Hollow Crown",sub:"The ring of stones holds a light the sea does not reflect."}
 ];

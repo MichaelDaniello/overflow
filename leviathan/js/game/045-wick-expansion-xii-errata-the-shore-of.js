@@ -305,7 +305,7 @@ addPickup("tonic","erratadeep",31,20,1);
 addPickup("proofberry","erratadeep",21,18,1);
 
 /* ---------- landing, the correction-current gate, the doors --- */
-LANDINGS.push({id:"errata",label:"Land at Errata",verb:"LAND",
+LANDINGS.push({id:"errata",label:"Land at Errata",verb:"GO",
   x:112.5,y:17.5,dir:"right",shipX:107.5,shipY:22.5,heading:Math.PI,music:.74,
   toast:"Ashore at Errata",sub:"Saltglass terraces, coral ribbons, and light with revisions."});
 var _shipLocation12=shipLocation;

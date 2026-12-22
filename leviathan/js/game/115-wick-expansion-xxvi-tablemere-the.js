@@ -325,7 +325,7 @@ addPickup("tablefig","tabledeep",21,18,1);
 clearPoint26(105,55);clearPoint26(120,60);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"tablemere",label:"Land at Tablemere",verb:"LAND",
+LANDINGS.push({id:"tablemere",label:"Land at Tablemere",verb:"GO",
   x:106.5,y:58.5,dir:"right",shipX:102.5,shipY:59.5,heading:Math.PI,music:.8,
   toast:"Ashore at Tablemere",sub:"Linenlight terraces, crumbfoam paths, and one place set in every house."});
 var _shipLocation26=shipLocation;

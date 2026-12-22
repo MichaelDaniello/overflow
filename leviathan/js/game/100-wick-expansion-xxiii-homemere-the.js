@@ -322,7 +322,7 @@ addPickup("duskplum","threshold",21,18,1);
 clearPoint23(4,67);clearPoint23(20,73);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"homemere",label:"Land at Homemere",verb:"LAND",
+LANDINGS.push({id:"homemere",label:"Land at Homemere",verb:"GO",
   x:5.5,y:70.5,dir:"right",shipX:2.5,shipY:71.5,heading:Math.PI,music:.8,
   toast:"Ashore at Homemere",sub:"Threshold terraces, duskfoam paths, and light welcomed home."});
 var _shipLocation23=shipLocation;

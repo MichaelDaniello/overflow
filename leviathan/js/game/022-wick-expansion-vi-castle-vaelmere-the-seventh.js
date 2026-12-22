@@ -290,7 +290,7 @@ addPickup("tonic","court",31,20,1);
 addPickup("vaelberry","court",21,18,1);
 
 /* ---------- landing, the listening-current gate, the Court door ---------- */
-LANDINGS.push({id:"vaelmere",label:"Land at Castle Vaelmere",verb:"LAND",
+LANDINGS.push({id:"vaelmere",label:"Land at Castle Vaelmere",verb:"GO",
   x:35.5,y:111.5,dir:"left",shipX:40.5,shipY:111.5,heading:0,music:.68,
   toast:"Ashore at Castle Vaelmere",sub:"Banners, kettle smoke, and a queen holding audience."});
 var _shipLocation6=shipLocation;

@@ -339,7 +339,7 @@ addPickup("rushplum","matdeep",21,18,1);
 clearPoint30(64,91);clearPoint30(75,96);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"matmere",label:"Land at Matmere",verb:"LAND",
+LANDINGS.push({id:"matmere",label:"Land at Matmere",verb:"GO",
   x:71.5,y:89.5,dir:"down",shipX:71.5,shipY:86.5,heading:Math.PI,music:.8,
   toast:"Ashore at Matmere",sub:"Wovenlight terraces, coirfoam paths, and one mat left out at every house."});
 var _shipLocation30=shipLocation;

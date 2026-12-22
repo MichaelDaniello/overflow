@@ -316,7 +316,7 @@ addPickup("tonic","sky",32,20,1);
 addPickup("stormplum","sky",22,18,1);
 
 /* ---------- landing, the storm-current gate, the portal, the vanes ---------- */
-LANDINGS.push({id:"galehaven",label:"Land at Galehaven",verb:"LAND",
+LANDINGS.push({id:"galehaven",label:"Land at Galehaven",verb:"GO",
   x:114.5,y:115.5,dir:"right",shipX:109.5,shipY:115.5,heading:Math.PI,music:.64,
   toast:"Ashore at Galehaven",sub:"Bent pines, kite strings, and weather with opinions."});
 var _shipLocation5=shipLocation;

@@ -337,7 +337,7 @@ addPickup("mosspear","stepdeep",21,18,1);
 clearPoint29(108,35);clearPoint29(119,40);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"stepmere",label:"Land at Stepmere",verb:"LAND",
+LANDINGS.push({id:"stepmere",label:"Land at Stepmere",verb:"GO",
   x:115.5,y:33.5,dir:"down",shipX:115.5,shipY:30.5,heading:Math.PI,music:.8,
   toast:"Ashore at Stepmere",sub:"Steplight terraces, mossfoam paths, and one step swept at every house."});
 var _shipLocation29=shipLocation;

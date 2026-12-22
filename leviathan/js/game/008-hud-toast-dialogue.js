@@ -216,7 +216,7 @@ function renderMenu(){
           g.desc,'<button class="rowbtn'+(eq?" equipped":"")+'" data-equip="'+id+'" '+(eq?"disabled":"")+'>'+(eq?"EQUIPPED":"EQUIP")+'</button>');
       });
     });
-    html+='<p class="flavor">Better gear waits at Arms &amp; Armor — and stranger things wait in island ruins.</p>';
+    html+='<p class="flavor">Better gear waits at Arms &amp; Armor — and stranger things wait in the old places under the roads.</p>';
   }else if(menuTab==="orbs"){
     html+='<p class="flavor" style="margin:0 0 10px">Orbs are power gathered by nature until it hardens — common ones are bought and sold in every magic shop, rare ones are sought across the world. Slot them into weapon and armor sockets; cast with R, cycle with T.</p>';
     html+='<div class="slotlabel">Slotted — '+GEAR[P.equipped.weapon].name+' '+socketDots("weapon")+' &nbsp;·&nbsp; '+GEAR[P.equipped.armor].name+' '+socketDots("armor")+'</div>';
@@ -244,8 +244,8 @@ function renderMenu(){
     html+=rowHTML("herb","#8ad86a","Wren Halloway · Lv "+P.lv,"Scout &amp; slinger, your crew since childhood. Covers you in a fight and knows every path out of town.");
     html+=P.marenJoined?
       rowHTML("moon","#a8e2f8","Maren Quill · Lv "+P.lv,"Keeper of the east light, chart-maker of dark water. Throws frost-sparks and reads weather like print.")
-      :rowHTML("moon","#7a9ab0","— empty berth —","A lantern-keeper on Lantern Rock, east past the dark water, charts shores she has never sailed.");
-    html+=rowHTML("orb","#7a9ab0","— empty berth —","Others will join at other towns, castles, and focal points of the journey.");
+      :rowHTML("moon","#7a9ab0","— a place kept —","A lantern-keeper on Lantern Rock, east past the dark water, charts roads she has never walked.");
+    html+=rowHTML("orb","#7a9ab0","— a place kept —","Others will join at other towns, castles, and focal points of the journey.");
     html+='<div class="slotlabel">The Gullwing — refit '+P.shipTier+' / 3 systems</div>';
     html+=rowHTML("ship","#e8bc4e",P.shipTier>=3?"Refitted &amp; eager":"Sound hull, tired systems",
       "<b>"+shipLocation()+".</b> "+shipCapabilities());

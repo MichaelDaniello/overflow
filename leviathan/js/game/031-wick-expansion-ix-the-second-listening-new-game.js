@@ -521,10 +521,10 @@ function landingById(id){return LANDINGS.filter(function(sp){return sp.id===id})
 var RACES=[
   {id:"gullrest",name:"Gulvane → Gull's Rest",from:"harbor",to:"gullrest",
    buoys:[[52,66],[34,72]],rival:"Old Pell (retired, allegedly)",speed:5.1,par:26,prize:120,
-   known:function(){return P.q.visitedGull},gate:"Land on Gull's Rest first — west, past the breakwater."},
+   known:function(){return P.q.visitedGull},gate:"Walk to Gull's Rest first — west, past the breakwater."},
   {id:"sothmere",name:"Gulvane → Sothmere Isle",from:"harbor",to:"sothmere",
    buoys:[[58,72],[40,76]],rival:"Captain Rhea Voss",speed:5.4,par:28,prize:180,
-   known:function(){return P.visitedIsland},gate:"Land on Sothmere Isle first — southwest, under the standing stones."},
+   known:function(){return P.visitedIsland},gate:"Walk to Sothmere Isle first — southwest, under the standing stones."},
   {id:"lantern",name:"Gulvane → Lantern Rock",from:"harbor",to:"lantern",
    buoys:[[82,66],[96,76]],rival:"Captain Odessa Rusk",speed:6.1,par:30,prize:260,
    known:function(){return P.visitedLantern},gate:"Storm lanterns first, then Lantern Rock — Tomas Vane fits the array."},

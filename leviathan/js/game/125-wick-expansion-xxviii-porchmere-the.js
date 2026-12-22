@@ -335,7 +335,7 @@ addPickup("eaveplum","porchdeep",21,18,1);
 clearPoint28(69,101);clearPoint28(82,106);
 
 /* ---------- landing, the return-current gate, doors -------- */
-LANDINGS.push({id:"porchmere",label:"Land at Porchmere",verb:"LAND",
+LANDINGS.push({id:"porchmere",label:"Land at Porchmere",verb:"GO",
   x:70.5,y:104.5,dir:"right",shipX:66.5,shipY:103,heading:Math.PI,music:.8,
   toast:"Ashore at Porchmere",sub:"Porchlight terraces, rainfoam paths, and one porch light on in every house."});
 var _shipLocation28=shipLocation;

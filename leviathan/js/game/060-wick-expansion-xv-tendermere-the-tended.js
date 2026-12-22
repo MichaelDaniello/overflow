@@ -311,7 +311,7 @@ addPickup("tonic","hearthward",31,20,1);
 addPickup("hearthapple","hearthward",21,18,1);
 
 /* ---------- landing, the tended-current gate, doors --------- */
-LANDINGS.push({id:"tendermere",label:"Land at Tendermere",verb:"LAND",
+LANDINGS.push({id:"tendermere",label:"Land at Tendermere",verb:"GO",
   x:64.5,y:72.5,dir:"right",shipX:57.5,shipY:73.5,heading:Math.PI,music:.8,
   toast:"Ashore at Tendermere",sub:"Hearth terraces, orchard rows, and light left tended."});
 var _shipLocation15=shipLocation;

@@ -318,7 +318,7 @@ addPickup("pearlplum","somedayward",21,18,1);
 clearPoint20(124,3);clearPoint20(108,9);
 
 /* ---------- landing, the someday-current gate, doors -------- */
-LANDINGS.push({id:"somedaymere",label:"Land at Somedaymere",verb:"LAND",
+LANDINGS.push({id:"somedaymere",label:"Land at Somedaymere",verb:"GO",
   x:123.5,y:6.5,dir:"left",shipX:128.5,shipY:7.5,heading:0,music:.8,
   toast:"Ashore at Somedaymere",sub:"Starfall terraces, starfoam paths, and light kept after after after."});
 var _shipLocation20=shipLocation;
