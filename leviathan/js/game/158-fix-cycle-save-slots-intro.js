@@ -643,7 +643,7 @@ function openGenericBoard(sign){
 /* ---- drawn boards + channel buoys ---- */
 var BUOYS=[[72.5,63.5],[72.5,69.5],[50.5,79.5],[50.5,88.5],[83.5,61.5],
            [83.5,71.5],[53.5,90.5],[63.5,90.5],[24.5,58.5]];
-function drawBoardProp(x,y,big,t){
+function drawBoardProp(x,y,big,t){{if(typeof P!=="undefined"&&P.map==="world"&&typeof worldTiles!=="undefined"){var _bt=worldTiles[Math.floor(y)]&&worldTiles[Math.floor(y)][Math.floor(x)];if(_bt===T.SEA||_bt===T.SHALLOW)return;}}
   var bx=(x+.5)*TILE,by=(y+1)*TILE,w=big?86:56,h=big?58:40;
   ell(bx,by+4,w*.55,7,"rgba(20,50,80,.3)");
   R(bx-w/2+6,by-h-14,7,h+16,"#6e4a2c");R(bx+w/2-13,by-h-14,7,h+16,"#6e4a2c");

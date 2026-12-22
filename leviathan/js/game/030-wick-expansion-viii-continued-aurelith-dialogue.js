@@ -387,7 +387,7 @@ function drawMeadowFire8(x,y,t){
   ell(bx,by-13,10,4,"#3a3a44");
   R(bx+8,by-15,12,3,"#3a3a44");
 }
-function drawBoard8(x,y,t,word){
+function drawBoard8(x,y,t,word){{if(typeof P!=="undefined"&&P.map==="world"&&typeof worldTiles!=="undefined"){var _bt=worldTiles[Math.floor(y)]&&worldTiles[Math.floor(y)][Math.floor(x)];if(_bt===T.SEA||_bt===T.SHALLOW)return;}}
   var bx=x*TILE,by=y*TILE;
   ell(bx,by+6,18,5,"rgba(20,50,80,.3)");
   R(bx-3,by-30,6,36,"#6e4a2c");
@@ -460,9 +460,9 @@ render=function(t){
       if(num("#festBest")>0){
         ctx.font="800 12px 'Alegreya Sans',sans-serif";ctx.textAlign="center";
         ctx.strokeStyle="rgba(10,40,70,.85)";ctx.lineWidth=3.6;
-        ctx.strokeText(flag("rematchChampion")?"CHAMPION OF THE RAIL":"RIVAL REMATCHES",60.5*TILE,59.2*TILE);
+        ctx.strokeText(flag("rematchChampion")?"CHAMPION OF THE RAIL":"RIVAL REMATCHES",64*TILE,59.2*TILE);
         ctx.fillStyle="#fff3d0";
-        ctx.fillText(flag("rematchChampion")?"CHAMPION OF THE RAIL":"RIVAL REMATCHES",60.5*TILE,59.2*TILE);
+        ctx.fillText(flag("rematchChampion")?"CHAMPION OF THE RAIL":"RIVAL REMATCHES",64*TILE,59.2*TILE);
       }
     }
     /* hold crates ride the deck once Tomas has widened her */

@@ -116,7 +116,7 @@ drawSign=function(s){
     {flip:hash2(s.x,s.y)>.5&&!isBoard});
 };
 /* trade boards: interact points that had no board prop at all */
-var TRADE_BOARDS=[[66.5,61.5],[53.5,110.5],[86.5,111.5],[126.5,55.5],
+var TRADE_BOARDS=[[64.5,60.5],[53.5,110.5],[86.5,111.5],[126.5,55.5],
   [120.5,27.5],[110.5,15.5],[132.5,14.5],[128.5,40.5],[68.5,71.5],
   [32.5,61.5],[58.5,82.5],[104.5,78.5],[6.5,97.5]];
 var _extraPropsOld=window.__extraProps;
@@ -126,7 +126,10 @@ window.__extraProps=function(add,vis,t){
   TRADE_BOARDS.forEach(function(b){
     if(!vis(b[0],b[1]))return;
     var bt=worldTiles[Math.floor(b[1])]&&worldTiles[Math.floor(b[1])][Math.floor(b[0])];
-    if(bt===T.SEA||bt===T.SHALLOW)return; /* boards stand on land, never in water */
+    var bl=worldTiles[Math.floor(b[1])]&&worldTiles[Math.floor(b[1])][Math.floor(b[0]-1)];
+    var br2=worldTiles[Math.floor(b[1])]&&worldTiles[Math.floor(b[1])][Math.floor(b[0]+1)];
+    if(bt===T.SEA||bt===T.SHALLOW||bl===T.SEA||bl===T.SHALLOW||
+       br2===T.SEA||br2===T.SHALLOW)return; /* boards stand on land, never in water */
     add(b[1]+.4,function(){
       shadow(b[0],b[1]+.42,.52);
       drawCell("board",b[0],b[1]+.46,2.5,{});

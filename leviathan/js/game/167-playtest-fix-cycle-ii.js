@@ -363,18 +363,23 @@ window.__drawFittingBench=function(t){
   ctx.fillText(label,bx,by-49.5);
 };
 window.__drawQuayRail=function(t){
+  /* ropes first, posts over them: a straight pale line through the
+     post centres read as a seam splitting the dock. Darker rope,
+     bowed outward between posts, occluded by the posts themselves. */
   [61.7,66.3].forEach(function(px){
-    for(var py=51;py<62;py+=2.4){
+    var bow=px<64?-5:5;
+    ctx.strokeStyle="rgba(122,90,58,.95)";ctx.lineWidth=2.2;
+    ctx.lineCap="round";
+    for(var py=51;py<59.6;py+=2.4){
+      ctx.beginPath();
+      ctx.moveTo(px*TILE,(py-.35)*TILE);
+      ctx.quadraticCurveTo(px*TILE+bow,(py+.85)*TILE,px*TILE,(py+2.05)*TILE);
+      ctx.stroke();
+    }
+    for(py=51;py<62;py+=2.4){
       if(!drawCellFrom(imgLantern,[3,0],px,py+.7,1.55,false)){
         var X=px*TILE,Y=py*TILE;
         R(X-4.4,Y-17,8.8,21,"#7a5234");R(X-5.4,Y-20,10.8,5,"#96754c");
-      }
-      if(py<59.6){
-        ctx.strokeStyle="rgba(216,188,140,.9)";ctx.lineWidth=2.6;
-        ctx.lineCap="round";ctx.beginPath();
-        ctx.moveTo(px*TILE,(py-.35)*TILE);
-        ctx.quadraticCurveTo(px*TILE,(py+1.5)*TILE,px*TILE,(py+2.05)*TILE);
-        ctx.stroke();
       }
     }
   });
@@ -661,15 +666,9 @@ render=function(t){
     var tg=stripTmp.getContext("2d");
     tg.clearRect(0,0,48,48);
     tg.globalCompositeOperation="source-over";
-    var per=4,src=512/per;
-    var bx=Math.floor(tx/per),by=Math.floor(ty/per);
-    var fx=((tx%per)+per)%per,fy=((ty%per)+per)%per;
-    if(bx%2!==0)fx=per-1-fx;
-    if(by%2!==0)fy=per-1-fy;
-    tg.save();tg.translate(24,24);
-    tg.scale(bx%2!==0?-1:1,by%2!==0?-1:1);
-    tg.drawImage(groundImg,cell[0]*512+fx*src+.5,cell[1]*512+fy*src+.5,
-      src-1,src-1,-24.5,-24.5,49,49);
+    window.__texWrap(tg,groundImg,cell,tx,ty,0,0,48,128);
+    tg.save();tg.globalAlpha=.16;
+    window.__texWrap(tg,groundImg,cell,tx+37,ty+17,0,0,48,64);
     tg.restore();
     tg.globalCompositeOperation="destination-in";
     var gr;
