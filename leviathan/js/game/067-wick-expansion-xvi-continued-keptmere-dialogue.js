@@ -268,7 +268,7 @@ updateHUD=function(){
 };
 
 /* ---------- drawing: amber terrace, nameplates, boards ------ */
-function drawBoard16(x,y,t,word){
+function drawBoard16(x,y,t,word){{if(typeof P!=="undefined"&&P.map==="world"&&typeof worldTiles!=="undefined"){var _bt=worldTiles[Math.floor(y)]&&worldTiles[Math.floor(y)][Math.floor(x)];if(_bt===T.SEA||_bt===T.SHALLOW)return;}}
   var bx=x*TILE,by=y*TILE;
   ell(bx,by+6,18,5,"rgba(20,50,80,.3)");
   R(bx-3,by-30,6,36,"#6e4a2c");
@@ -401,9 +401,9 @@ render=function(t){
         ctx.font="800 12px 'Alegreya Sans',sans-serif";ctx.textAlign="center";
         ctx.strokeStyle="rgba(10,40,70,.85)";ctx.lineWidth=3.6;
         var rematch5Label="FIFTH SEASON · RUNG "+(L.rematch5Count()+1)+" / 7";
-        ctx.strokeText(rematch5Label,60.5*TILE,56.2*TILE);
+        ctx.strokeText(rematch5Label,64*TILE,56.2*TILE);
         ctx.fillStyle="#ffe8c8";
-        ctx.fillText(rematch5Label,60.5*TILE,56.2*TILE);
+        ctx.fillText(rematch5Label,64*TILE,56.2*TILE);
       }
     }
     if(dist(P.x,P.y,65.5,75.5)<30)drawBoard16(65.5,75.5,t,"REMATCH V");

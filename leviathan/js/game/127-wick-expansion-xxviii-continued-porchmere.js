@@ -264,7 +264,7 @@ updateHUD=function(){
 };
 
 /* ---------- drawing: porchlight terrace, echoes, boards -------- */
-function drawBoard28(x,y,t,word){
+function drawBoard28(x,y,t,word){{if(typeof P!=="undefined"&&P.map==="world"&&typeof worldTiles!=="undefined"){var _bt=worldTiles[Math.floor(y)]&&worldTiles[Math.floor(y)][Math.floor(x)];if(_bt===T.SEA||_bt===T.SHALLOW)return;}}
   var bx=x*TILE,by=y*TILE;
   ell(bx,by+6,18,5,"rgba(21,50,80,.3)");
   R(bx-3,by-30,6,36,"#6e4a2c");
@@ -411,9 +411,9 @@ render=function(t){
         ctx.font="800 12px 'Alegreya Sans',sans-serif";ctx.textAlign="center";
         ctx.strokeStyle="rgba(10,40,70,.85)";ctx.lineWidth=3.6;
         var rematch17Label="SEVENTEENTH SEASON · RUNG "+(L.rematch17Count()+1)+" / 7";
-        ctx.strokeText(rematch17Label,59.5*TILE,59.2*TILE);
+        ctx.strokeText(rematch17Label,64*TILE,59.2*TILE);
         ctx.fillStyle="#ffe8c8";
-        ctx.fillText(rematch17Label,59.5*TILE,59.2*TILE);
+        ctx.fillText(rematch17Label,64*TILE,59.2*TILE);
       }
     }
     if(dist(P.x,P.y,51.5,75.5)<30)drawBoard28(51.5,75.5,t,"REMATCH XVII");

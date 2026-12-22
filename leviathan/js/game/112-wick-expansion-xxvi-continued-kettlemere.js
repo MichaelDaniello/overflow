@@ -264,7 +264,7 @@ updateHUD=function(){
 };
 
 /* ---------- drawing: steamlight terrace, echoes, boards -------- */
-function drawBoard25(x,y,t,word){
+function drawBoard25(x,y,t,word){{if(typeof P!=="undefined"&&P.map==="world"&&typeof worldTiles!=="undefined"){var _bt=worldTiles[Math.floor(y)]&&worldTiles[Math.floor(y)][Math.floor(x)];if(_bt===T.SEA||_bt===T.SHALLOW)return;}}
   var bx=x*TILE,by=y*TILE;
   ell(bx,by+6,18,5,"rgba(21,50,80,.3)");
   R(bx-3,by-30,6,36,"#6e4a2c");

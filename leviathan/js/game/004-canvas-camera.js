@@ -4,7 +4,7 @@ var TILE=32,VW=0,VH=0,SCALE=1.6;
 var cam={x:45.5*TILE,y:27*TILE};
 function resize(){
   VW=innerWidth;VH=innerHeight;
-  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var dpr=Math.min(window.devicePixelRatio||1,window.__dprCap||(Math.min(innerWidth,innerHeight)<700?1.5:2));
   cv.width=VW*dpr;cv.height=VH*dpr;
   var tileScreen=clamp(Math.min(VW,VH*1.25)/19,29,47);
   SCALE=tileScreen/TILE*dpr;

@@ -331,16 +331,7 @@ function texTile(g,cell,tx,ty,dx,dy,size,span){
      mirrored at the period edge, so flagstones flow across tile and
      chunk boundaries instead of patchworking per tile */
   var per=span||6,src=512/per;
-  var bx=Math.floor(tx/per),by=Math.floor(ty/per);
-  var fx=((tx%per)+per)%per,fy=((ty%per)+per)%per;
-  if(bx%2!==0)fx=per-1-fx;
-  if(by%2!==0)fy=per-1-fy;
-  var sx=cell[0]*512+fx*src,sy=cell[1]*512+fy*src;
-  g.save();
-  g.translate(dx+size/2,dy+size/2);
-  g.scale(bx%2!==0?-1:1,by%2!==0?-1:1);
-  g.drawImage(imgs.ground,sx+.5,sy+.5,src-1,src-1,-size/2-.5,-size/2-.5,size+1,size+1);
-  g.restore();
+  window.__texWrap(g,imgs.ground,cell,tx,ty,dx,dy,size,src);
 }
 function cellFor(map,tx,ty,type){
   if(type===T.DWALL)return CELL.wall;
@@ -398,9 +389,11 @@ function buildChunk(map,cx,cy){
     }
   }
   /* macro blotches crossing tile boundaries — kills the grid */
+  for(var ncy=cy-1;ncy<=cy+1;ncy++)for(var ncx=cx-1;ncx<=cx+1;ncx++)
   for(var bi=0;bi<11;bi++){
-    var bx2=hash2(cx*13+bi,cy*7)*CS*CPT,by2=hash2(cx*7,cy*13+bi)*CS*CPT;
-    var br=42+hash2(bi,cx+cy)*105;
+    var bx2=(ncx-cx)*CS*CPT+hash2(ncx*13+bi,ncy*7)*CS*CPT,
+        by2=(ncy-cy)*CS*CPT+hash2(ncx*7,ncy*13+bi)*CS*CPT;
+    var br=42+hash2(bi,ncx+ncy)*105;
     var bg=g.createRadialGradient(bx2,by2,2,bx2,by2,br);
     bg.addColorStop(0,bi%2?"rgba(150,240,230,.06)":"rgba(6,20,38,.09)");
     bg.addColorStop(1,"rgba(0,0,0,0)");

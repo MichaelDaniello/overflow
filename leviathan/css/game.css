@@ -157,15 +157,15 @@
 .paintIcon{display:block;width:38px;height:38px;background-image:var(--shared-items-img,none);background-size:400% 400%;background-repeat:no-repeat}
 /* playtest fix cycle: HUD gives the game back its screen, both orientations */
 @media (max-width:640px),(max-height:520px){
-  #status{width:148px;padding:5px 8px 6px}
-  #status .name{font-size:11px}
+  #status{width:138px;padding:4px 7px 5px}
+  #status .name{font-size:10.5px;white-space:nowrap}
   #goldrow{font-size:10px}
-  #location{max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .hudbtn{min-height:32px;padding:4px 9px;font-size:11px}
-  #joy{width:88px;height:88px}
-  #joyKnob{width:40px;height:40px}
-  #actions{grid-template-columns:48px 48px;grid-template-rows:48px 48px;gap:7px}
-  #comboBtn,#allyBtn{width:44px!important;height:44px!important}
+  #location{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hudbtn{min-height:30px;padding:3px 8px;font-size:10.5px}
+  #joy{width:80px;height:80px}
+  #joyKnob{width:36px;height:36px}
+  #actions{grid-template-columns:44px 44px;grid-template-rows:44px 44px;gap:6px}
+  #comboBtn,#allyBtn{width:42px!important;height:42px!important}
   #comboBtn{bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
   #allyBtn{bottom:calc(224px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
   #prompt{bottom:calc(122px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:calc(100vw - 20px)}
