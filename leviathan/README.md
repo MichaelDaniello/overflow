@@ -5,9 +5,21 @@ breakwater. Start in Gulvane Harbor, crew up, walk the roads between
 bright towns, and listen to what the deep is saying back.
 
 Exported from the Muse artifact build (`leviathan-coastal-town`,
-cycle 11: Tern's audit reassessment) for PC playtesting inside [overflow](https://github.com/MichaelDaniello/overflow).
+cycles 12–13: hamlet batch five + the ALIVE overhaul) for PC playtesting inside [overflow](https://github.com/MichaelDaniello/overflow).
 Game behavior is identical to the artifact; the only additions are the
 standalone layer described below.
+
+Cycles 12–13 in this build: Serein/Dawn + desktop screenshot sweep
+and verse hamlets batch five — Latermere (tenth verse) west of
+Sothmere, Somedaymere (eleventh) north of Errata, painted road
+hamlets with arrival cutscenes (new `hamlet5-npcs-hd` sheet;
+eleven of twenty-five verse shores painted) (12); and the ALIVE
+overhaul — footprints match the painting (building bases, chests,
+followers, people), invisible walls cleared from streets, depth
+fade behind buildings/canopies, soft land-edge blends, dungeon
+void-black non-walkable with lit paths and widened corridors/
+rooms, early-route density cut and NPCs spread, touch controls
+stand down on desktop (13).
 
 Cycles 9–11 in this build: no tap-to-move (joystick/buttons/keys
 only) and props on their own terrain with a guard that also clears
