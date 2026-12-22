@@ -121,7 +121,8 @@ leviathan/
                         162 Sothmere HD, 163 Lantern Rock biome,
                         164 Vharune biome, 165 dock departure fix,
                         166 HD completion, 167 playtest fix cycle II,
-                        168 FPS meter, 169 perf pass (159, the engine
+                        168 FPS meter, 169 perf pass,
+                        170 Hollow Crown biome (159, the engine
                         bake-off, was removed with the playtest layers;
                         numbering kept)
     assets/             the HD WebP atlases, base64-embedded as JS
