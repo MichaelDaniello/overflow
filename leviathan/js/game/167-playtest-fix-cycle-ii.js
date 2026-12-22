@@ -471,15 +471,15 @@ var VARIANT_HUE={poolclamp:38,lampwraith:52,bellclamp:-32,choirwraith:-58,
 var _drawTideclampPrev=drawTideclamp,_drawWraithPrev=drawWraith;
 drawTideclamp=function(e,t){
   var hue=VARIANT_HUE[e.kind]||0;
-  if(hue){ctx.save();ctx.filter="hue-rotate("+hue+"deg) saturate(1.12)"}
+  if(hue&&!window.__perfDegraded){ctx.save();ctx.filter="hue-rotate("+hue+"deg) saturate(1.12)"}
   _drawTideclampPrev(e,t);
-  if(hue)ctx.restore();
+  if(hue&&!window.__perfDegraded)ctx.restore();
 };
 drawWraith=function(e,t){
   var hue=VARIANT_HUE[e.kind]||0;
-  if(hue){ctx.save();ctx.filter="hue-rotate("+hue+"deg) saturate(1.15)"}
+  if(hue&&!window.__perfDegraded){ctx.save();ctx.filter="hue-rotate("+hue+"deg) saturate(1.15)"}
   _drawWraithPrev(e,t);
-  if(hue)ctx.restore();
+  if(hue&&!window.__perfDegraded)ctx.restore();
 };
 var _updateEnemiesPrev=updateEnemies;
 updateEnemies=function(dt){
@@ -645,13 +645,17 @@ render=function(t){
    The painted-ground layer's soft edge transitions live in its
    closure and never reach the world chunks the later layers draw —
    hence rigid block grass/plaza/sand edges. Draw the feathered
-   strips here, over the baked ground, in world space. */
+   strips here, over the baked ground, in world space.
+   PERF: strips are baked once per 8x8-tile chunk into a cached
+   overlay canvas. The first version re-composited ~335 temp-canvas
+   gradient strips (clearRect + atlas draw + destination-in fill +
+   drawImage) EVERY frame in town — the single biggest frame cost
+   on phones. Now: ~12 overlay drawImages a frame, identical look. */
 (function(){
   var groundImg=new Image();groundImg.src="assets/gulvane-ground-hd.webp";
   var CELLG={grass:[0,0],cobble:[1,0],plaza:[2,0],dirt:[0,1],sand:[1,1]};
   var stripTmp=null;
-  function strip(tx,ty,side,cell,width,alpha){
-    if(!groundImg.complete||!groundImg.naturalWidth)return;
+  function stripInto(g,tx,ty,side,cell,width,alpha,ox,oy){
     if(!stripTmp){stripTmp=document.createElement("canvas");
       stripTmp.width=stripTmp.height=48}
     var tg=stripTmp.getContext("2d");
@@ -678,20 +682,22 @@ render=function(t){
     gr.addColorStop(1,"rgba(0,0,0,0)");
     tg.fillStyle=gr;tg.fillRect(0,0,48,48);
     tg.globalCompositeOperation="source-over";
-    ctx.drawImage(stripTmp,tx*TILE,ty*TILE,TILE,TILE);
+    g.drawImage(stripTmp,ox,oy,48,48);
   }
-  var _gc=window.__groundChunks;
-  if(!_gc)return;
-  window.__groundChunks=function(t,tx0,tx1,ty0,ty1){
-    _gc(t,tx0,tx1,ty0,ty1);
-    if(P.map!=="world")return;
-    var m=MAPS.world;
+  var CS2=8,overlayCache=new Map(),overlayFrame=0,overlayBuilds=0;
+  window.__featherStats=function(){
+    return{cached:overlayCache.size,builds:overlayBuilds};};
+  function buildOverlay(m,cx,cy){
+    var c=document.createElement("canvas");
+    c.width=c.height=CS2*48;
+    var g=c.getContext("2d");
     var dirs=[[0,-1,0],[0,1,1],[-1,0,2],[1,0,3]];
     var grassy=function(v){return v===T.GRASS||v===T.IGRASS||v===T.HILL};
     var sandy=function(v){return v===T.SAND||v===T.ISAND};
     var paved=function(v){return v===T.PATH||v===T.PLAZA};
     var water=function(v){return v===T.SEA||v===T.SHALLOW};
-    for(var ty=ty0;ty<=ty1;ty++)for(var tx=tx0;tx<=tx1;tx++){
+    for(var ly=0;ly<CS2;ly++)for(var lx=0;lx<CS2;lx++){
+      var tx=cx*CS2+lx,ty=cy*CS2+ly;
       if(tx<0||ty<0||tx>=m.w||ty>=m.h)continue;
       var ty2=m.tiles[ty][tx];
       for(var n=0;n<4;n++){
@@ -699,21 +705,69 @@ render=function(t){
         if(nx<0||ny<0||nx>=m.w||ny>=m.h)continue;
         var nt=m.tiles[ny][nx];
         if(nt===ty2)continue;
+        var ox=lx*48,oy=ly*48;
         if(grassy(nt)&&(paved(ty2)||ty2===T.DIRT))
-          strip(tx,ty,side,CELLG.grass,30,.92);
+          stripInto(g,tx,ty,side,CELLG.grass,30,.92,ox,oy);
         else if(grassy(ty2)&&(paved(nt)||nt===T.DIRT||nt===T.DOCK))
-          strip(tx,ty,side,CELLG.dirt,24,.32);
+          stripInto(g,tx,ty,side,CELLG.dirt,24,.32,ox,oy);
         else if(sandy(nt)&&grassy(ty2))
-          strip(tx,ty,side,CELLG.sand,28,.88);
+          stripInto(g,tx,ty,side,CELLG.sand,28,.88,ox,oy);
         else if(grassy(nt)&&sandy(ty2))
-          strip(tx,ty,side,CELLG.grass,26,.85);
+          stripInto(g,tx,ty,side,CELLG.grass,26,.85,ox,oy);
         else if(paved(nt)&&paved(ty2))
-          strip(tx,ty,side,nt===T.PLAZA?CELLG.plaza:CELLG.cobble,16,.6);
+          stripInto(g,tx,ty,side,nt===T.PLAZA?CELLG.plaza:CELLG.cobble,16,.6,ox,oy);
         else if(nt===T.PATH&&ty2===T.DIRT)
-          strip(tx,ty,side,CELLG.cobble,24,.7);
+          stripInto(g,tx,ty,side,CELLG.cobble,24,.7,ox,oy);
         else if(water(nt)&&grassy(ty2))
-          strip(tx,ty,side,CELLG.dirt,22,.5);
+          stripInto(g,tx,ty,side,CELLG.dirt,22,.5,ox,oy);
       }
+    }
+    overlayBuilds++;
+    return c;
+  }
+  function overlayFor(m,cx,cy,budget){
+    var key=cx+":"+cy;
+    var hit=overlayCache.get(key);
+    if(hit&&overlayFrame-hit.checked<90){
+      overlayCache.delete(key);overlayCache.set(key,hit);
+      return hit.canvas;
+    }
+    /* sig over the chunk plus its 1-tile border (strips read neighbours) */
+    var sig="";
+    for(var ly=-1;ly<=CS2;ly++)for(var lx=-1;lx<=CS2;lx++){
+      var tx=cx*CS2+lx,ty=cy*CS2+ly;
+      sig+=(tx<0||ty<0||tx>=m.w||ty>=m.h)?".":String.fromCharCode(65+m.tiles[ty][tx]);
+    }
+    if(hit&&hit.sig===sig){
+      hit.checked=overlayFrame;
+      overlayCache.delete(key);overlayCache.set(key,hit);
+      return hit.canvas;
+    }
+    if(budget.left<=0)return hit?hit.canvas:null;
+    budget.left--;
+    var canvas=buildOverlay(m,cx,cy);
+    overlayCache.set(key,{sig:sig,canvas:canvas,checked:overlayFrame});
+    while(overlayCache.size>40){
+      var first=overlayCache.keys().next().value;
+      if(first===key)break;
+      overlayCache.delete(first);
+    }
+    return canvas;
+  }
+  var _gc=window.__groundChunks;
+  if(!_gc)return;
+  window.__groundChunks=function(t,tx0,tx1,ty0,ty1){
+    _gc(t,tx0,tx1,ty0,ty1);
+    if(P.map!=="world")return;
+    if(!groundImg.complete||!groundImg.naturalWidth)return;
+    overlayFrame++;
+    var m=MAPS.world;
+    var budget={left:3};
+    var cx0=Math.floor(tx0/CS2),cx1=Math.floor(tx1/CS2);
+    var cy0=Math.floor(ty0/CS2),cy1=Math.floor(ty1/CS2);
+    for(var cy=cy0;cy<=cy1;cy++)for(var cx=cx0;cx<=cx1;cx++){
+      var ov=overlayFor(m,cx,cy,budget);
+      if(ov)ctx.drawImage(ov,cx*CS2*TILE,cy*CS2*TILE,CS2*TILE+.6,CS2*TILE+.6);
     }
   };
 })();

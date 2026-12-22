@@ -14,9 +14,12 @@ function ensureEl(){
   document.body.appendChild(el);
   return el;
 }
+var toggleBtn=null,toggleShown=null;
 function syncToggle(){
+  if(toggleShown===enabled&&toggleBtn&&toggleBtn.isConnected)return;
   var b=document.getElementById("fpsToggle");
   if(b){
+    toggleBtn=b;toggleShown=enabled;
     b.textContent="FPS COUNTER: "+(enabled?"ON":"OFF");
     b.setAttribute("aria-pressed",enabled?"true":"false");
   }

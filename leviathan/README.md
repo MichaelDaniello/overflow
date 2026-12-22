@@ -53,6 +53,16 @@ In their place, a small smoothed FPS counter sits top-centre in game,
 on by default; toggle it in SETTINGS (the speaker button). Saves and
 the world are untouched.
 
+Performance pass in this build (the phone hit 4 FPS): ground-transition
+feather strips are baked into cached per-chunk overlays instead of
+re-composited every frame, sailing water is batched into one path per
+style, ground-chunk signature checks are throttled, far-off enemies and
+NPCs update at a staggered tenth rate while near ones keep full rate,
+the interact prompt is cached, and resolution adapts — phones start at
+a 1.5 DPR cap (desktop 2) and step down if frames stay slow, shedding
+water glints and hue-filter variants while degraded. No visual or
+gameplay changes at full rate; saves and the world are untouched.
+
 ## Run it
 
 Any static file server works — no build step, no dependencies:
@@ -111,8 +121,9 @@ leviathan/
                         162 Sothmere HD, 163 Lantern Rock biome,
                         164 Vharune biome, 165 dock departure fix,
                         166 HD completion, 167 playtest fix cycle II,
-                        168 FPS meter (159, the engine bake-off, was
-                        removed with the playtest layers; numbering kept)
+                        168 FPS meter, 169 perf pass (159, the engine
+                        bake-off, was removed with the playtest layers;
+                        numbering kept)
     assets/             the HD WebP atlases, base64-embedded as JS
                         modules (see "Why base64?" below)
     standalone/
