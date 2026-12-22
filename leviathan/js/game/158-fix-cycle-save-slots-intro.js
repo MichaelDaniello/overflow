@@ -367,7 +367,7 @@ function saveToSlot(i,btn){
   }
   var code=L.makeSaveCode();
   saveSlots[i]={code:code,savedAt:new Date().toISOString(),summary:slotSummary(code)};
-  setSaveStatus("Saved to slot "+(i+1)+" — "+saveSlots[i].summary+". Slots are kept in this browser between visits.");
+  setSaveStatus("Saved to slot "+(i+1)+" — "+saveSlots[i].summary+". Download the file to keep it between visits.");
   toast("SAVED — SLOT "+(i+1),saveSlots[i].summary,4200);SFX.coin();
   refreshSaveUI();
 }

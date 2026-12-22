@@ -397,12 +397,6 @@ render=function(t){
   if(P.map==="world"){
     /* Frostmere snow, ice and spires */
     if(dist(P.x,P.y,126,97)<42||dist(ship.x,ship.y,126,97)<42){
-      for(var gy=88;gy<107;gy++)for(var gx=113;gx<140;gx++){
-        var ex=(gx+.5-126)/14,ey=(gy+.5-97)/10;
-        if(ex*ex+ey*ey>=1)continue;
-        if(hash2(gx*3,gy*7)>.42)
-          ell((gx+.5)*TILE,(gy+.62)*TILE,17,7,"rgba(244,250,255,.55)");
-      }
       ell(131*TILE,103.4*TILE,4.6*TILE,2.9*TILE,"rgba(200,238,255,.75)");
       ctx.strokeStyle="rgba(110,170,210,.8)";ctx.lineWidth=2;
       [[-3,-1,1.5,.6],[-1,1,3,-.4],[-3.4,.8,.5,-1.2]].forEach(function(c){
@@ -426,11 +420,7 @@ render=function(t){
         ctx.moveTo(rx,ry-52*r.s);ctx.lineTo(rx+13*r.s,ry);ctx.lineTo(rx+3*r.s,ry);
         ctx.closePath();ctx.fill();
       });
-      [[118,91,8],[128,91,7]].forEach(function(b){
-        R(b[0]*TILE,(b[1]+.4)*TILE,b[2]*TILE,7,"rgba(244,250,255,.95)");
-      });
       drawDoorArch(t,126.5,89.4);
-      BRAZIERS3.forEach(function(b){drawBrazier(b,t)});
       /* falling snow over the Reach */
       ctx.fillStyle="rgba(255,255,255,.85)";
       for(var si=0;si<46;si++){

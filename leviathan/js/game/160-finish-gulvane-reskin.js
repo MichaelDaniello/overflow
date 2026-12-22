@@ -610,7 +610,7 @@ drawProp("stall",s.x+1.5,s.y+2.62,3.85,false,0,hue);
 };
 drawSign=function(s){
   shadow(s.x+.5,s.y+1.02,.42);
-drawProp("sign",s.x+.5,s.y+1.05,2.35,false,0);
+drawProp("sign",s.x+.5,s.y+1.05,2.0,false,0);
 };
 drawFountain=function(t){
   ell(45.5*TILE,26.62*TILE,74,17,"rgba(24,58,44,.30)");
