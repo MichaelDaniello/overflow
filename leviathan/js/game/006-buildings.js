@@ -1,4 +1,3 @@
-/* Leviathan game script 006 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 function drawBuilding(b,t){
   var x=b.x*TILE,y=b.y*TILE,w=b.w*TILE,h=b.h*TILE;
   ell(x+w/2,y+h+8,w*.56,15,"rgba(20,60,40,.22)");

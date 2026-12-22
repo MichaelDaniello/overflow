@@ -1,4 +1,3 @@
-/* Leviathan game script 042 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion XI, continued — Marginalia dialogue, objectives,
    chart, menu & journal, HUD, and drawing the annotated shore */
 (function(){

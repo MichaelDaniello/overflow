@@ -1,4 +1,3 @@
-/* Leviathan game script 060 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XV — Tendermere, the Tended
    Shore, the fifteenth shore, in the middle sea south of
    Gulvane between home and the east light: whatever the sixth

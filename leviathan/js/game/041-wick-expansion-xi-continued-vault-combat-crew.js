@@ -1,4 +1,3 @@
-/* Leviathan game script 041 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion XI, continued — Vault combat, crew shore leave
    chapter three (Odessa included), the Regatta Season final
    against Odessa herself, and the third verse of the Still Water */

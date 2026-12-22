@@ -1,4 +1,3 @@
-/* Leviathan game script 127 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion XXVIII, continued — Porchmere dialogue,
    objectives, chart, menu & journal, HUD, and drawing the
    porch shore */

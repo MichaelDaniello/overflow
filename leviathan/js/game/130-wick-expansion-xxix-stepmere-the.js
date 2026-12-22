@@ -1,4 +1,3 @@
-/* Leviathan game script 130 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXIX — Stepmere, the
    Shore of What Was Left on the Step, the twenty-ninth shore, in
    the east water off the mainland's green shoulder, between

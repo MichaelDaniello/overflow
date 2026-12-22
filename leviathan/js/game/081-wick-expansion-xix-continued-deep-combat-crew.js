@@ -1,4 +1,3 @@
-/* Leviathan game script 081 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion XIX, continued — Deep combat, crew shore
    leave chapter ten, crew personal quests ninth chapters,
    the eighth rematch season against the whole rival

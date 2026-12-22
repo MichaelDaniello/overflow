@@ -1,4 +1,3 @@
-/* Leviathan game script 095 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXII — Returnmere, the
    Shore of the Kept Return, the twenty-second shore, at the
    far south-east sea, east of Frostmere Reach:

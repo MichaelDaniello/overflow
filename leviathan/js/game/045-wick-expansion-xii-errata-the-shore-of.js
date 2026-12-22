@@ -1,4 +1,3 @@
-/* Leviathan game script 045 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XII — Errata, the Shore of
    Corrections, the twelfth shore, written into the upper margin
    after the third verse; the Corrected Deep and its four proof

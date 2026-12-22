@@ -1,4 +1,3 @@
-/* Leviathan game script 155 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXXIV — Cupmere, the
    Shore of the Cup Left Filled, the thirty-fourth shore, in the
    east water beyond Chairmere, past

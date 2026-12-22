@@ -1,4 +1,3 @@
-/* Leviathan game script 105 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXIV — Windowmere, the
    Shore of the Light in the Window, the twenty-fourth shore, in
    the south-east sea between Vharune and Aurelith, past the bell
@@ -170,6 +169,7 @@ var WINDOW={x:97,y:101,rx:8.5,ry:4.6};
      Vharune's south shallows and a row along the south
      through Aurelith's north beach, severing neither */
   for(x=91;x<106;x++){worldTiles[96][x]=T.SHALLOW;worldSolid[96][x]=true}
+  for(x=81;x<=86;x++){worldTiles[97][x]=T.ISAND;worldSolid[97][x]=false} /* inn step shore */
   for(x=91;x<106;x++){worldTiles[106][x]=T.SHALLOW;worldSolid[106][x]=true}
   BUILDINGS.slice(-3).forEach(function(b){
     for(y=b.y;y<b.y+b.h;y++)for(x=b.x;x<b.x+b.w;x++)worldSolid[y][x]=true;

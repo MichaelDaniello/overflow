@@ -1,4 +1,3 @@
-/* Leviathan game script 085 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XX — Somedaymere, the
    Kept-After-After-After Shore, the twentieth shore, in the far north-east
    sea, north of Errata and east of the mainland hills:

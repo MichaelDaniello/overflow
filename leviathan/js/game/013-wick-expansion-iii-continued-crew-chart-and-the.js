@@ -1,4 +1,3 @@
-/* Leviathan game script 013 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion III, continued — crew, chart, and the cold water gate */
 (function(){
 "use strict";
@@ -34,7 +33,7 @@ updateFollower=function(dt){
   if(d>15){n.x=tx;n.y=ty;d=0}
   n.moving=false;
   if(d>.55){
-    var sp=clamp(d*2.4,2.2,7.8);
+    var sp=clamp(d*2.2,1.9,5.4);
     moveEntity(n,dx/d*sp*dt,dy/d*sp*dt,.3,P.map);
     n.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");
     n.moving=true;n.walkPh+=dt*sp*2.3;

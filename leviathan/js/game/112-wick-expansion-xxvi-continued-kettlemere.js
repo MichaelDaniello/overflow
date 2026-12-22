@@ -1,4 +1,3 @@
-/* Leviathan game script 112 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion XXVI, continued — Kettlemere dialogue,
    objectives, chart, menu & journal, HUD, and drawing the
    kettle-warm shore */

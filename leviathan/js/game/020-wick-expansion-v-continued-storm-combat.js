@@ -1,4 +1,3 @@
-/* Leviathan game script 020 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion V, continued — storm combat, Gullwing customization,
    the Harbor Fishing Tournament, recipe mastery, crew shore leave,
    and Captain Odessa Rusk as a summonable ally */

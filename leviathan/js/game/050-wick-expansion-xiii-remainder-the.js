@@ -1,4 +1,3 @@
-/* Leviathan game script 050 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XIII — Remainder, the
    Uncorrected Shore, the thirteenth shore, east of Errata in the
    wild margin: whatever the fourth verse left uncorrected, grown

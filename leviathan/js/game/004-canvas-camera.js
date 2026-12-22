@@ -1,4 +1,3 @@
-/* Leviathan game script 004 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ---------- canvas & camera ---------- */
 var cv=$("cv"),ctx=cv.getContext("2d");
 var TILE=32,VW=0,VH=0,SCALE=1.6;
@@ -7,7 +6,7 @@ function resize(){
   VW=innerWidth;VH=innerHeight;
   var dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=VW*dpr;cv.height=VH*dpr;
-  var tileScreen=clamp(Math.min(VW,VH*1.25)/15,34,62);
+  var tileScreen=clamp(Math.min(VW,VH*1.25)/19,29,47);
   SCALE=tileScreen/TILE*dpr;
   cv.dataset.dpr=dpr;
 }

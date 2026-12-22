@@ -1,4 +1,3 @@
-/* Leviathan game script 051 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion XIII, continued — Deep combat, crew shore leave
    chapter four, the second rematch season against the whole rival
    roster, and the fifth verse of the Still Water */

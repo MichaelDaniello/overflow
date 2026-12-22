@@ -15,27 +15,26 @@
   "use strict";
 
   var MANIFEST = {
-    "assets/captain-hd.webp": "js/assets/captain-hd.js",
     "assets/captain-walk-hd.webp": "js/assets/captain-walk-hd.js",
     "assets/gulvane-buildings-hd.webp": "js/assets/gulvane-buildings-hd.js",
     "assets/gulvane-ground-hd.webp": "js/assets/gulvane-ground-hd.js",
     "assets/gulvane-inn-hd.webp": "js/assets/gulvane-inn-hd.js",
     "assets/gulvane-npcs-a-hd.webp": "js/assets/gulvane-npcs-a-hd.js",
     "assets/gulvane-npcs-b-hd.webp": "js/assets/gulvane-npcs-b-hd.js",
-    "assets/gulvane-plaza-hd.webp": "js/assets/gulvane-plaza-hd.js",
     "assets/gulvane-props-hd.webp": "js/assets/gulvane-props-hd.js",
     "assets/brine-wraith-hd.webp": "js/assets/brine-wraith-hd.js",
     "assets/sothmere-props-hd.webp": "js/assets/sothmere-props-hd.js",
     "assets/tideclamp-hd.webp": "js/assets/tideclamp-hd.js",
     "assets/undercroft-ground-hd.webp": "js/assets/undercroft-ground-hd.js",
-    "assets/wren-hd.webp": "js/assets/wren-hd.js",
     "assets/wren-walk-hd.webp": "js/assets/wren-walk-hd.js",
     "assets/lantern-props-hd.webp": "js/assets/lantern-props-hd.js",
     "assets/lantern-chartroom-hd.webp": "js/assets/lantern-chartroom-hd.js",
     "assets/vharune-props-hd.webp": "js/assets/vharune-props-hd.js",
     "assets/vharune-npcs-hd.webp": "js/assets/vharune-npcs-hd.js",
     "assets/bell-wraith-hd.webp": "js/assets/bell-wraith-hd.js",
-    "assets/vharune-foundry-hd.webp": "js/assets/vharune-foundry-hd.js"
+    "assets/vharune-foundry-hd.webp": "js/assets/vharune-foundry-hd.js",
+    "assets/gullwing-hd.webp": "js/assets/gullwing-hd.js",
+    "assets/shared-items-hd.webp": "js/assets/shared-items-hd.js"
   };
 
   var pending = {}; // path -> [callbacks]
@@ -71,8 +70,7 @@
     get: function () { return desc.get.call(this); },
     set: function (value) {
       var v = String(value == null ? "" : value);
-      // Normalize: game code uses plain relative "assets/x.webp"; Phaser may
-      // resolve it against the page URL before assigning.
+      // Normalize: game code uses plain relative "assets/x.webp".
       var key = null;
       if (MANIFEST[v]) key = v;
       else {

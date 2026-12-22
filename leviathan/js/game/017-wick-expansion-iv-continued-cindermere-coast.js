@@ -1,4 +1,3 @@
-/* Leviathan game script 017 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion IV, continued — Cindermere Coast, beyond Frostmere */
 (function(){
 "use strict";

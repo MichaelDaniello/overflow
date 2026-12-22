@@ -1,4 +1,3 @@
-/* Leviathan game script 110 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXV — Kettlemere, the
    Shore of the Kettle Left On, the twenty-fifth shore, in
    the south-west sea between Sothmere and Vaelmere, past

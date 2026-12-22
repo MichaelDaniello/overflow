@@ -1,4 +1,3 @@
-/* Leviathan game script 115 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXVI — Tablemere, the
    Shore of the Place Set at the Table, the twenty-sixth shore, in
    the east sea between Vesperine and the Cindermere Coast, off the

@@ -4,7 +4,8 @@ A coastal RPG of lanterns, steam, and something old stirring beyond the
 breakwater. Start in Gulvane Harbor, crew up, sail the Gullwing between
 shores, and listen to what the deep is saying back.
 
-Exported from the Muse artifact build (`leviathan-coastal-town`, Vharune biome) for
+Exported from the Muse artifact build (`leviathan-coastal-town`, Vharune biome +
+dock departure fix) for
 PC playtesting inside [overflow](https://github.com/MichaelDaniello/overflow).
 Game behavior is identical to the artifact; the only additions are the
 standalone layer described below.
@@ -35,6 +36,22 @@ shortcut back to the yard), and a new climbable bell tower above the
 village — guarded mid landing, sea windows, and a great-bell choice at
 the top: ring it, or just listen. Fuel-tank gate, sailing, saves and
 systems unchanged (1.08 MB of new art, lazy-loaded on approach).
+
+Dock departure fix in this build: several moorings (Gulvane, Lantern
+Rock, Galehaven, and a dozen verse-shores) sat inside the hull
+collision circle, so the Gullwing could turn at the dock but never
+translate — stuck fast. Moorings are now audited into clear water,
+boarding always starts in clear water, dock fingers don't collide
+while departing, and a wedged hull can always work itself free.
+Verified by held-input sailing away from and back to Gulvane,
+Sothmere, Lantern Rock and Vharune, plus save/load.
+
+Playtest layers removed in this build: the ART TEST tab, the ENGINE
+BAKE-OFF (custom/Phaser slices, CURRENT ART compare, scorecard) and the
+bundled Phaser payload are gone — title and menu are the clean game.
+In their place, a small smoothed FPS counter sits top-centre in game,
+on by default; toggle it in SETTINGS (the speaker button). Saves and
+the world are untouched.
 
 ## Run it
 
@@ -87,12 +104,16 @@ leviathan/
     game.css            game stylesheet (extracted verbatim)
     standalone.css      full-window sizing for desktop tabs
   js/
-    game/               162 modules, one per <script> block of the artifact
+    game/               one module per <script> block of the artifact
                         build, numbered in load order: 000–010 core engine,
                         011+ one file per expansion/shore, 158 fix cycle
-                        (save slots, intro), 159 engine bake-off,
-                        160–161 HD Gulvane reskin
-    assets/             the 12 HD WebP atlases, base64-embedded as JS
+                        (save slots, intro), 160–161 HD Gulvane reskin,
+                        162 Sothmere HD, 163 Lantern Rock biome,
+                        164 Vharune biome, 165 dock departure fix,
+                        166 HD completion, 167 playtest fix cycle II,
+                        168 FPS meter (159, the engine bake-off, was
+                        removed with the playtest layers; numbering kept)
+    assets/             the HD WebP atlases, base64-embedded as JS
                         modules (see "Why base64?" below)
     standalone/
       asset-loader.js   lazy image loader: intercepts the game's
@@ -100,8 +121,6 @@ leviathan/
                         embedded data URI, fetching each module only when
                         the game first asks for that image
       pc.js             localStorage save-slot persistence + keyboard focus
-    vendor/
-      phaser-3.80.1.min.js   only loaded if the engine bake-off tab is opened
 ```
 
 ### Why base64?
@@ -122,7 +141,6 @@ already asks for those paths.
    (base64, wrapped at 120 chars) and update the manifest in
    `js/standalone/asset-loader.js` if files were added/removed.
 3. Re-apply the standalone tweaks (the only edits to game code):
-   - Phaser path `assets/phaser-3.80.1.min.js` → `js/vendor/phaser-3.80.1.min.js`
    - Save-panel copy: slots "are kept in this browser between visits"
    - "bundled with the artifact" → "bundled with the game"
 4. Keep `js/standalone/*` and `css/standalone.css` as-is; they are not part

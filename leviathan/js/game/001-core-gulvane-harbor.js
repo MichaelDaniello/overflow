@@ -1,4 +1,3 @@
-/* Leviathan game script 001 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= LEVIATHAN — Gulvane Harbor (2D sprite slice) =================
    Original pixel-art-style sprites, tiles and music, drawn/synthesized in
    code. Bright coastal town, dark names underneath. */

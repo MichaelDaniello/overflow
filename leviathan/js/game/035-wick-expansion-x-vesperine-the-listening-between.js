@@ -1,4 +1,3 @@
-/* Leviathan game script 035 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION X — Vesperine, the Listening Between,
    the tenth shore, charted only on the Second Listening; the Unrung
    Vespers and its six arguing lamps; Odessa Rusk's shore leave; the

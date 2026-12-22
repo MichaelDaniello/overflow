@@ -1,4 +1,3 @@
-/* Leviathan game script 010 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ---------- entity updates ---------- */
 var keys={},joyVec={x:0,y:0},clickTarget=null;
 function inputVector(){
@@ -25,8 +24,8 @@ function updatePlayer(dt){
     if(d<.28)clickTarget=null;
     else{mx=dx/d;my=dy/d;iv.mag=1}
   }
-  var run=(keys["shift"]||iv.mag>.94)?1.42:1;
-  var speed=4.6*run*(P.slowT>0?.55:1);
+  var run=(keys["shift"]||iv.mag>.94)?1.45:1;
+  var speed=3.1*run*(P.slowT>0?.55:1);
   P.moving=iv.mag>.12;
   P.speed=P.moving?speed*Math.min(1,iv.mag*1.5):0;
   if(P.moving){
@@ -84,7 +83,7 @@ function updateMaren(dt){
   if(d>15){n.x=tx;n.y=ty;d=0}
   n.moving=false;
   if(d>.55){
-    var sp=clamp(d*2.4,2.2,7.8);
+    var sp=clamp(d*2.2,1.9,5.4);
     moveEntity(n,dx/d*sp*dt,dy/d*sp*dt,.3,P.map);
     n.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");
     n.moving=true;n.walkPh+=dt*sp*2.3;
@@ -107,7 +106,7 @@ function updateFollower(dt){
   if(d>15){n.x=tx;n.y=ty;d=0}
   n.moving=false;
   if(d>.55){
-    var sp=clamp(d*2.4,2.2,7.8);
+    var sp=clamp(d*2.2,1.9,5.4);
     moveEntity(n,dx/d*sp*dt,dy/d*sp*dt,.3,P.map);
     n.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");
     n.moving=true;n.walkPh+=dt*sp*2.3;
@@ -177,7 +176,7 @@ function updateEnemies(dt){
                 t:0,life:.55,color:"#6fd3f2",size:.07,map:P.map});
             }
             if(d<5.6){
-              var dodge=P.speed>5.6&&Math.random()<.45;
+              var dodge=P.speed>3.9&&Math.random()<.45;
               if(!dodge){P.slowT=2.2;hurtPlayer(rand(6,10),e.x,e.y);
                 toast("Tideclamp spray!","You're soaked and slowed — keep moving.");}
               else dmgNumber(P.x,P.y-1.8,"dodged","xp");

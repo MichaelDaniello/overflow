@@ -1,4 +1,3 @@
-/* Leviathan game script 046 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion XII, continued — Deep combat, crew personal
    quests third chapters, the season-final rematch ladder against
    the whole rival roster, and the fourth verse of the Still Water */

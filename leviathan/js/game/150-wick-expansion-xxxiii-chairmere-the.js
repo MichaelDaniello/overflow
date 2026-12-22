@@ -1,4 +1,3 @@
-/* Leviathan game script 150 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXXIII — Chairmere, the
    Shore of the Chair Left Pulled Up, the thirty-third shore, in the
    east water beyond Drymere, past

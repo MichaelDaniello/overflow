@@ -1,4 +1,3 @@
-/* Leviathan game script 137 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion XXX, continued — Matmere dialogue,
    objectives, chart, menu & journal, HUD, and drawing the
    mat shore */

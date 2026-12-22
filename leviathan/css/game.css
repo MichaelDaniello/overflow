@@ -1,4 +1,4 @@
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#7ec8e8;font-family:"Alegreya Sans",system-ui,sans-serif;color:#fff8e6;user-select:none;-webkit-user-select:none}
   #game{position:fixed;inset:0;touch-action:none}
   canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
@@ -29,7 +29,11 @@
   .volRow{display:grid;grid-template-columns:52px 1fr 38px;align-items:center;gap:9px;margin:9px 0;font-weight:800;font-size:13px;color:#eaf7ff}
   .volRow output{text-align:right;color:#ffe08a;font-variant-numeric:tabular-nums}
   .volRow input[type=range]{width:100%;accent-color:#f2cd72;height:28px;cursor:pointer}
-  #muteToggle{width:100%;margin-top:8px;min-height:40px;border-radius:7px;border:2px solid #f2cd72;background:rgba(242,205,114,.16);color:#fff3d0;font-weight:800;letter-spacing:.06em}
+  #muteToggle,#fpsToggle{width:100%;margin-top:8px;min-height:40px;border-radius:7px;border:2px solid #f2cd72;background:rgba(242,205,114,.16);color:#fff3d0;font-weight:800;letter-spacing:.06em}
+  #fpsMeter{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:6;padding:4px 11px;border-radius:999px;background:rgba(16,44,84,.82);border:1.5px solid rgba(242,205,114,.75);color:#fff3d0;font-size:12px;font-weight:800;letter-spacing:.08em;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}
+  #fpsMeter.warn{color:#ffd98a;border-color:rgba(255,190,90,.9)}
+  #fpsMeter.low{color:#ffb09a;border-color:rgba(240,130,100,.95)}
+  @media (max-width:640px){#fpsMeter{top:calc(88px + env(safe-area-inset-top,0px));font-size:11px;padding:3px 9px}}
   #objective{position:absolute;top:calc(118px + env(safe-area-inset-top,0px));left:12px;max-width:252px;padding:7px 11px;font-size:13px;line-height:1.35;color:#eaf7ff;background:rgba(16,52,96,.78);border-left:3px solid #f2cd72;border-radius:0 8px 8px 0}
   #objective b{color:#ffe08a}
   #prompt{position:absolute;left:50%;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(8px);padding:9px 18px;font-weight:800;font-size:15px;color:#fff8e6;opacity:0;transition:opacity .18s,transform .18s;white-space:nowrap;max-width:calc(100vw - 20px);overflow:hidden;text-overflow:ellipsis}
@@ -116,3 +120,58 @@
     .statgrid{grid-template-columns:1fr}
     #dlgText{font-size:16.5px}
   }
+/* compact HUD: phones portrait AND landscape — the game gets the screen */
+@media (max-width:640px),(max-height:520px){
+  #status{min-width:0;width:164px;padding:6px 9px 7px;left:8px;top:calc(8px + env(safe-area-inset-top,0px));pointer-events:auto}
+  #status .name{font-size:12px}
+  #status .name span:last-child{font-size:11px}
+  .bar{height:8px;margin-top:4px}
+  .bar b{font-size:8px;line-height:8px}
+  #goldrow{font-size:10.5px;margin-top:5px;gap:7px;flex-wrap:wrap}
+  #buffLabel{display:none!important}
+  #comboBtn,#allyBtn{width:48px!important;height:48px!important;font-size:10px!important}
+  #comboBtn{bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  #allyBtn{bottom:calc(252px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  #status.hudMin .bar,#status.hudMin #goldrow{display:none}
+  #objective{display:none!important}
+  #topright{right:8px;top:calc(8px + env(safe-area-inset-top,0px));gap:6px}
+  #location{font-size:10.5px;padding:4px 9px;letter-spacing:.08em}
+  .hudbtn{min-height:34px;padding:5px 11px;font-size:11.5px}
+  #prompt{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12px;padding:6px 11px;max-width:calc(100vw - 136px)}
+  #prompt .key{font-size:11px;padding:0 6px;margin-right:6px}
+  #toast{font-size:15px;padding:7px 14px;top:11%}
+  #toast small{font-size:11px}
+  #joy{width:96px;height:96px;left:12px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #joyKnob{width:44px;height:44px}
+  #actions{grid-template-columns:52px 52px;grid-template-rows:52px 52px;gap:8px;right:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .actbtn{font-size:10.5px}
+  .actbtn svg{width:18px;height:18px}
+  #dialogue{padding:11px 15px 10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #dlgText{font-size:15.5px;min-height:40px;line-height:1.4}
+  #keysHint{display:none}
+}
+@media (max-height:520px) and (min-width:641px){
+  #prompt{bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:calc(100vw - 320px)}
+  #status{width:168px}
+}
+.paintIcon{display:block;width:38px;height:38px;background-image:var(--shared-items-img,none);background-size:400% 400%;background-repeat:no-repeat}
+/* playtest fix cycle: HUD gives the game back its screen, both orientations */
+@media (max-width:640px),(max-height:520px){
+  #status{width:148px;padding:5px 8px 6px}
+  #status .name{font-size:11px}
+  #goldrow{font-size:10px}
+  #location{max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hudbtn{min-height:32px;padding:4px 9px;font-size:11px}
+  #joy{width:88px;height:88px}
+  #joyKnob{width:40px;height:40px}
+  #actions{grid-template-columns:48px 48px;grid-template-rows:48px 48px;gap:7px}
+  #comboBtn,#allyBtn{width:44px!important;height:44px!important}
+  #comboBtn{bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  #allyBtn{bottom:calc(224px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  #prompt{bottom:calc(122px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:calc(100vw - 20px)}
+}
+@media (max-height:520px) and (min-width:641px){
+  #status{width:152px}
+  #location{display:none}
+  #prompt{bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}

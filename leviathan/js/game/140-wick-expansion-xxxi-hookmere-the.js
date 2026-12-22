@@ -1,4 +1,3 @@
-/* Leviathan game script 140 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXXI — Hookmere, the
    Shore of What Was Left Hanging, the thirty-first shore, in the
    east water beyond Vesperine and Tablemere, past

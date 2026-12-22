@@ -73,9 +73,9 @@ landAt=function(sp){if(sp.id==="lantern")loadLanternArt();_landAtL(sp)};
     var ex=(x+.5-95.5)/9,ey=(y+.5-67)/7.2,ed=ex*ex+ey*ey;
     var t=worldTiles[y][x];
     if(ed<1&&(t===T.SEA||t===T.SHALLOW)){
-      worldTiles[y][x]=ed<.78?T.IGRASS:T.ISAND;
+      worldTiles[y][x]=ed<.93?T.IGRASS:T.ISAND;
       worldSolid[y][x]=false;
-    }else if(ed<.78&&t===T.ISAND){
+    }else if(ed<.93&&t===T.ISAND){
       worldTiles[y][x]=T.IGRASS;   /* grass heart, sand only at the rim */
     }else if(ed>=1&&ed<1.2&&t===T.SEA){
       worldTiles[y][x]=T.SHALLOW;worldSolid[y][x]=true;
@@ -274,7 +274,7 @@ function tendLamp(){
      {label:"Just listen, a while",
       effect:function(){
         setFlag("lampTended");gainXp(12,P.x,P.y);
-        if(typeof aff6==="function"&&P.marenJoined)aff6("Maren Quill",1);
+        if(P.marenJoined)affV("Maren Quill",1);
         return["You stand in the turning light and listen: glass, oil, gulls, and under it all the deep keeping its one low note, patient as tide.",
           P.marenJoined?"Maren listens beside you. \"Eleven years I did this alone,\" she says. \"It sounds different with crew.\"":"Wren leans on the rail. \"Captain. When we sail past this light, it'll be watching our backs. I like that.\""];
       }}]}]);
@@ -344,16 +344,15 @@ drawLighthouse=function(t){
   glowL("warm",92.5*TILE,61.15*TILE,54,.55+.25*dark()+.07*Math.sin(t*6));
 };
 /* dressing, y-sorted with everything else */
-var DRESS=[
+  var DRESS=[ /* spacing pass: landmarks + a few accents, paths breathe */
   ["cottage",99.5,65.25,5.3],["cavemouth",94.5,73.25,3.5],
-  ["tidepool",89.6,71.6,2.5],["tidepool",101.5,71.7,2.7],
-  ["tidepool",97.8,62.2,2.1],
+  ["tidepool",101.5,71.7,2.7],
   ["pine",90.5,62.1,4.6],["pine",102.5,69.1,4.4],
-  ["bench",96.5,70.05,1.85],["crates",90.5,69.05,1.9],
-  ["wall",100.5,69.05,1.7],["wall",93.5,60.9,1.6],
-  ["bush",95.2,63.6,1.6],["bush",103,66.6,1.5],["bush",91.8,70.4,1.45],
-  ["driftwood",102.6,72.4,1.9],["gull",88.4,63.9,1.9],["gull",88.4,67.9,1.9],
-  ["dockpost",88.2,64.1,2.0],["dockpost",91.8,63.6,2.0],
+  ["bench",96.5,70.05,1.85],
+  ["wall",93.5,60.9,1.6],
+  ["bush",103,66.6,1.5],
+  ["gull",88.4,63.9,1.9],
+  ["dockpost",88.2,64.1,2.0],
   ["plinth",98.5,68.4,1.5],["steps",95.8,66.15,1.55]
 ];
 var _extraPropsL=window.__extraProps;

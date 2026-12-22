@@ -1,4 +1,3 @@
-/* Leviathan game script 145 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXXII — Drymere, the
    Shore of What Was Left Drying, the thirty-second shore, in the
    east water beyond Hookmere, past

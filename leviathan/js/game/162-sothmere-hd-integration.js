@@ -572,11 +572,11 @@ window.__groundChunks=function(t,tx0,tx1,ty0,ty1){
 
 /* ---------- island dressing, y-sorted with everything else ---------- */
 var DRESSING=[
-  ["pine",18.5,74.6,4.7],["pine",33.6,75.4,4.5],["pine",12.4,85.6,4.6],
-  ["pine",24.2,95.6,4.4],["pine",38.6,90.6,4.3],
-  ["fallen",32.1,87.9,2.15],["fallen",20.1,76.9,1.95],
-  ["driftwood",39.6,93.5,1.95],["driftwood",15.4,95.9,1.8],
-  ["tidepool",41.9,79.9,2.15],["tidepool",11.1,89.5,2.0],
+  ["pine",18.5,74.6,4.7],["pine",33.6,75.4,4.5],
+  ["pine",24.2,95.6,4.4],
+  ["fallen",32.1,87.9,2.15],
+  ["driftwood",15.4,95.9,1.8],
+  ["tidepool",41.9,79.9,2.15],
   ["dockpost",40.35,83.1,2.05],["dockpost",40.35,87.3,2.05],
   ["dockpost",45.55,83.1,2.05],
   ["tidepool",22.6,73.5,2.25],["tidepool",30.6,93.5,2.1]

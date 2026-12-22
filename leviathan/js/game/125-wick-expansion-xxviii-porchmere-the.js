@@ -1,4 +1,3 @@
-/* Leviathan game script 125 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXVIII — Porchmere, the
    Shore of What Was Left on the Porch, the twenty-eighth shore, in
    the middle sea south of Gull's Rest, between Keptmere and

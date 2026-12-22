@@ -1,4 +1,3 @@
-/* Leviathan game script 142 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion XXXI, continued — Hookmere dialogue,
    objectives, chart, menu & journal, HUD, and drawing the
    hook shore */

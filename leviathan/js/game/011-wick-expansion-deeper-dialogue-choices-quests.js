@@ -1,4 +1,3 @@
-/* Leviathan game script 011 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION — deeper dialogue, choices, quests,
    Whisperwood & Root Hollow, Gull's Rest, the Three Bells, the Three
    Notes, the Listening Heart, journal & save codes =================
@@ -951,7 +950,7 @@ updateEnemies=function(dt){
                 t:0,life:.55,color:"#6fd3f2",size:.07,map:P.map});
             }
             if(d<5.6){
-              var dodge=P.speed>5.6&&Math.random()<.45;
+              var dodge=P.speed>3.9&&Math.random()<.45;
               if(!dodge){P.slowT=2.2;hurtPlayer(rand(brute?10:6,brute?16:10),e.x,e.y);
                 toast(brute?"Shellback spray!":"Tideclamp spray!","You're soaked and slowed — keep moving.");}
               else dmgNumber(P.x,P.y-1.8,"dodged","xp");

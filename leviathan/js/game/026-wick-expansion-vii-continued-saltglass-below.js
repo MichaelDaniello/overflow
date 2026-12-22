@@ -1,4 +1,3 @@
-/* Leviathan game script 026 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* Wick Expansion VII, continued — Saltglass & Below combat, crew
    personal quests, Vaelmere court intrigue, the Ladder Finals
    Festival, and the announcements */

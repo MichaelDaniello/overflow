@@ -1,4 +1,3 @@
-/* Leviathan game script 019 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION V — the Tempest Reach & Galehaven,
    the sky-island Stormspire, Gullwing customization, crew shore leave,
    the Harbor Fishing Tournament, recipe mastery, and Odessa Rusk as a

@@ -1,4 +1,3 @@
-/* Leviathan game script 025 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION VII — Port Serein on the Saltglass
    Flats, the eighth shore; the Sunken Conservatory and its four prisms;
    personal quests for Wren, Maren, Tova and Briony; court intrigue at

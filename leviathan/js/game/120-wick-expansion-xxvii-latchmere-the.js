@@ -1,4 +1,3 @@
-/* Leviathan game script 120 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XXVII — Latchmere, the
    Shore of the Door Left Unlatched, the twenty-seventh shore, in
    the middle sea south of Gull's Rest, between Keptmere and

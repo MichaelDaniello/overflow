@@ -1,4 +1,3 @@
-/* Leviathan game script 065 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XVI — Keptmere, the Kept
    Shore, the sixteenth shore, in home waters between Gull's
    Rest and Sothmere under the south beach: whatever the

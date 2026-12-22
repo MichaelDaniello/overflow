@@ -1,4 +1,3 @@
-/* Leviathan game script 075 of 161 — load order matters; see ../standalone/ and README.md. Extracted verbatim from the Muse artifact build. */
 /* ================= WICK EXPANSION XVIII — Aftermere, the
    Kept-After-Next Shore, the eighteenth shore, in the east
    sea beyond Vharune and south of the Cindermere Coast:
