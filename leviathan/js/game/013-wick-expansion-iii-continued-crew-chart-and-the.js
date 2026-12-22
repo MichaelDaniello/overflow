@@ -341,12 +341,14 @@ function chartSVG(){
   }
   out+='<rect x="'+X(6)+'" y="'+Y(4)+'" width="'+X(100)+'" height="'+Y(48)
     +'" rx="26" fill="#7ac85e" fill-opacity=".35"/>';
-  /* sailing routes */
-  var routes=[[[65,60],[48,84]],[[65,60],[86,66]],[[86,66],[86,75]],
-    [[65,60],[58,92]],[[58,92],[86,82]],[[86,82],[110,96]],[[65,60],[23,64]]];
+  /* the roads */
+  var routes=[[[45,50],[42,83]],[[45,50],[15,64]],[[45,50],[55,72]],
+    [[55,72],[42,83]],[[64,50],[89,65]],[[94,71],[87,82]],
+    [[55,72],[75,90]],[[75,90],[86,88]],[[55,72],[58,94]],
+    [[40,92],[55,100]],[[102,68],[108,68]],[[64,99],[64,103]]];
   routes.forEach(function(r){
     out+='<line x1="'+X(r[0][0])+'" y1="'+Y(r[0][1])+'" x2="'+X(r[1][0])+'" y2="'+Y(r[1][1])
-      +'" stroke="rgba(255,224,138,.55)" stroke-width="2" stroke-dasharray="6 6"/>';
+      +'" stroke="rgba(255,224,138,.8)" stroke-width="2.6" stroke-linecap="round"/>';
   });
   DESTS.forEach(function(d){
     var known=d.known(),vis=d.visited();
@@ -360,9 +362,9 @@ function chartSVG(){
       +'stroke="rgba(255,248,230,.85)" stroke-width="3" paint-order="stroke">'
       +(vis?"⚓ ":"")+label+'</text>';
     if(!known){
-      var shortGate={gullrest:"west, daylight water",lantern:"Refit I — lanterns",
-        vharune:"Refit II — fuel tanks",hollow:"Refit III — Mk II engine",
-        frostmere:"the rime channel, past the Deep"}[d.id]||d.gate;
+      var shortGate={gullrest:"west coast road — open",lantern:"Expedition I — lanterns for the dark road",
+        vharune:"Expedition II — bridge stores",hollow:"Expedition III — Mk II pumps",
+        frostmere:"east causeway washed out"}[d.id]||d.gate;
       out+='<text x="'+X(d.x)+'" y="'+Y(d.y+3.1)+'" text-anchor="middle" font-size="16" '
         +'font-weight="700" fill="#eaf7ff" stroke="rgba(10,40,70,.75)" stroke-width="3" '
         +'paint-order="stroke">'+shortGate+'</text>';
@@ -372,8 +374,13 @@ function chartSVG(){
   out+='<g transform="translate(688,52)"><circle r="30" fill="rgba(16,44,84,.55)" stroke="#f2cd72" stroke-width="2"/>'
     +'<path d="M0 -26 L6 0 L0 26 L-6 0 Z" fill="#ffe08a"/><path d="M-26 0 L0 -6 L26 0 L0 6 Z" fill="rgba(255,224,138,.6)"/>'
     +'<text y="-36" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="16" fill="#fff3d0">N</text></g>';
-  /* the Gullwing and the captain */
+  /* the Gullwing at home, and the captain on the roads */
   if(P.map==="world"){
+    out+='<g transform="translate('+X(P.x)+','+Y(P.y)+')">'
+      +'<circle r="8" fill="#fff3d0" stroke="#12314e" stroke-width="2.4"/>'
+      +'<circle r="3" fill="#12314e"/></g>'
+      +'<text x="'+X(P.x)+'" y="'+Y(P.y-2.2)+'" text-anchor="middle" font-size="16" '
+      +'font-weight="800" fill="#fff3d0" stroke="rgba(10,40,70,.8)" stroke-width="3" paint-order="stroke">YOU</text>';
     out+='<g transform="translate('+X(ship.x)+','+Y(ship.y)+')">'
       +'<circle r="11" fill="none" stroke="#ffe08a" stroke-width="2.4"/>'
       +'<path d="M-7 4 L7 4 L4 9 L-4 9 Z" fill="#7a4a28"/><path d="M0 4 L0 -9 L7 3 Z" fill="#fff6e0"/></g>'
@@ -386,7 +393,7 @@ function chartSVG(){
 function renderChart(body){
   var html='<div class="slotlabel">The great chart — Maren\'s hand, Tova\'s cold margins</div>'
     +chartSVG()
-    +'<p class="flavor">⚓ marks a shore you have stood on. Dashed shores are uncharted water: the note beneath each is what the Gullwing — or the crew — still needs. The Gullwing\'s own mark rides the chart wherever she floats.</p>';
+    +'<p class="flavor">⚓ marks a town you have walked into. Solid lines are the roads; dashed shores are charted but their causeways are washed out — the note beneath each is what the crew still needs. The Gullwing\'s mark rests in her harbor bay; yours rides the roads.</p>';
   DESTS.forEach(function(d){
     var known=d.known(),vis=d.visited();
     html+='<div class="row"><div class="icon">'+iconSVG(vis?"ship":"moon",known?d.color:"#7a9ab0")+'</div>'
@@ -400,7 +407,7 @@ function renderChart(body){
         +' <b style="color:#ffe08a">Passage:</b> '+d.gate+'.'
         +(vis?" You have stood on this shore.":known?" Charted, but not yet visited.":"")+'</p>';
   });
-  html+='<p class="flavor">Crew: '+crewCount()+' / 4 · Gullwing refit '+P.shipTier+' / 3 · '
+  html+='<p class="flavor">Crew: '+crewCount()+' / 4 · Expedition fittings '+P.shipTier+' / 3 · '
     +shipLocation()+'.</p>';
   body.innerHTML=html;
   body.querySelectorAll("[data-chart]").forEach(function(b){

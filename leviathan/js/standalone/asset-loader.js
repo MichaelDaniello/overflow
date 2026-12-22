@@ -15,6 +15,10 @@
   "use strict";
 
   var MANIFEST = {
+    "assets/frostmere-props-hd.webp": "js/assets/frostmere-props-hd.js",
+    "assets/cindermere-props-hd.webp": "js/assets/cindermere-props-hd.js",
+    "assets/east-npcs-hd.webp": "js/assets/east-npcs-hd.js",
+    "assets/east-foes-hd.webp": "js/assets/east-foes-hd.js",
     "assets/captain-hd.webp": "js/assets/captain-hd.js",
     "assets/captain-walk-hd.webp": "js/assets/captain-walk-hd.js",
     "assets/gulvane-buildings-hd.webp": "js/assets/gulvane-buildings-hd.js",

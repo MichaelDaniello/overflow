@@ -15,21 +15,21 @@ function updateObjective(){
   else if(P.enteredGrotto)
     setObjective("The <b>Sunken Choir</b> sings below Vharune. Bells, black water, and something the tide left behind.");
   else if(P.visitedVharune)
-    setObjective("<b>Vharune</b>: bell foundry, Sefra's stores, and the <b>Sunken Choir</b> below the south cliff. Anselm and Sefra know these waters.");
+    setObjective("<b>Vharune</b>: bell foundry, Sefra's stores, and the <b>Sunken Choir</b> below the south cliff. Anselm and Sefra know these roads.");
   else if(P.visitedLantern&&!P.marenJoined)
-    setObjective("<b>Maren Quill</b> keeps the east light on Lantern Rock — and charts the waters past it. Talk to her.");
+    setObjective("<b>Maren Quill</b> keeps the east light on Lantern Rock — and charts the roads past it. Talk to her.");
   else if(P.shipTier>=3)
-    setObjective("The <b>Gullwing</b> is fully refitted. The <b>Hollow Crown</b> waits due south, past the deep current.");
+    setObjective("The expedition is fully fitted and every early road is open. The <b>Hollow Crown</b> waits due south, over the causeway.");
   else if(P.gotTideOrb&&P.returnedHome)
-    setObjective("The <b>Tide Orb</b> hums in G in your satchel. The <b>Gullwing</b> ("+shipLocation().toLowerCase()+") still wants her refit — next: <b>"+SHIP_STAGES[P.shipTier].name+"</b>.");
+    setObjective("The <b>Tide Orb</b> hums in G in your satchel. The expedition fund still wants its next fitting — <b>"+SHIP_STAGES[P.shipTier].name+"</b>, at Tomas Vane's Steamworks. Then the roads open further.");
   else if(P.gotTideOrb)
-    setObjective("You have the <b>Tide Orb</b>. Sail the <b>Gullwing</b> home to Gulvane Harbor — Tomas will want to hear about the undercroft.");
+    setObjective("You have the <b>Tide Orb</b>. Walk the south road home to Gulvane Harbor — Tomas will want to hear about the undercroft.");
   else if(P.enteredDungeon)
     setObjective("The <b>Drowned Undercroft</b> hums below the stones. Something old glints in the north sanctum — mind the wraiths.");
   else if(P.visitedIsland)
     setObjective("Sothmere's <b>standing stones</b> ring an open door, and something hums below them.");
   else
-    setObjective("You and <b>Wren</b> inherited the <b>Gullwing</b> and her debts. Talk to the townsfolk, gear up in the shops, then board her at the harbor dock and sail <b>southwest</b> to <b>Sothmere Isle</b>.");
+    setObjective("You and <b>Wren</b> inherited the <b>Gullwing</b> and her debts. Talk to the townsfolk, gear up in the shops, then take the <b>south road</b> to <b>Sothmere</b> and its standing stones.");
 }
 function updateHUD(){
   if(!$("hpfill"))return;
@@ -111,20 +111,20 @@ function useItem(id){
 }
 var SHIP_STAGES=[
   {at:50,name:"Storm Lantern Array",
-   desc:"Twin storm lanterns on the bow, burning steady in any weather.",
-   now:"Dark water is readable now, and Lantern Rock — east, past the harbor — is within reach. Its keeper, Maren Quill, charts waters nobody else will. The southeast current still pushes back; that's fuel work."},
-  {at:100,name:"Long-Range Fuel Tanks",
-   desc:"Brass saddle tanks either side of the cabin, plumbed into the boiler.",
-   now:"Longer crossings: Vharune, southeast, is in range now — bell foundry, stores, and the Sunken Choir below its south cliff. She's a touch faster, too."},
+   desc:"Twin storm lanterns, burning steady in any weather — for the road, and for her bow.",
+   now:"The dark road east is lit now, and Lantern Rock is a walk away. Its keeper, Maren Quill, charts roads nobody else will. The marsh bridge still wants stores and timber; that's next."},
+  {at:100,name:"Long-Range Stores & Tanks",
+   desc:"Brass saddle tanks, expedition stores, and Tomas's bridge crew paid in full.",
+   now:"The bridges are mended: Vharune, southeast, is a walk away — bell foundry, stores, and the Sunken Choir below its south cliff. The Crown causeway still wants its pumps."},
   {at:150,name:"Boiler Mk II Engine",
-   desc:"A brass-hearted Mk II boiler. She sounds like a ship with opinions.",
-   now:"Full refit: fastest she'll ever be, and strong enough for the deep current around the Hollow Crown, due south — where the ring of stones holds a light that isn't reflected in the sea."}
+   desc:"A brass-hearted Mk II boiler. She sounds like a ship with opinions, and she drives the causeway pumps.",
+   now:"Fully fitted: the Crown causeway is pumped dry, and the Hollow Crown, due south, is a walk away — where the ring of stones holds a light that isn't reflected in the marsh."}
 ];
 function shipCapabilities(){
-  return["Sothmere and back, in daylight water. Lantern Rock's dark water, Vharune's long crossing and the Hollow Crown's current all turn her around — for now.",
-    "Storm lanterns fitted — Lantern Rock, east, is within reach. Vharune still wants fuel; the Crown still wants engine.",
-    "Lanterns and long-range tanks — Vharune, southeast, is in range. Only the Hollow Crown's deep current still argues.",
-    "Fully refitted — light, fuel and engine all answered. The Hollow Crown, due south, is hers to approach."][P.shipTier];
+  return["The south and west roads are open. The dark road east, the marsh bridges and the Crown causeway all turn the crew around — for now.",
+    "Storm lanterns fitted — the dark road east is lit, and Lantern Rock is a walk away. Vharune still wants its bridges mended; the Crown still wants its pumps.",
+    "Lanterns and long-range stores — the bridges hold, and Vharune is a walk away. Only the Crown causeway still argues.",
+    "Fully fitted — light, stores and engine all answered. Every early road is open, and the Hollow Crown is a walk away."][P.shipTier];
 }
 function addFund(n){
   if(P.shipTier>=3)return;
@@ -133,19 +133,19 @@ function addFund(n){
   while(P.shipTier<3&&P.shipFund>=SHIP_STAGES[P.shipTier].at){
     var st=SHIP_STAGES[P.shipTier];P.shipTier++;
     SFX.level();spawnBurst(ship.x,ship.y-1,"#f2cd72",40,3,1.1,.1,-1.6);
-    toast("GULLWING REFIT FITTED: "+st.name.toUpperCase()+" ("+P.shipTier+" / 3)",
+    toast("EXPEDITION FITTED: "+st.name.toUpperCase()+" ("+P.shipTier+" / 3)",
       st.now,6500);
   }
   if(P.shipTier===before&&P.shipTier<3)
-    toast("Refit fund: ◆ "+P.shipFund+" / "+P.shipGoal,
+    toast("Expedition fund: ◆ "+P.shipFund+" / "+P.shipGoal,
       "◆ "+(SHIP_STAGES[P.shipTier].at-P.shipFund)+" more fits the "+SHIP_STAGES[P.shipTier].name+".");
   updateHUD();updateObjective();
 }
 function contributeShip(gold,gears){
-  if(P.shipTier>=3){toast("The Gullwing is fully refitted");return false}
+  if(P.shipTier>=3){toast("The expedition is fully fitted");return false}
   if(!shipAtHarbor()){
     SFX.deny();
-    toast("Tomas needs the ship herself","The Gullwing is "+shipLocation().toLowerCase()+". Refit work happens with her moored in Gulvane Harbor.",5200);
+    toast("Tomas needs the Gullwing home","The Gullwing is "+shipLocation().toLowerCase()+". Expedition work happens with her moored in Gulvane Harbor.",5200);
     return false;
   }
   if(gold){if(P.gold<gold){SFX.deny();toast("Not enough gold");return false}P.gold-=gold;addFund(gold)}
@@ -263,7 +263,7 @@ function renderMenu(){
         +'<button class="rowbtn" id="fundGold" '+((P.gold>=25&&shipAtHarbor())?"":"disabled")+'>PAY ◆25 TOWARD REFIT</button>'
         +'<button class="rowbtn" id="fundGear" '+((P.inv.gear>0&&shipAtHarbor())?"":"disabled")+'>FIT BRASS GEAR ×'+P.inv.gear+' (◆20 refit credit)</button></div>'
         +'<p class="flavor">'+(shipAtHarbor()
-          ?"Tomas does the fitting at the Steamworks, with the Gullwing moored in Gulvane. Each ◆50 fits the next system — lanterns, tanks, engine — and you'll see it on her, and feel it at sea."
+          ?"Tomas does the fitting at the Steamworks, with the Gullwing home in her bay. Each ◆50 fits the next system — lanterns for the dark road, stores for the bridges, the Mk II for the Crown pumps — and the roads open as he works."
           :"Refit work needs the ship herself: she's "+shipLocation().toLowerCase()+". Bring her home to Gulvane and Tomas will fit the next system.")+'</p>';
     }else html+='<p class="flavor">The crew did this together. Next refit will need rarer parts from further shores.</p>';
   }

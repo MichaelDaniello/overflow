@@ -130,6 +130,7 @@ window.__extraProps=function(add,vis,t){
     var br2=worldTiles[Math.floor(b[1])]&&worldTiles[Math.floor(b[1])][Math.floor(b[0]+1)];
     if(bt===T.SEA||bt===T.SHALLOW||bl===T.SEA||bl===T.SHALLOW||
        br2===T.SEA||br2===T.SHALLOW)return; /* boards stand on land, never in water */
+    if(window.__boardHidden&&__boardHidden(b[0],b[1]))return; /* nor for unrisen shores */
     add(b[1]+.4,function(){
       shadow(b[0],b[1]+.42,.52);
       drawCell("board",b[0],b[1]+.46,2.5,{});

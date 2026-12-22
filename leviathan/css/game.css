@@ -1,4 +1,4 @@
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#7ec8e8;font-family:"Alegreya Sans",system-ui,sans-serif;color:#fff8e6;user-select:none;-webkit-user-select:none}
   #game{position:fixed;inset:0;touch-action:none}
   canvas{display:block;width:100%;height:100%;image-rendering:pixelated}

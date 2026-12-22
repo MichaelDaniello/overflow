@@ -234,7 +234,7 @@ function updatePickups(){
       spawnBurst(p.x,p.y-.4,"#f2cd72",18,2,.7,.08,-1.2);
       if(p.kind==="gold"){gainGold(p.amount,p.x,p.y);toast("Found ◆ "+p.amount+" gold")}
       else{P.inv[p.kind]+=p.amount;
-        if(p.kind==="gear")toast("Picked up a Brass Gear","Tomas fits these into the Gullwing's refit — ◆20 of work each, at the Steamworks.");
+        if(p.kind==="gear")toast("Picked up a Brass Gear","Tomas fits these into the expedition fittings — ◆20 of work each, at the Steamworks.");
         else toast("Picked up "+ITEMS[p.kind].name+(p.amount>1?" × "+p.amount:""),"See MENU → ITEMS")}
       updateHUD();
     }
@@ -382,9 +382,9 @@ function startGame(){
   if(window.__introScene){window.__introScene();return}
   showDialogue("Gulvane Harbor",[
     "The mail packet left you at dawn with a sword, eighty-five gold, and a letter: the Gullwing is yours now — hull, debts, tired boiler and all.",
-    "Her old captain circled one island on the chart — Sothmere, southwest of the harbor — and wrote underneath: 'Start there. Don't go alone.'",
+    "Her old captain circled one town on the chart — Sothmere, southwest down the south road — and wrote underneath: 'Start there. Don't go alone.'",
     "Wren Halloway — scout, slinger, and the other half of this crew since you were both knee-high — is already up, already armed, and already pointing at Sothmere on the chart.",
-    "The town is waking up around you. Talk to people, gear up in the shops, then take the Gullwing southwest. Together, as always."],
+    "The town is waking up around you. Talk to people, gear up in the shops, then take the south road southwest. Together, as always."],
     function(){toast("GULVANE HARBOR","Explore freely — shops north and south of the plaza, beach and dock to the south. Talk to Wren anytime.")});
 }
 $("beginBtn").addEventListener("click",startGame);

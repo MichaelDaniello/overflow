@@ -23,19 +23,20 @@
     <div class="bar"><i id="mpfill" style="width:100%"></i><b id="mptext">MP 14 / 14</b></div>
     <div id="goldrow"><span id="goldLabel">◆ 85 gold</span><span class="xp" id="xpLabel">XP 0 / 30</span></div>
   </div>
-  <div id="objective">Explore <b>Gulvane Harbor</b>, visit the shops, then take the south path to the <b>beach</b> — mind the Tideclamps.</div>
+  <div id="objective">Explore <b>Gulvane Harbor</b>, visit the shops, then take the <b>south road</b> to <b>Sothmere</b> — mind the Tideclamps.</div>
   <div id="topright">
     <div id="location" class="panel">Gulvane Plaza</div>
     <div id="topbtns">
-      <button class="hudbtn" id="muteBtn" aria-label="Sound settings" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15z"/></svg></button>
+      <button class="hudbtn" id="muteBtn" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15z"/></svg></button>
       <button class="hudbtn" id="menuBtn"><svg viewBox="0 0 24 24"><path d="M4 5h16v2.4H4zM4 10.8h16v2.4H4zM4 16.6h16V19H4z"/></svg>MENU</button>
     </div>
   </div>
-  <div id="volPanel" class="panel" role="group" aria-label="Sound settings">
-    <h3>SOUND</h3>
+  <div id="volPanel" class="panel" role="group" aria-label="Settings">
+    <h3>SETTINGS</h3>
     <label class="volRow"><span>Music</span><input id="musicVol" type="range" min="0" max="100" step="1" value="45" aria-label="Music volume"><output id="musicVolOut">45%</output></label>
     <label class="volRow"><span>Effects</span><input id="sfxVol" type="range" min="0" max="100" step="1" value="85" aria-label="Sound effects volume"><output id="sfxVolOut">85%</output></label>
     <button id="muteToggle" type="button">MUTE ALL</button>
+    <button id="fpsToggle" type="button" aria-pressed="true">FPS COUNTER: ON</button>
   </div>
   <div id="toast" class="panel"></div>
   <div id="prompt" class="panel"></div>
@@ -56,7 +57,7 @@
     <div class="sub">— Gulvane Harbor, where the tide keeps its secrets —</div>
   </div>
   <div id="startCard" class="panel">
-    <p>A sunny harbor town of lanterns, steam, and something old stirring beyond the breakwater. No chosen one — just a crew, a ship with debts, and a deep that has started listening back. Explore, talk, choose, fight what crawls from the tide, and gear up.</p>
+    <p>A sunny harbor town of lanterns, steam, and something old stirring beyond the breakwater. No chosen one — just a crew, a ship with debts, roads between bright towns, and a deep that has started listening back. Explore, talk, choose, fight what crawls from the tide, and gear up.</p>
     <div class="controls">Move: WASD / joystick / click &nbsp;·&nbsp; E talk &amp; enter the inn &nbsp;·&nbsp; F attack &nbsp;·&nbsp; M menu &amp; inventory</div>
     <button id="beginBtn">BEGIN EXPLORING</button>
   </div>
@@ -91,7 +92,254 @@
 </div>
 
 <div id="fade"></div>
-<script src="js/standalone/asset-loader.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+/* compact HUD: phones portrait AND landscape — the game gets the screen */
+@media (max-width:640px),(max-height:520px){
+  #status{min-width:0;width:164px;padding:6px 9px 7px;left:8px;top:calc(8px + env(safe-area-inset-top,0px));pointer-events:auto}
+  #status .name{font-size:12px}
+  #status .name span:last-child{font-size:11px}
+  .bar{height:8px;margin-top:4px}
+  .bar b{font-size:8px;line-height:8px}
+  #goldrow{font-size:10.5px;margin-top:5px;gap:7px;flex-wrap:wrap}
+  #buffLabel{display:none!important}
+  #comboBtn,#allyBtn{width:48px!important;height:48px!important;font-size:10px!important}
+  #comboBtn{bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  #allyBtn{bottom:calc(252px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  #status.hudMin .bar,#status.hudMin #goldrow{display:none}
+  #objective{display:none!important}
+  #topright{right:8px;top:calc(8px + env(safe-area-inset-top,0px));gap:6px}
+  #location{font-size:10.5px;padding:4px 9px;letter-spacing:.08em}
+  .hudbtn{min-height:34px;padding:5px 11px;font-size:11.5px}
+  #prompt{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12px;padding:6px 11px;max-width:calc(100vw - 136px)}
+  #prompt .key{font-size:11px;padding:0 6px;margin-right:6px}
+  #toast{font-size:15px;padding:7px 14px;top:11%}
+  #toast small{font-size:11px}
+  #joy{width:96px;height:96px;left:12px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #joyKnob{width:44px;height:44px}
+  #actions{grid-template-columns:52px 52px;grid-template-rows:52px 52px;gap:8px;right:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .actbtn{font-size:10.5px}
+  .actbtn svg{width:18px;height:18px}
+  #dialogue{padding:11px 15px 10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #dlgText{font-size:15.5px;min-height:40px;line-height:1.4}
+  #keysHint{display:none}
+}
+@media (max-height:520px) and (min-width:641px){
+  #prompt{bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:calc(100vw - 320px)}
+  #status{width:168px}
+}
+.paintIcon{display:block;width:38px;height:38px;background-image:url(assets/shared-items-hd.webp);background-size:400% 400%;background-repeat:no-repeat}
+</style>
+
+<style>
+/* playtest fix cycle: HUD gives the game back its screen, both orientations */
+@media (max-width:640px),(max-height:520px){
+  #status{width:138px;padding:4px 7px 5px}
+  #status .name{font-size:10.5px;white-space:nowrap}
+  #goldrow{font-size:10px}
+  #location{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hudbtn{min-height:30px;padding:3px 8px;font-size:10.5px}
+  #joy{width:80px;height:80px}
+  #joyKnob{width:36px;height:36px}
+  #actions{grid-template-columns:44px 44px;grid-template-rows:44px 44px;gap:6px}
+  #comboBtn,#allyBtn{width:42px!important;height:42px!important}
+  #comboBtn{bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  #allyBtn{bottom:calc(224px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+  #prompt{bottom:calc(122px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:calc(100vw - 20px)}
+}
+@media (max-height:520px) and (min-width:641px){
+  #status{width:152px}
+  #location{display:none}
+  #prompt{bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+</style>
 <script src="js/game/000-error-handler.js"></script>
 <script src="js/game/001-core-gulvane-harbor.js"></script>
 <script src="js/game/002-world-layout.js"></script>
@@ -264,6 +512,8 @@
 <script src="js/game/169-hollow-crown-biome.js"></script>
 <script src="js/game/170-spacing-real-spacing.js"></script>
 <script src="js/game/171-kill-old-assets.js"></script>
+<script src="js/game/172-night-mode-roads.js"></script>
+<script src="js/game/173-night-mode-east-causeways-cutscenes.js"></script>
 <script src="js/standalone/pc.js"></script>
 </body>
 </html>
