@@ -1065,7 +1065,7 @@ if(typeof L.loadSaveCode==="function"){
     try{
       var parts=String(code||"").trim().split(".");
       if(parts.length===3&&parts[0]==="LEV2"){
-        var data=JSON.parse(decodeURIComponent(escape(atob(parts[1]))));
+        var data=JSON.parse((L.decodeSaveBody||function(s){return decodeURIComponent(escape(atob(s)))})(parts[1]));
         if(data&&data.P)want={x:Number(data.P.x),y:Number(data.P.y),map:data.P.map};
       }
     }catch(e){}

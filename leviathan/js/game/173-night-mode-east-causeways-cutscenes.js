@@ -235,34 +235,52 @@ ROADS2.forEach(function(rd){stampRoad2(rd.pts,rd.r,rd.tile)});
 /* causeway bridges where the road crosses open water */
 stampRoad2([[103,68],[110,68]],1.8,T.BRIDGE);
 stampRoad2([[103,93],[109,95.4]],1.8,T.BRIDGE);
+/* water channels so the east gates cannot be walked around on grass */
+(function carveEastChannels(){
+  function carve(x0,y0,x1,y1,keepY){
+    var x,y;
+    for(y=y0;y<=y1;y++)for(x=x0;x<=x1;x++){
+      if(y===keepY||y===keepY-1||y===keepY+1)continue;
+      var t=tileAt(x,y);
+      if(t===T.BRIDGE||t===T.DOCK||t===T.PLAZA)continue;
+      if(isSeaT(t)){if(worldSolid[y])worldSolid[y][x]=true;continue}
+      lay(x,y,T.SHALLOW,true);
+    }
+  }
+  carve(100,63,114,73,68);  /* ember causeway */
+  carve(100,89,114,99,94);  /* rime causeway */
+})();
 
 /* ---------- road gates in place of currents ---------- */
 function rectTiles(x0,y0,x1,y1){
   var a=[];for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++)a.push([x,y]);return a;
 }
+function eastTierOpen(){return P.shipTier>=2}
 var GATES2=[
-  {id:"frostgate",x:106.5,y:94,ix:104.5,iy:93.5,tiles:rectTiles(105,91,107,97),
+  {id:"frostgate",tier:2,x:106.5,y:94,ix:104.5,iy:93.5,tiles:rectTiles(102,90,112,98),
    name:"The Rime Causeway",label:"Examine the rime causeway gate",
-   openFn:frostOpen,
-   why:"Rime ice stands across the causeway in a white wall, and the gate bell is frozen mid-swing. Maren's chalk on the post: “The ice lets go for a crew that has stood in the Listening Deep and heard it answer. Crown first, captain. Then east.”",
+   openFn:eastTierOpen,
+   why:"Rime ice stands across the causeway in a white wall, and the gate bell is frozen mid-swing. Maren's chalk on the post: “Mending wants the second expedition fitting — stores, timber, Tomas's bridge crew. Then east.”",
    open:"The rime wall has slumped into meltwater and good stone. Frostmere Reach is a walk away, under a rehearsing sky."},
-  {id:"embergate",x:108.5,y:68,ix:106.5,iy:68,tiles:rectTiles(107,65,109,71),
+  {id:"embergate",tier:2,x:108.5,y:68,ix:106.5,iy:68,tiles:rectTiles(102,64,112,72),
    name:"The Ember Causeway",label:"Examine the ember causeway gate",
-   openFn:emberOpen,
-   why:"Ash drifts bank the causeway gate to the crossbar, warm as a held coal, and something in the drift breathes in, slowly. Tova's mark is carved under the latch: “The mountain lets go for a crew that thawed the cold first. Vault, captain. Then Cindermere.”",
+   openFn:eastTierOpen,
+   why:"Ash drifts bank the causeway gate to the crossbar, warm as a held coal. Tova's mark is carved under the latch: “Stores and timber first, captain. Expedition II. Then Cindermere.”",
    open:"The ash has settled into a grey road, warm underfoot. Kilnwatch smoke rises ahead, and Mount Cinder breathes in."},
-  {id:"embergateS",x:111.5,y:76,ix:111.5,iy:78.5,tiles:rectTiles(109,74,113,75),
+  {id:"embergateS",tier:2,x:111.5,y:76,ix:111.5,iy:78.5,tiles:rectTiles(107,73,115,78),
    name:"The Ash Drift",label:"Examine the ash drift",
-   openFn:emberOpen,
-   why:"The drift across the north road is banked high and breathing warm. Tova's mark again: “Vault first, captain. The mountain keeps its own order.”",
+   openFn:eastTierOpen,
+   why:"The drift across the north road is banked high and breathing warm. Tova's mark again: “Expedition II first, captain. The mountain keeps its own order.”",
    open:"The drift has settled. The north road walks to Kilnwatch."}
 ];
 function assertGates2(){
   GATES2.forEach(function(g){
     var open=g.openFn();
     g.tiles.forEach(function(t){
-      if(worldTiles[t[1]]&&worldTiles[t[1]][t[0]]!=null)
-        worldSolid[t[1]][t[0]]=!open;
+      if(!worldTiles[t[1]]||worldTiles[t[1]][t[0]]==null)return;
+      var tt=worldTiles[t[1]][t[0]];
+      if(!open)worldSolid[t[1]][t[0]]=true;
+      else if(tt!==T.SEA&&tt!==T.SHALLOW&&tt!==T.DWATER)worldSolid[t[1]][t[0]]=false;
     });
   });
 }
@@ -1255,8 +1273,9 @@ function playCutscene(id,steps,onDone,skipTo){
   cutscene.onDone=onDone||null;cutscene.skipTo=skipTo||null;
   cutscene.cam=null;cutscene.emotes=[];
   uiOpen=true;clickTarget=null;
-  document.body.classList.add("scene");
+  document.body.classList.add("scene","cutscene");
   skipBtn2.style.display="block";
+  skipBtn2.setAttribute("aria-hidden","false");
   cutscene.last=performance.now();
   var tick=function(now){
     if(!cutscene.active)return;
@@ -1330,12 +1349,14 @@ function endCutscene(skipped){
   cutscene.active=false;cutscene.moving=null;cutscene.waiting=null;
   cutscene.cam=null;cutscene.camTarget=null;cutscene.emotes=[];
   cancelAnimationFrame(cutscene.raf);
-  document.body.classList.remove("scene");
+  document.body.classList.remove("scene","cutscene");
   skipBtn2.style.display="none";
+  skipBtn2.setAttribute("aria-hidden","true");
   var dlg=$("dialogue");if(dlg)dlg.classList.remove("show");
   var cp=document.getElementById("choicePanel");
   if(cp)cp.classList.remove("show");
   uiOpen=false;P.moving=false;
+  if(L.drainScenes)L.drainScenes(true);
   if(skipped&&skipTo)skipTo();
   if(done)done(skipped);
 }
@@ -1528,7 +1549,7 @@ if(typeof L.loadSaveCode==="function"){
     try{
       var parts=String(code||"").trim().split(".");
       if(parts.length===3&&parts[0]==="LEV2"){
-        var data=JSON.parse(decodeURIComponent(escape(atob(parts[1]))));
+        var data=JSON.parse((L.decodeSaveBody||function(s){return decodeURIComponent(escape(atob(s)))})(parts[1]));
         if(data&&data.P)want={x:Number(data.P.x),y:Number(data.P.y),map:data.P.map};
       }
     }catch(e){}
@@ -1594,6 +1615,7 @@ function bfs2(from,to){
 L.east={
   gates:GATES2,
   pathTest:function(){
+    assertGates2();
     var plaza=[45.5,33.5];
     var dests={rimewatch:[122,96],vaultDoor:[126,90],rimeTower:[139,89],
       frozenLake:[131,103],kilnwatch:[122,68],emberDoor:[131,67],

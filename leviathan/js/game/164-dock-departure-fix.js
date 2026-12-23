@@ -185,7 +185,7 @@ if(window.LEVIATHAN&&LEVIATHAN.loadSaveCode){
     try{                                    /* read her saved position */
       var parts=String(code||"").trim().split(".");
       if(parts.length===3&&parts[0]==="LEV2"){
-        var data=JSON.parse(decodeURIComponent(escape(atob(parts[1]))));
+        var data=JSON.parse((window.LEVIATHAN&&window.LEVIATHAN.decodeSaveBody||function(s){return decodeURIComponent(escape(atob(s)))})(parts[1]));
         if(data&&data.ship)savedShip={x:Number(data.ship.x),y:Number(data.ship.y)};
       }
     }catch(e){}

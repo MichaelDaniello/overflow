@@ -640,9 +640,9 @@ function odessaAllyReady(){
 function summonOdessa(){
   if(P.mode!=="foot"||uiOpen||!P.started)return false;
   if(!odessaAllyReady()){
-    toast("Odessa Rusk is not your ally — yet",
-      "Meet her at Kilnwatch dock and settle it: allies, captain. Then she sails your weather, even into boss fights.",5600);
-    SFX.deny();return false;
+    /* early fights (crabs, first roads) — H is bound but she has
+       not joined; stay quiet instead of toast-spamming the denial */
+    return false;
   }
   var boss=bossNear();
   if(!boss){

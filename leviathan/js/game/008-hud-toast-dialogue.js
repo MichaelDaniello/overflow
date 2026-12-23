@@ -194,7 +194,7 @@ function renderMenu(){
       +rowHTML("armor",GEAR[P.equipped.armor].color,GEAR[P.equipped.armor].name+' &nbsp;'+socketDots("armor"),GEAR[P.equipped.armor].desc)
       +(P.equipped.charm?rowHTML("charm",GEAR[P.equipped.charm].color,GEAR[P.equipped.charm].name,GEAR[P.equipped.charm].desc)
         :rowHTML("charm","#7a9ab0","No charm","Corvath at Arms &amp; Armor sells charms worth the gold."))
-      +'<p class="flavor">A new captain of Gulvane Harbor — sword in hand, sockets humming, ship waiting at the dock. The world of Leviathan is wide: hills to the north, islands beyond the fog, and it all starts here.</p>';
+      +'<p class="flavor">A new captain of Gulvane Harbor — sword in hand, sockets humming, ship home in her bay. The world of Leviathan is wide: roads between bright towns, a continent underfoot, and it all starts here.</p>';
   }else if(menuTab==="items"){
     var any=false;
     Object.keys(ITEMS).forEach(function(id){
@@ -216,7 +216,7 @@ function renderMenu(){
           g.desc,'<button class="rowbtn'+(eq?" equipped":"")+'" data-equip="'+id+'" '+(eq?"disabled":"")+'>'+(eq?"EQUIPPED":"EQUIP")+'</button>');
       });
     });
-    html+='<p class="flavor">Better gear waits at Arms &amp; Armor — and stranger things wait in the old places under the roads.</p>';
+    html+='<p class="flavor">Better gear waits at Arms &amp; Armor — and stranger things wait on the roads between towns, and in the old places under them.</p>';
   }else if(menuTab==="orbs"){
     html+='<p class="flavor" style="margin:0 0 10px">Orbs are power gathered by nature until it hardens — common ones are bought and sold in every magic shop, rare ones are sought across the world. Slot them into weapon and armor sockets; cast with R, cycle with T.</p>';
     html+='<div class="slotlabel">Slotted — '+GEAR[P.equipped.weapon].name+' '+socketDots("weapon")+' &nbsp;·&nbsp; '+GEAR[P.equipped.armor].name+' '+socketDots("armor")+'</div>';
