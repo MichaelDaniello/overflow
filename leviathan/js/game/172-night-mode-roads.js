@@ -40,7 +40,7 @@ var MASKS=[
   {rect:[4,102,44,103]},                 /* Vaelmere channel */
   {rect:[44,103,80,105]},                /* Serein channel */
   {rect:[80,103,108,106]},               /* Aurelith channel */
-  {rect:[73,79,76,101]},                 /* Vharune west marsh */
+  {rect:[68,82,81,96]},                  /* Vharune west marsh — wide enough the pathfinder cannot walk around the bridge */
   {rect:[109,36,219,123]},               /* east sea: Cindermere, Frostmere */
   {rect:[0,104,219,123]},                /* south sea: Vaelmere, Serein, Aurelith */
   {rect:[0,0,2,123]},                    /* west sea */
@@ -187,15 +187,15 @@ BRIDGES.forEach(function(b){stampRoad(b,1.7,T.BRIDGE,true)});
 /* ---------- road gates: story/gear/light, in-world ---------- */
 function rectTiles(x0,y0,x1,y1){var a=[];for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++)a.push([x,y]);return a}
 var GATES=[
-  {id:"darkroad",tier:1,x:82.5,y:58.5,ix:81.5,iy:57,tiles:rectTiles(80,56,85,60),
+  {id:"darkroad",tier:1,x:82.5,y:58.5,ix:81.5,iy:57,tiles:rectTiles(78,50,86,72),
    name:"The Dark Road",label:"Examine the dark-road gate",
    why:"The east road runs through pine dark so thick the noon goes out of it. Wren shakes her head: “Not without proper storm lanterns, captain. Tomas Vane, at the Steamworks — the expedition fund covers them.”",
    open:"Storm lanterns burn steady along the dark road now, and the pines keep a respectful distance."},
-  {id:"bridgeN",tier:2,x:93.5,y:74.5,ix:93.5,iy:73,tiles:rectTiles(91,73,95,76),
+  {id:"bridgeN",tier:2,x:93.5,y:74.5,ix:93.5,iy:73,tiles:rectTiles(88,71,98,79),
    name:"The Washed Bridge",label:"Examine the washed bridge",
    why:"The bridge south from Lantern Rock went out with the spring tide — planks, rails, and half the road. Maren's note is nailed to the post: “Mending wants stores, timber, and Tomas's bridge crew. Expedition fund, captain.”",
    open:"New planks, new rails, and Tomas's chalk mark on every beam. The washed bridge holds."},
-  {id:"bridgeW",tier:2,x:75.5,y:90.5,ix:72.5,iy:90.5,tiles:rectTiles(73,88,77,92),
+  {id:"bridgeW",tier:2,x:75.5,y:90.5,ix:72.5,iy:90.5,tiles:rectTiles(68,87,82,94).concat(rectTiles(76,70,88,86)),
    name:"The Marsh Bridge",label:"Examine the marsh bridge",
    why:"The marsh took the Vharune road bridge plank by plank. A hand-painted sign: “BRIDGE CREW WANTED — stores and timber first. See Tomas Vane, Gulvane.”",
    open:"Tomas's bridge crew left the marsh bridge stronger than they found it, and a kettle mark carved in the rail."},
@@ -213,8 +213,10 @@ function assertGates(){
   GATES.forEach(function(g){
     var open=gateOpen(g);
     g.tiles.forEach(function(t){
-      if(worldTiles[t[1]]&&worldTiles[t[1]][t[0]]!=null)
-        worldSolid[t[1]][t[0]]=!open;
+      if(!worldTiles[t[1]]||worldTiles[t[1]][t[0]]==null)return;
+      var tt=worldTiles[t[1]][t[0]];
+      if(!open)worldSolid[t[1]][t[0]]=true;
+      else if(tt!==T.SEA&&tt!==T.SHALLOW&&tt!==T.DWATER)worldSolid[t[1]][t[0]]=false;
     });
   });
 }
@@ -710,7 +712,9 @@ function bfs(from,to){
 }
 L.roads={
   gates:GATES,
+  assert:assertGates,
   pathTest:function(){
+    assertGates();
     var plaza=[45.5,33.5];
     var dests={sothmere:[30,80],gullrest:[15,64],lantern:[94,65],
       vharune:[88,88],hollow:[58,100],cindermere:[122,68],

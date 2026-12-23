@@ -1,0 +1,11 @@
+{
+  "name": "leviathan-playtest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "playtest": "node playtest-audit.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

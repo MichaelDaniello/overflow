@@ -82,14 +82,28 @@ function showChoices(name,prompt,choices,onDone){
 }
 /* cutscene-style scene player: letterbox + multi-speaker dialogue + choices */
 var scenePlaying=false,sceneQueue=[];
+function sceneKey(lines){
+  if(!lines||!lines.length)return "";
+  var a=lines[0];
+  return String(a.who||"")+"|"+String(a.text||"").slice(0,96);
+}
 function playScene(lines,onDone){
-  if(scenePlaying){sceneQueue.push([lines,onDone]);return}
-  scenePlaying=true;document.body.classList.add("scene");
+  if(scenePlaying){
+    var key=sceneKey(lines);
+    for(var qi=0;qi<sceneQueue.length;qi++){
+      if(sceneKey(sceneQueue[qi][0])===key)return;
+    }
+    if(key&&sceneKey(playScene._cur)===key)return;
+    sceneQueue.push([lines,onDone]);return;
+  }
+  scenePlaying=true;playScene._cur=lines;
+  document.body.classList.add("scene");
   var prevLevel=musicSceneLevel;setMusicLevel(Math.min(prevLevel,.45));
   var i=0;
   function step(){
     if(i>=lines.length){
-      scenePlaying=false;document.body.classList.remove("scene");setMusicLevel(prevLevel);
+      scenePlaying=false;playScene._cur=null;
+      document.body.classList.remove("scene");setMusicLevel(prevLevel);
       if(onDone)onDone();
       if(sceneQueue.length){var n=sceneQueue.shift();playScene(n[0],n[1])}
       return;
@@ -99,6 +113,17 @@ function playScene(lines,onDone){
     else showDialogue(L.who,[L.text],step);
   }
   step();
+}
+function drainScenes(queuedOnly){
+  sceneQueue.length=0;
+  if(queuedOnly)return;
+  if(!scenePlaying)return;
+  scenePlaying=false;playScene._cur=null;
+  document.body.classList.remove("scene");
+  var dlg=$("dialogue");if(dlg)dlg.classList.remove("show");
+  var cp=document.getElementById("choicePanel");
+  if(cp)cp.classList.remove("show");
+  uiOpen=false;
 }
 function sceneOnce(key,lines,onDone){
   if(P.q.scenes[key]){if(onDone)onDone();return}
@@ -113,14 +138,54 @@ function whenDialogueFree(fn){
 }
 
 /* ---------- save codes: the whole voyage in one paste-able string ---------- */
+var SAVE_SCHEMA=3;
+var TRANSIENT_P=["speed","atkCd","castCd","hurtCd","swingT","castAnimT","walkPh","moving","slowT"];
 function checksum(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h.toString(36)}
+function bytesToB64(bytes){
+  var bin="",CHUNK=0x8000;
+  for(var i=0;i<bytes.length;i+=CHUNK)
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CHUNK));
+  return btoa(bin);
+}
+function encodeSaveBody(str){
+  if(typeof TextEncoder==="function")
+    return bytesToB64(new TextEncoder().encode(str));
+  return btoa(unescape(encodeURIComponent(str)));
+}
+function decodeSaveBody(b64){
+  var bin=atob(b64);
+  if(typeof TextDecoder==="function"){
+    var bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i)&255;
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+  return decodeURIComponent(escape(bin));
+}
+function stripTransientFields(p){
+  if(!p||typeof p!=="object")return p;
+  TRANSIENT_P.forEach(function(k){delete p[k]});
+  return p;
+}
+function migrateSaveData(data){
+  if(!data||typeof data!=="object")return data;
+  var v=Number(data.v);if(!isFinite(v)||v<1)v=2;
+  if(v<3){
+    stripTransientFields(data.P);
+    if(data.ship){delete data.ship.speed;delete data.ship.vx;delete data.ship.vy}
+    data.v=3;
+  }
+  /* future schema bumps land here: if(v<4) migrate3to4(data); */
+  return data;
+}
 function makeSaveCode(){
-  var data={v:2,P:JSON.parse(JSON.stringify(P)),
+  var snap=JSON.parse(JSON.stringify(P));
+  stripTransientFields(snap);
+  delete snap.started;
+  var data={v:SAVE_SCHEMA,P:snap,
     chests:chests.map(function(c){return c.opened?1:0}),
     pickups:pickups.map(function(p){return p.taken?1:0}),
     ship:{x:ship.x,y:ship.y,heading:ship.heading}};
-  delete data.P.started;
-  var body=btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  var body=encodeSaveBody(JSON.stringify(data));
   return "LEV2."+body+"."+checksum(body);
 }
 function parseSaveCode(code){
@@ -128,7 +193,8 @@ function parseSaveCode(code){
   var parts=code.split(".");
   if(parts.length!==3||parts[0]!=="LEV2")throw new Error("That doesn't look like a Leviathan save code (it should start with LEV2.).");
   if(checksum(parts[1])!==parts[2])throw new Error("The code is damaged — a character is missing or changed. Paste the whole thing.");
-  var data=JSON.parse(decodeURIComponent(escape(atob(parts[1]))));
+  var data=JSON.parse(decodeSaveBody(parts[1]));
+  data=migrateSaveData(data);
   if(!data||!data.P||!MAPS[data.P.map])throw new Error("The code decoded, but the voyage inside it doesn't make sense.");
   return data;
 }
@@ -1520,5 +1586,7 @@ renderMenu=function(){
   });
 })();
 window.LEVIATHAN={P:P,MAPS:MAPS,makeSaveCode:makeSaveCode,loadSaveCode:loadSaveCode,
-  playScene:playScene,version:"wick-expansion-2"};
+  playScene:playScene,drainScenes:drainScenes,encodeSaveBody:encodeSaveBody,
+  decodeSaveBody:decodeSaveBody,SAVE_SCHEMA:SAVE_SCHEMA,migrateSaveData:migrateSaveData,
+  version:"wick-expansion-2"};
 })();

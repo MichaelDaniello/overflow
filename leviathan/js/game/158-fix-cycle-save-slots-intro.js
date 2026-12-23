@@ -304,7 +304,10 @@ function locationName(x,y,map){
 function parseCodeLocal(code){
   var parts=String(code||"").trim().split(".");
   if(parts.length!==3||parts[0]!=="LEV2")throw new Error("not a LEV2 code");
-  return JSON.parse(decodeURIComponent(escape(atob(parts[1]))));
+  var decode=L.decodeSaveBody||function(s){return decodeURIComponent(escape(atob(s)))};
+  var data=JSON.parse(decode(parts[1]));
+  if(L.migrateSaveData)data=L.migrateSaveData(data);
+  return data;
 }
 function slotSummary(code){
   try{

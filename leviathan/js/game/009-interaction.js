@@ -449,7 +449,7 @@ function playerAttack(){
   if(hitAny)SFX.hit();
 }
 function damageEnemy(e,dmg,kx,ky,knock,crit){
-  e.hp-=dmg;e.flash=.16;e.state="aggro";
+  e.hp=Math.max(0,e.hp-dmg);e.flash=.16;e.state="aggro";
   e.hitDx+=kx*(knock||0)*3.1;e.hitDy+=ky*(knock||0)*3.1;
   e.stunT=Math.max(e.stunT||0,.45);e.telegraph=0;e.lunge=0;   /* a solid hit interrupts spray, clamp and whisper alike */
   dmgNumber(e.x,e.y-1.7,dmg+(crit?"!":""),crit?"hurt":"");

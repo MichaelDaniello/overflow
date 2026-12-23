@@ -94,6 +94,12 @@
     get: function () { return desc.get.call(this); },
     set: function (value) {
       var v = String(value == null ? "" : value);
+      // Never treat a data: URI (or a huge payload the browser resolved as a
+      // path) as a relative asset request — that 414s local servers/proxies.
+      if (!v || v.indexOf("data:") === 0 || /(?:^|[/?#])data:image/i.test(v) || v.length > 2048) {
+        desc.set.call(this, value);
+        return;
+      }
       // Normalize: game code uses plain relative "assets/x.webp"; Phaser may
       // resolve it against the page URL before assigning.
       var key = null;

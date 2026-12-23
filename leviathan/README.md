@@ -21,6 +21,17 @@ void-black non-walkable with lit paths and widened corridors/
 rooms, early-route density cut and NPCs spread, touch controls
 stand down on desktop (13).
 
+Cycle 14 in this build: in-repo audit fixes. Marsh-bridge and
+east-causeway story gates are solid until expedition tier 2;
+queued arrival/scout cutscenes drain on biome change and SKIP /
+letterbox tear down with menus; LEV2 saves use TextEncoder,
+strip combat transients, and migrate through schema v3; enemy HP
+clamps at 0, Gear copy matches the continent, H is quiet before
+Odessa joins, followers unstack, and the asset loader never
+re-requests a data: URI as a path. Unused duplicate 159–171
+leftovers and the Phaser vendor file are gone. `174-music-overhaul.js`
+and the 14 missing HD art modules stay as 404s until Muse re-export.
+
 Cycles 9–11 in this build: no tap-to-move (joystick/buttons/keys
 only) and props on their own terrain with a guard that also clears
 suppressed props' solids (9); the 2026-12-22 playtest audit batch —
@@ -162,6 +173,10 @@ restrict on `file://` pages (the game still runs; slots just won't persist).
 Fonts load from Google Fonts when online and fall back to system serif/sans
 offline.
 
+Headless playtest (desktop 1280×800 and mobile 390×844) lives in
+`leviathan/test/`. From that directory: `npm install && node playtest-audit.mjs`
+(needs Chrome or `CHROME=/path/to/chrome`).
+
 ## Controls
 
 | Input | Action |
@@ -197,7 +212,7 @@ leviathan/
     game.css            game stylesheet (extracted verbatim)
     standalone.css      full-window sizing for desktop tabs
   js/
-    game/               184 modules, one per <script> block of the artifact
+    game/               186 modules, one per <script> block of the artifact
                         build, numbered in load order: 000–010 core engine,
                         011+ one file per expansion/shore, 158 fix cycle
                         (save slots, intro),
@@ -213,8 +228,9 @@ leviathan/
                         expedition fund, ocean-clutter sweep,
                         save migration),
                         173 cycle 2 (east causeways + cutscenes),
-                        174 music overhaul, 175 cycle 3 (south
-                        causeways), 176 cycle 4 (dawn causeway +
+                        174 music overhaul (script tag kept; file is
+                        re-exported from Muse separately), 175 cycle 3
+                        (south causeways), 176 cycle 4 (dawn causeway +
                         Listening Road batch one), 177 cycle 5
                         (Listening Road batch two + perf pass),
                         178 cycle 6 (home-water hamlets + road
@@ -222,17 +238,18 @@ leviathan/
                         early-road objectives), 180 cycle 8
                         (old-art purge substitute library; the
                         purge itself is a codemod across the
-                        earlier modules)
+                        earlier modules),
+                        186 cycle 14 (audit fixes: story gates,
+                        cutscene queue, save codec lives in 011)
     assets/             the 43 HD WebP atlases, base64-embedded as JS
                         modules (see "Why base64?" below)
     standalone/
       asset-loader.js   lazy image loader: intercepts the game's
                         "assets/<name>.webp" requests and serves the
                         embedded data URI, fetching each module only when
-                        the game first asks for that image
+                        the game first asks for that image. Data URIs
+                        are never re-requested as relative paths.
       pc.js             localStorage save-slot persistence + keyboard focus
-    vendor/
-      phaser-3.80.1.min.js   retained from the engine bake-off; unused
 ```
 
 ### Why base64?
@@ -253,7 +270,6 @@ already asks for those paths.
    (base64, wrapped at 120 chars) and update the manifest in
    `js/standalone/asset-loader.js` if files were added/removed.
 3. Re-apply the standalone tweaks (the only edits to game code):
-   - Phaser path `assets/phaser-3.80.1.min.js` → `js/vendor/phaser-3.80.1.min.js`
    - Save-panel copy: slots "are kept in this browser between visits"
    - "bundled with the artifact" → "bundled with the game"
 4. Keep `js/standalone/*` and `css/standalone.css` as-is; they are not part
