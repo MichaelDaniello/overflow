@@ -1,7 +1,19 @@
 # Dialogue & Character Life
 
-Bring people into the room. Not lore. Not a romance meter. Not a
-twelve-box dump about humming relics.
+Bring people into the room. Not lore. Not a twelve-box dump about
+humming relics. And not a timid fade-to-black where nobody wants
+anybody.
+
+Romance is a **core pillar**, not a side quest with a heart
+floater. Final Fantasy VII is remembered for Cloud, Tifa, and
+Aerith — the night under the Highwind, the words that would not
+come, the flower girl the plot actually kills. Romeo and Juliet
+is two people whose restraint and appetite occupy the same
+balcony. Leviathan has to hit that voltage: slow-burn sideways
+truth-telling that *builds* pulse, tension, longing, and then
+breaks — unmistakable intensity, jealousy, devotion,
+vulnerability — when the kettle and the strap are no longer
+enough. Hide the meter. Do not hide the wanting.
 
 Leviathan already has the bones: `showDialogue` / `showChoices` in
 `008`+`011`, letterboxed `playScene({who, text, choice?})`, staged
@@ -9,26 +21,32 @@ Leviathan already has the bones: `showDialogue` / `showChoices` in
 `say`) in `173`, visit counters on `P.q.talk`, one-shot flags on
 `P.q.scenes`, regard on `P.q.aff`, and Wren aboard from frame one
 (`P.wrenJoined: true` in `003-game-state.js`). This document is how
-those bones start carrying *life* — subtext, hands, silence, and
-rooms that remember you — without a framework, without rewriting the
-cutscene queue (PR #22) or the voice spike (PR #23).
+those bones start carrying *life* — subtext, hands, silence, heat,
+and rooms that remember you — without a framework, without rewriting
+the cutscene queue (PR #22) or the voice spike (PR #23).
 
 **Canon anchors.** Everything below is proven against two things:
 
 1. **Wren Halloway** — starting crew, scout, slinger, former
-   Orb-runner. Grew up with the captain in Gulvane Harbor. Dry,
-   grounded, warm, fiercely loyal. Says true things sideways. Bumps
-   shoulders as punctuation. Refrain: *"Together, as always."*
+   Orb-runner. Grew up with the captain in Gulvane Harbor
+   (inseparable since nine; Elowen's jam; Mother Hessa looking out
+   for them). Dry, grounded, warm, fiercely loyal, fearless.
+   Says true things sideways. Bumps shoulders as punctuation.
+   Refrain: *"Together, as always."* That refrain is a love line
+   wearing work clothes.
 2. **The Vell library** — a new enterable interior that must feel
    like a person lives there, not like a quest-giver with a bookshelf
    glued on. Wren walks in already hooked: the satchel, the ear for
    humming relics, the allergy to anyone explaining the deep in
-   complete sentences.
+   complete sentences. Pelline is not wallpaper; she is a third
+   gravity in the room.
 
 No HUD romance meter. Journal hearts stay what they already are:
 crew & kin regard, five glyphs, unlabeled as romance. Camp gates
 (`camp1`–`camp6`) keep using raw `P.q.aff["Wren Halloway"]` in code
-and never surface the number.
+and never surface the number. The player should feel the
+relationship getting hotter because a hand almost lands, a look
+holds, a joke fails — not because a bar filled.
 
 ---
 
@@ -51,13 +69,299 @@ Wren's current talk in `011` is a **stage ladder** (harbor → island →
 undercroft → Tide Orb → Maren → Hollow → Deep → Heart → Warden →
 finale) plus a choice every third talk. That ladder is the *plot
 weather*. It is not character life. Character life is what she does
-with her hands while the weather sits in the room.
+with her hands while the weather sits in the room — and whether
+those hands want to stay.
 
 ---
 
-## 1. Dialogue data format
+## 1. Romance, pulse, and intensity (core pillar)
 
-### 1.1 The beat object
+Do not tap-dance. A great RPG story is a love story that the world
+is trying to kill. Cloud/Tifa/Aerith is not a dating-sim bracket;
+it is three people whose wanting changes what Midgar *means*.
+Romeo and Juliet is not "two teenagers talk cute"; it is appetite
+so loud the families have to answer with graves. Leviathan's
+deep is already listening. Give it something worth overhearing.
+
+Sideways talk, satchel-mending, and "together, as always" are the
+**engine**. They are not the destination. The destination is a
+player who would restart the undercroft rather than leave Wren
+behind, and who feels it in the chest when Maren rolls a chart
+with a heart disguised as a compass rose.
+
+### 1.1 Pulse is authored. Meters are plumbing.
+
+`P.q.aff` gates camps. It does not *perform* the romance. The
+journal's five hearts are kin-regard, unlabeled. Never add a
+"Wren romance" bar, never grey a choice with `+2/10 to unlock`,
+never have a character congratulate the player on a rank.
+
+**Pulse** lives in the beat:
+
+| Temperature | What the player should feel | Authoring rule |
+| --- | --- | --- |
+| `heat: "banked"` | Loyalty, banter, the long way past the door. Wanting is present and unnamed. | Default. Sideways, business, silence. Most Vell visits, camp1–3. |
+| `heat: "rising"` | Tension in the gap: a look that holds, a joke that doesn't land, a hand that almost. | At least one `rising` beat in every camp4+ scene and every Vell crack-open. Pause longer. Do not explain. |
+| `heat: "break"` | The sideways habit **fails**. Intensity, jealousy, devotion, or vulnerability that cannot be walked back. | Rare. One-shot via `sceneOnce`. Spoken to the person, not the strap. `delivery: "raw"` or `"fierce"`. Then the kettle, because they still have to live. |
+
+Add `heat` to the beat object (3.1). Never render it. Writers and
+voice direction use it the way they use `subtext`. A scene that
+stays `banked` forever is a friendship pamphlet. A scene that
+`break`s on first talk is a cutscene wearing a crush.
+
+Camp copy already has pulse if we stop treating it as cute:
+
+- camp4: *"The lantern is warm in your hand. Her hair smells of
+  woodsmoke and plum."* That is not flavor text. That is the body
+  in the scene. Hold it. Do not rush the choice.
+- camp5: jam, the accidental hand, *"The friend appreciates—"*
+  She stops. That stop is `rising`. Do not fill it.
+- camp6: she changes the arrangement and asks if the captain has
+  an objection. The current replies are good and **too safe** if
+  they are the last word. After `"Together, as always."` she
+  stays. Author a later **break** (see 1.3) that spends the
+  capital those camps mint.
+
+### 1.2 Multiple bonds, real gravity (not a bracket)
+
+FF7 works because Tifa and Aerith are both love stories. Ranking
+them on a spreadsheet would have made the Highwind cheap. Leviathan
+runs the same way: several people the captain could lose sleep
+over, none of them a DLC date.
+
+| Bond | Gravity | What it wants | What it is not |
+| --- | --- | --- | --- |
+| **Wren Halloway** | Primary. Childhood, Orb-runner, first watch, the dungeon rule. Inseparable since nine. The player should know this is a love story from the way she takes the long road past the captain's door. | Devotion under fire. To be walked *beside*, not ahead. To have the refrain said as a vow. | "Best friend who might maybe." Do not keep her in the friend zone as house style. Sideways is how she *starts*. It is not a ceiling. |
+| **Maren Quill** | Real. The keeper who broke her own rule for this crew. Charts, lantern, the heart she turns into a compass rose (camp2). Intellectual and romantic in the same hand. | To be off the tower *with* someone. To write the blank together. | A consolation prize if Wren is locked. If the player leans Maren, Wren *feels* it (1.4). If they don't, Maren is still a person whose leaving the east light was a love act toward the voyage. |
+| **Archivist Pelline** | Charged, not a third dating track. She kept Wren's folio because she liked the hand. She houses the mystery Wren hears. Stillness is her charisma. | To be taken seriously as a mind, and — if the player stays in the library after hours — to be looked at. | A checklist romance. No "Pelline rank 5 unlocks date." One earned after-hours beat if regard + visits + `vellAfter` line up. Spark, not a route map. |
+
+**Rule:** other bonds make Wren's story *denser*, not diluted.
+Aerith's death is worse because Tifa is also there. A Vell night
+where Pelline stamps a folio and Wren's mending speeds up is
+jealousy with a plot, not a minigame.
+
+Do not force a exclusive lock in v1. Do not advertise a harem.
+Let the player walk toward someone; let the others notice; let
+the noticing have a body (a chart closed too carefully, a strap
+tugged too tight, a kettle lid that misses).
+
+### 1.3 The break — when restraint fails
+
+Author **break beats**. Gate them hard. Spend them once. They
+should be unmistakable: the player does not wonder if this was
+friendship.
+
+**Devotion (post-camp6, after a faint or a close fight):**
+
+```js
+{
+  id: "wren.break.devotion",
+  speakerId: "wren",
+  who: "Wren Halloway",
+  heat: "break",
+  delivery: "fierce",
+  business: "Both hands on you. Not a bump. She is counting your pieces, the way Elowen asked, and she is not joking.",
+  text: "We watch everything, and we leave together. That is not a scout's rule. That is me. I will not leave you in a key I don't know. Say it back.",
+  subtext: "The refrain without the armor. If they hesitate she will kiss them or kill the next Tideclamp, possibly both.",
+  pauseMs: 800,
+  choice: [
+    { kind: "silence",  label: "(Say it with your mouth on hers.)" },
+    { kind: "business", label: "(Pull her in. Count her pieces too.)" },
+    { kind: "sideways", label: "“Together, as always.”" }
+  ]
+}
+```
+
+The silence option here is not "let the shelf finish." It is a
+physical vow. `kind: "silence"` can be the hottest door in the
+menu. Use it.
+
+**Vulnerability (Vell, after hours, `vellCrack` spent, bomb
+aftermath — she looks at you and does not look away):**
+
+```js
+{
+  id: "wren.break.look",
+  speakerId: "wren",
+  who: "Wren Halloway",
+  heat: "break",
+  delivery: "raw",
+  business: "Satchel on the floor. For once she is not holding it. Firelight, lamp oil, a shelf still wrong in the wall.",
+  text: "I have been in love with you since the sail locker, captain. I was nine and I already knew the short road wasn't washed out. I am tired of talking to the strap about it.",
+  subtext: "No joke after. If a joke comes, it is a breath, not a dodge: “Eat. Then tell me if the captain has an objection.”"
+}
+```
+
+That is a one-shot. `sceneOnce("wrenSailLocker")`. Later scenes
+may *live in the weather of it* (she takes your watch without
+asking; she sleeps in reach) but they do not re-deliver the
+sentence.
+
+**Longing without the speech** is still intensity: a `rising`
+business-only beat where she almost says it and goes back to the
+needle. Those are legal and frequent. They are not a substitute
+for ever letting her say it.
+
+### 1.4 Jealousy, rivalry, the third person in the room
+
+Jealousy is adult, brief, and specific. Not sitcom, not a
+stat-off.
+
+Vell, Maren present, Wren at the table:
+
+```js
+{
+  id: "vell.wren.chart",
+  speakerId: "wren",
+  who: "Wren Halloway",
+  heat: "rising",
+  delivery: "dry",
+  business: "Mending faster than the stitch wants. Does not look at Maren's lantern on Pelline's desk.",
+  text: "Keeper's charting the west wall. Tell her it's G. Tell her I already did. Twice.",
+  subtext: "She is not angry at Maren. She is angry that someone else is allowed to stand in a hum with you. The strap takes it."
+}
+```
+
+A later break, if the player has been leaning Maren (`marenRegard()
+>= 10` and camp3 done) while Wren is at 16+:
+
+```js
+{ delivery: "raw", heat: "break",
+  text: "I know that compass rose, Maren. I know what you turned it from. I'm still here. That's the problem with me.",
+  business: "Looks at the captain, not at Maren. Shoulder-bump withheld. That withholding is the line." }
+```
+
+Pelline's version is quieter: she files Wren's folio on the desk
+the captain is using. Ink-thumb. No speech. Wren's next bark is
+half a second late. Count that as a beat.
+
+### 1.5 High stakes — the world tests the vow
+
+Romance that cannot survive a dungeon is cosplay. Wire the
+break to existing systems:
+
+- **Dungeon rule as love line.** `"We watch everything, and we
+  leave together"` is already canon (`009`, `011`, Deep). On a
+  `break` flag, deliver it `fierce` when HP is low or a follower
+  is down — not as tutorial text.
+- **Faint / Hessa's inn.** If the captain wakes at the Drowned
+  Bell (`009`), Wren is there. One `rising` or `break` beat
+  instead of the current broth line. Elowen's "same number of
+  pieces" comes due.
+- **The story bomb (§6.2).** The off-G shelf is a plot event
+  *and* a relationship event. Wren's `"That's not G"` is fear for
+  the captain's ear as much as for the mystery. Offer
+  `"Together, as always."` as a vow, not flavor.
+- **Maren's charts end at the Crown.** If the party walks that
+  blank, a Maren `rising` beat: she is afraid of the uncharted
+  *with you in it*. That is romance. Chart it.
+
+If a draft of a "romance scene" could be cut without changing a
+fight, a faint, or a bomb, it is not high-stakes yet. Put a body
+in danger, or a third person in the doorway, or a key that isn't
+G. Then let them choose each other.
+
+---
+
+## 2. Character appeal & presence
+
+Classic JRPG casts work because you want to look at them, stand
+next to them, and hear them say your name. Cloud's sword is a
+silhouette. Tifa's stance is a promise. Aerith's jacket and staff
+read at the far end of the slums. Leviathan's people have to be
+**genuinely attractive, charismatic, and super cool** the moment
+they walk onscreen — not "a companion with stats," not a lore
+mouthpiece with a pretty portrait taped on later.
+
+Appeal is an authoring contract across four layers that must
+agree. If one layer is cowardly, the character goes flat.
+
+### 2.1 Four layers, one magnet
+
+| Layer | Leviathan hook | Job |
+| --- | --- | --- |
+| **Silhouette / prop** | Read at follower-distance on the HD walk cycle. One object that *is* them. | Wren: worn Orb satchel + sling, green cloak. Maren: storm lantern + chart case, keeper teal. Pelline: ledger stamp + ink-thumb, kettle steam. If you can swap the prop and the character still reads, the silhouette failed. |
+| **HD sprite / portrait** | `wren-hd.js` / `wren-walk-hd.js` already carry the satchel. Future portraits (talk box, letterbox) share that silhouette: three-quarter, prop in frame, not a school photo. | Paint *attitude*, not symmetry. Wren's default is not-looking-at-you. Maren's is tongue-between-teeth over a chart. Pelline's is a glance over a ledger that has already decided you. Attractiveness is competence plus the specific thing the camera loves (camp4 already knows Wren's hair in woodsmoke). |
+| **Physical `business`** | §3.2. Hands, eyes, posture, the prop in motion. | This is how cool walks. Wren mends in a hum. Maren weights a chart with a cup. Pelline's kettle lid is an eighth-turn. A character who stands still with their arms down is not in Leviathan yet. Entrance beat: **business before speech** the first time they take a room. |
+| **Voice timbre / `delivery`** | PR #23 `speakers[].timbre` + beat `delivery`. Wren's placeholder already sits on G–B–D–E (`392, 494, 587, 659`) — she *is* the world's key. | Magnetism is audible. Dry and sideways are her cool. `raw` / `fierce` are the nights the player remembers. Maren: lower, lamp-warm, precise (do not reuse Wren's triangle). Pelline: dry stamp, less air, no sparkle. A mistaken room-blip on a silence beat still fails; a spoken line with the wrong timbre fails *as character*. |
+
+**Cool is specific.** Wren is cool because she re-routed a run to
+walk past a door and will not say why, because she checks a
+humming relic the way other people check a blade, because
+*"Maren's charts end at the Crown; Wren's nerve ends nowhere
+I've found."* Maren is cool because she kept the east light
+eleven years and then packed a satchel that was already packed.
+Pelline is cool because she filed the Listening Deep as
+furniture and almost got away with it.
+
+**Attractive is specific.** Write the camera, not a body
+checklist. Firelight on the satchel strap. The lantern under
+Maren's face in the chart room. Ink on Pelline's thumb when she
+finally looks up. The look that holds a second too long (§1.3).
+Camp4's plum and woodsmoke. If a description could fit any
+companion in any RPG, delete it.
+
+### 2.2 Entrance beat — they own the frame
+
+First time a major character takes a room (including every Vell
+first-visit and every camp), the first beat is **them**, not the
+narrator explaining them.
+
+```js
+{ id: "vell.v1.wren.enter",
+  speakerId: "wren",
+  who: "Wren Halloway",
+  heat: "banked",
+  business: "Already at the west table. Satchel on her knee, sling across the chair like it lives here. She does not look up. She knows it's you by the floorboards.",
+  pauseMs: 600 }
+```
+
+Then she speaks, or doesn't. Either way the player has already
+fallen a little in love with the way she occupies a library.
+That is presence.
+
+Followers on the road: the satchel and lantern must read in the
+walk sprite (they do). Do not add a second prop that fights the
+silhouette. Emotes (`heart`, `note`, `bang` in `173`) are
+punctuation, not personality. Personality is the idle: Wren
+checks a strap; Maren checks a heading.
+
+### 2.3 Voice as charisma
+
+When `LEVIATHAN.voice` plays a line, `delivery` should eventually
+color the placeholder (filter, pace) and the actor brief:
+
+| `delivery` | Wren | Maren | Pelline |
+| --- | --- | --- | --- |
+| `dry` / `sideways` | Default cool. Almost amused. | Rare; she is too exact to be dry. | Default. |
+| `warm` | Unarmored, still short. Smile in it. | Chart-margin soft. | Almost never; if it happens, it's the after-hours beat. |
+| `raw` | Break. Breath on the first word. No joke. | The tower-leaving sentence, if it ever comes again. | "I liked her hand," unfiled. |
+| `fierce` | Dungeon vow. Protect. | Weather she will not chart around. | Unused. She does not shout. |
+
+`subtext` ships with every `raw`/`fierce` line. Actors who only
+get `text` will play Wren cute. She is not cute. She is lethal
+and in love.
+
+### 2.4 Cast test
+
+Before a character ships as "major":
+
+- [ ] Silhouette reads with the prop at follower distance.
+- [ ] HD sheet and any portrait agree on that prop and on a default
+      attitude (not-looking, tongue-on-chart, glance-over-ledger).
+- [ ] First beat in a new room is business, not biography.
+- [ ] At least one `rising` or `break` relationship beat exists
+      *or* is gated and written, not "we'll add romance later."
+- [ ] Voice timbre is not a clone of Wren's G-major stack.
+- [ ] A player could have a crush on them from a silent walk
+      across Gulvane plaza. If not, the sprite and the idle are
+      wrong, and no amount of lore will fix it.
+
+---
+
+## 3. Dialogue data format
+
+### 3.1 The beat object
 
 A **beat** is one authored unit the player can sit with. Compatible
 with today's `{who, text, choice}` so `playScene` can consume a
@@ -75,7 +379,8 @@ author in the same IIFE style as `CAMP_BEATS` / `CAMP6`.
 
   text: "Don't. It's holding.",      // spoken. omit or "" = no speech
   business: "Doesn't look up. Needle, waxed thread, the worn strap of the Orb satchel across her knee.",
-  delivery: "dry",                   // see 1.3
+  delivery: "dry",                   // see 3.3
+  heat: "banked",                    // banked | rising | break — NEVER rendered; see §1
   subtext: "She is not talking about the strap.",  // NEVER rendered
 
   silence: false,                    // true = this beat IS the pause
@@ -85,7 +390,7 @@ author in the same IIFE style as `CAMP_BEATS` / `CAMP6`.
   interruptible: true,               // NEXT/E can cut this beat short
   cutOff: false,                     // next beat (or a micro-choice) may talk over this one
 
-  choice: null                       // micro-choice block, see 1.5
+  choice: null                       // micro-choice block, see 3.5
 }
 ```
 
@@ -108,7 +413,7 @@ keeps working.
 `subtext` is writer/TTS direction. If it ever appears in `#dlgText`,
 the implementation is wrong.
 
-### 1.2 `business` — stage action as a first-class beat
+### 3.2 `business` — stage action as a first-class beat
 
 Physical business is how Leviathan already tells the truth (camp4:
 Wren mends the strap and talks to it; camp6: she stops *beside* you
@@ -143,7 +448,7 @@ Vell library, business-only beat:
 }
 ```
 
-### 1.3 `delivery` — tone tags
+### 3.3 `delivery` — tone tags
 
 Closed set. Voice actors and the placeholder timbre both read this.
 Do not invent a new tag per line.
@@ -154,15 +459,20 @@ Do not invent a new tag per line.
 | `sideways` | True thing said to an object, a job, or the middle distance | often |
 | `guarded` | Shorter than she is. Subject change incoming | hard questions |
 | `quiet` | Almost private. Do not underline it with music swell | camp / Vell after hours |
-| `warm` | Unarmored, still short | earned crack-open only |
+| `warm` | Unarmored, still short | earned crack-open |
 | `sharp` | Scout report. Nerve, not anger | danger, dungeon rules |
 | `banter` | Harbor, market, kettle | low-stakes loops |
+| `raw` | The break. Breath on the first word. No joke, no strap. | `heat: "break"` only |
+| `fierce` | Devotion under threat. Protect. The vow without armor. | faint / low-HP / dungeon rule |
 
 Maren defaults to `precise` (add that tag for her; do not reuse
 `dry` — she is exact, not dry). The Vell archivist defaults to
-`measured`. If a line needs two tags, you wrote two beats.
+`measured`. `raw` / `fierce` are legal on any of them when a
+break is earned; Pelline almost never shouts (`fierce` unused).
+If a line needs two tags, you wrote two beats. A scene that
+never leaves `dry`/`banter` is refusing the pillar in §1.
 
-### 1.4 Silence as an authored beat
+### 3.4 Silence as an authored beat
 
 A pause is not `...` at the end of a sentence. It is a beat with
 duration, optional ambient, and an advance policy.
@@ -196,7 +506,7 @@ Suggested durations: glance **400–700ms**, kettle-tick **900–1400ms**,
 the-shelf-is-wrong **1600–2200ms**. Over 2500ms is a cutscene `wait`,
 not a dialogue silence — use `L.cutscenes` `wait` for those.
 
-### 1.5 Micro-choices: silence, hands, sideways
+### 3.5 Micro-choices: silence, hands, sideways
 
 Today's camp choices already do this well (`"Hold the light steady,
 and say nothing"`, `"Pass her the jam"`, `"Sit quiet a while"`).
@@ -227,7 +537,7 @@ choice: [
   awards +1 or +2 to both. Keep that. The life of the scene is the
   reply's business, not the heart floater.
 
-### 1.6 Interrupt / cut-off
+### 3.6 Interrupt / cut-off
 
 Rare. Wren does this when someone starts explaining the deep.
 
@@ -255,7 +565,7 @@ stops voice on the current `lineKey` before starting the next. The
 voice spike already cancels on text change — keep using that. Do
 not write overlapping AudioBuffers.
 
-### 1.7 Runtime: `playBeats`
+### 3.7 Runtime: `playBeats`
 
 New helper, same module neighborhood as `playScene` (wrap in 011 or
 a later numbered file; do **not** fork a second queue).
@@ -279,9 +589,9 @@ the letterbox: `playBeats` without `body.scene`.
 
 ---
 
-## 2. Short exchanges & one reveal max per visit
+## 4. Short exchanges & one reveal max per visit
 
-### 2.1 The length law
+### 4.1 The length law
 
 A visit is **3–6 beats**. Count business-only and silence. If you
 need a seventh, you have two visits.
@@ -304,7 +614,7 @@ Repeat visits without a new reveal skip step 4. They loop 1–3 + 5
 with a swapped bark. The room should still be worth entering for
 the kettle.
 
-### 2.2 One reveal max per visit
+### 4.2 One reveal max per visit
 
 A **reveal** is one of:
 
@@ -320,7 +630,7 @@ Not a reveal: a joke, a refill, a book title, "the librarian is in."
 P.q.talk["#vell"]        // visit counter, incremented on entry
 P.q.scenes.vellHook      // visit 1's one reveal (the hum noticed)
 P.q.scenes.vellManifest  // visit 2's one reveal (Wren's old run)
-P.q.scenes.vellOutOfTune // the story bomb (armed; see §4)
+P.q.scenes.vellOutOfTune // the story bomb (armed; see §6)
 P.q.scenes.vellAfter     // aftermath resting room
 P.q.aff["Wren Halloway"] // regard gate for the crack-open line
 P.gotTideOrb / P.visitedVharune / flag("camp3")  // world gates
@@ -339,7 +649,7 @@ the player want the next visit. Bad exit: "I'll tell you more if
 you find the Tide Orb." Good exit: Wren tying off the strap,
 `"That's the lot. Kettle's yours. I'm not explaining a shelf."`
 
-### 2.3 Worked example: Vell library, three visits
+### 4.3 Worked example: Vell library, three visits
 
 Assume an enterable interior `P.map === "vell"`, interactables
 `kettle`, `shelf.hum`, `ledger.desk`, `wren.table`, `pelline.desk`.
@@ -390,7 +700,8 @@ var VELL_VISIT_1 = [
     business: "Head tilted. Not at Pelline. At the west shelf. The satchel strap is in her hands, unmended, because she stopped.",
     text: "That's G. I checked. …It's G, and it wants a second opinion.",
     delivery: "sharp",
-    subtext: "Orb-runner ear, not scholar. She will not give Pelline the satisfaction of a question.",
+    heat: "banked",
+    subtext: "Orb-runner ear, not scholar. She will not give Pelline the satisfaction of a question. The pause before 'second opinion' is the ear that will one day hear you.",
     choice: [
       { kind: "silence", label: "(Don't ask. Let her listen.)",
         effect: function(){ aff("Wren Halloway", 1); setFlag("vellHook");
@@ -459,7 +770,7 @@ Do not grey it. Grey is a meter.
 
 #### Visit 3 — still not the bomb, unless armed
 
-If the story bomb is **not** armed (see §4), visit 3's one reveal is
+If the story bomb is **not** armed (see §6), visit 3's one reveal is
 emotional, not cosmic: Wren's dungeon rule, said in a library.
 
 ```js
@@ -468,10 +779,10 @@ emotional, not cosmic: Wren's dungeon rule, said in a library.
   business: "Strap mended. She still hasn't put the satchel down." }
 ```
 
-If the bomb **is** armed, visit 3 *is* §4. Do not also fire this
+If the bomb **is** armed, visit 3 *is* §6. Do not also fire this
 line. One reveal.
 
-### 2.4 Repeatable 3–6 beat loops (no reveal)
+### 4.4 Repeatable 3–6 beat loops (no reveal)
 
 After the visit's reveal is spent, the room runs a **resting deck**:
 three or four shuffled barks, still beats, still with business.
@@ -495,13 +806,13 @@ darker than the others."` That is browsing, not a reveal.
 
 ---
 
-## 3. Character deflection patterns
+## 5. Character deflection patterns
 
 People in this game do not monologue. When they start to, someone
 in the room (often Wren) kills it. Encode that as patterns, not
 vibes.
 
-### 3.1 Sideways deflection
+### 5.1 Sideways deflection
 
 **Move:** a hard question lands; the character answers an object, a
 job, or a joke instead of the question. The answer is still true.
@@ -533,7 +844,7 @@ road, "eat before the dungeon." Use it when the player pushed
   text: "Kettle's going. That's a real problem. The shelf is a hobby." }
 ```
 
-### 3.2 Quiet / withholding
+### 5.2 Quiet / withholding
 
 **Move:** they stop. The room, the hum, or a business beat finishes
 the thought. No joke to soften it.
@@ -556,46 +867,52 @@ Do not fill quiet with a narrator paragraph. If you need the
 captain's interior, one short `who: "You"` beat is the existing
 house style (`173`/`178` camps). Keep it to one.
 
-### 3.3 Earned crack-open
+### 5.3 Earned crack-open (and the break it is saving for)
 
-**Move:** regard + prior visits unlock **one unguarded line**. Then
-the armor goes back on. Not a speech. Not a confession dump.
+**Move:** regard + prior visits unlock **one unguarded line**. This
+is `heat: "rising"` — the look that holds. It is **not** the last
+word. §1.3 is the `break` this crack-open is banking: the sail
+locker sentence, the fierce dungeon vow, the kiss that is a
+decision. Write both. Ship the rising beat first. Do not "save
+the intensity for DLC."
 
-Gates, Wren, Vell:
+Gates, Wren, Vell (`rising`):
 
 ```
 flag("vellHook") && flag("vellManifest") && wrenRegard() >= 10
   && (flag("camp3") || P.gotTideOrb)
 ```
 
-The line (warm, still short):
-
 ```js
 {
   id: "vell.crack.wren",
   speakerId: "wren",
   who: "Wren Halloway",
+  heat: "rising",
   delivery: "warm",
   business: "Looks at you. Actually at you. Holds it a second too long, then bumps your shoulder like that was the whole point.",
   text: "I keep taking the long way past your door. I know the short road isn't washed out. You know I know. That's as honest as I get in a library.",
-  subtext: "If they say 'Together, as always' after this, she will not dodge it.",
+  subtext: "If they say 'Together, as always' after this, she will not dodge it. This is not the sail-locker sentence yet. This is the door to it.",
   choice: [
-    { kind: "silence",  label: "(Match the bump. Don't make it a speech.)" },
+    { kind: "silence",  label: "(Match the bump. Don't look away.)" },
     { kind: "business", label: "(Hold the lantern. Like you mean it.)" },
     { kind: "sideways", label: "“Together, as always.”" }
   ]
 }
 ```
 
-`sceneOnce("vellCrack")`. Never again. Later visits can *refer*
-(`"Still G. Still the long way."`) but cannot re-deliver the look.
+`sceneOnce("vellCrack")`. Never again as *this* look. Later visits
+can live in its weather (`"Still G. Still the long way."`). The
+`wren.break.look` / `wren.break.devotion` beats in §1.3 are
+separate one-shots, gated harder (camp6, or a faint, or
+`vellAfter`). Missing `vellCrack` does not block camp6; missing
+camp3 does not block Vell's resting room. Parallel doors, same
+heat. If the player walks through **none** of them, the wanting
+is still on the screen — banked, visible to anyone paying
+attention — and that is a valid voyage, not a failed romance
+flag.
 
-If the player never earns it, the game is fine. Camps 4–6 are the
-other door to the same loyalty; Vell is not a required romance
-checkpoint. Missing `vellCrack` does not block camp6. Missing camp3
-does not block Vell's resting room. Parallel, not a funnel.
-
-### 3.4 Voice matrix
+### 5.4 Voice matrix
 
 How the same move looks on three mouths. Write to the cell, not to
 a shared "companion voice."
@@ -607,7 +924,8 @@ a shared "companion voice."
 | Joke | Weaponized understatement. *"You make tea like the tide makes decisions."* | Startled, then committed. *"The old chartmakers wrote 'here be monsters.' Ours is more accurate."* | Dry as dust, never cruel. *"The cups have opinions."* |
 | Quiet | Stops mending. Listens to the hum. Looks at the door. Dungeon rule lives here. | Stops talking and *draws*. The quiet is a line on paper. | Lets the shelf hum. Refuses to narrate it. |
 | Hard question too early | Subject change to tea, road, crabs with opinions. +1 regard anyway. | Offers a blank on the chart: *"Leave it blank a little longer."* | Files you. *"Cups are on the left."* |
-| Crack-open | One look, one bump, one sentence that admits the long way. Then *"Eat, captain."* | Writes *Together* in the margin and rolls the chart. That's the kiss, for Maren. | One unfiled sentence: *"I kept the folio because I liked her hand."* Then a stamp. |
+| Crack-open (`rising`) | The look that holds. Long way past the door. Then a bump, because she is still herself. | Writes *Together* in the margin, turns it into a compass rose too late. Pulse, not a gag. | *"I kept the folio because I liked her hand."* Stamp. After hours if earned. |
+| Break (`raw`/`fierce`) | Sail locker since nine. *"Say it back."* Hands on the captain counting pieces. Kiss as a kind of silence. | Leaving the tower was the break; a second one is the blank at the Crown with you in it. | Almost never. If it happens: she does not stamp. She looks up. |
 | Relationship to the mystery | *Hears* it. Confirms Sothmere in G, Vharune's harmony, the Deep below G. Nerve ends nowhere Maren's charts do. | *Maps* it. Charts end at the Crown; after that they draw as they go. | *Houses* it. Knows the difference between keeping a bag and keeping an Orb. Will not lecture. |
 | Physical tell | Satchel, sling, shoulder-bump as punctuation. Never looks at you when it matters until it does. | Lantern, chart weight, tongue between teeth. | Ledger stamp, kettle lid, ink on the thumb. |
 | Refrain | *"Together, as always."* Earned every time, never ironic. | *"We'll draw the rest as we go."* | *"We don't file it."* / *"Cups are on the left."* |
@@ -618,14 +936,14 @@ leaves work for the listener.
 
 ---
 
-## 4. Dual-role location: the Vell library
+## 6. Dual-role location: the Vell library
 
 One room. Two jobs. Same props.
 
-### 4.1 The Resting Room (default loop)
+### 6.1 The Resting Room (default loop)
 
 Safe, warm, repeatable. Road-camp energy with a roof. No plot
-pressure unless §4.2 is armed.
+pressure unless §6.2 is armed.
 
 **Sensory bed (always on).** Lamp oil, kettle on a trivet, rain or
 harbor wind against high glass, a low hum in G from the west shelf
@@ -645,11 +963,15 @@ leave the biome music and add a quiet shelf oscillator.
 | Window / chairs | Sit. Optional `who: "You"` quiet beat. Crew settles: Maren charts if present, Tova if present — **one line, then they go back to existing**. |
 
 This is a sanctuary adjacent to road camps, not a replacement.
-Camps remain the slow-burn romance staging (`173`/`178`). Vell is
-where that relationship has *daytime* — loyalty and banter without
-starlight forcing a confession.
+Camps (`173`/`178`) mint the slow-burn capital; Vell is where
+that heat has *daytime* — kettle, strap, Pelline in the doorway —
+and where it can still **break** after hours (§1.3, `vellAfter`).
+Daytime is not a chaperone. A library at dusk with one lamp left
+on is as legitimate a Highwind as a road camp. If Maren is
+charting the west wall while Wren mends too fast, that is §1.4,
+not ambient.
 
-### 4.2 The Story Bomb (armed state)
+### 6.2 The Story Bomb (armed state)
 
 The bomb is not a different room. It is the resting ritual with one
 prop *wrong*.
@@ -696,7 +1018,7 @@ purpose, forever. Ambient deck swaps two lines. Wren's bark becomes
 `"Still not G. I'm choosing not to make it a personality."` That is
 the aftermath: life, with a bruise.
 
-### 4.3 State table
+### 6.3 State table
 
 | State | Flags | Shelf / kettle / folio | Wren | Pelline | What a visit may reveal |
 | --- | --- | --- | --- | --- | --- |
@@ -704,7 +1026,7 @@ the aftermath: life, with a bruise.
 | **Resting (v1)** | `vellLibSeen` on entry | Kettle ticks; shelf hums G | Mends strap at table | "Cups are on the left." | **The hum noticed** → `vellHook` |
 | **Resting (v2)** | `vellHook` | Same | Recognizes her own hand | "We keep the runner folios." | **Manifest** → `vellManifest` |
 | **Resting (armed wait)** | both reveals, bomb conditions not met | Same as v2 | Ambient deck; crack-open if gated | Ambient | Emotional only, or nothing |
-| **Armed** | conditions in 4.2, `!vellOutOfTune` | Hum off G; folio line *still out*; lid misses | Hears it first | Does not explain | **The bomb** (once) |
+| **Armed** | conditions in 6.2, `!vellOutOfTune` | Hum off G; folio line *still out*; lid misses | Hears it first | Does not explain | **The bomb** (once) |
 | **Bomb playing** | cutscene id `vellBomb` | Letterbox, SKIP live | Staged | Silent tell | the one sentence |
 | **Aftermath** | `vellOutOfTune`, `vellAfter` | Hum permanently off; kettle still offered | Bruised banter | Files around the hole | none. Room is home with a cracked bell. |
 
@@ -717,7 +1039,7 @@ not on cutscene start. (Same lesson as `sceneOnce` writing too
 early: if they SKIP before the sentence, they can still get it next
 visit. SKIP after the sentence should not replay.)
 
-### 4.4 Why Wren belongs here
+### 6.4 Why Wren belongs here
 
 Do not write a Vell scene that would work with Maren substituted.
 
@@ -730,16 +1052,21 @@ Do not write a Vell scene that would work with Maren substituted.
 - Gulvane childhood (Hessa, Elowen's jam, hiding in the sail locker
   at nine) is **not** dumped in Vell. If jam comes up, it is because
   Elowen packed some and Wren is eating it as scout's tax — a
-  business beat, not a flashback.
+  business beat, not a flashback. The sail-locker *sentence* (§1.3)
+  is a break, and it is allowed to happen here after hours. A
+  library is a legal place to finally look at someone.
+- Pelline in the doorway is gravity, not furniture (§1.2, §1.4).
+  If Maren is charting the west wall, Wren's stitch speeds up. Write
+  it.
 
 ---
 
-## 5. Integration with in-flight systems
+## 7. Integration with in-flight systems
 
 Do not wait for #22 / #23 to merge to author beats. Do not rewrite
 them. Plug in.
 
-### 5.1 Cutscene queue — PR #22 (`cursor/leviathan-audit-fixes-342a`)
+### 7.1 Cutscene queue — PR #22 (`cursor/leviathan-audit-fixes-342a`)
 
 **What #22 already fixes.** `playScene` dedupes queued lines by
 `who|text` prefix so biome-enter double-fires don't stack.
@@ -781,7 +1108,7 @@ If a new teardown is added in #22, beat code should listen for
 `leviathan:cutscene:end` / `:skip` (the events #23 already
 subscribes to) rather than patching `endCutscene` again.
 
-### 5.2 Voice acting spike — PR #23 (`cursor/voice-acting-spike-1167`)
+### 7.2 Voice acting spike — PR #23 (`cursor/voice-acting-spike-1167`)
 
 **What #23 already is.** `leviathan/js/voice/voice-map.js` maps
 `speakerId` + `lineKey` → `{ text, src, placeholder }`. Runtime
@@ -831,7 +1158,7 @@ The #23 smoke should grow a case: Vell visit 1 silence →
 `who` from the same beat source. Actors never receive a script that
 is just `text`. The strap line without subtext is a different line.
 
-### 5.3 Wren lineKeys (seed)
+### 7.3 Wren lineKeys (seed)
 
 Stable keys, harbor + camps + Vell. Text must match in-game copy
 until the evented path lands.
@@ -848,39 +1175,49 @@ until the evented path lands.
 | `wren.vell_g_01` | visit 1 hook |
 | `wren.vell_manifest_01` | visit 2 |
 | `wren.vell_not_g_01` | story bomb |
-| `wren.vell_crack_01` | earned crack-open |
+| `wren.vell_crack_01` | earned crack-open (`rising`) |
+| `wren.break_devotion_01` | post-faint / low-HP vow (`fierce`) |
+| `wren.break_look_01` | sail-locker sentence (`raw`) |
 
-Do not voice every ambient bark in the first pass. Map the reveals
-and the refrain. Unmapped barks stay silent no-ops, which is
-correct for kettle chatter.
+Do not voice every ambient bark in the first pass. Map the reveals,
+the refrain, and the **break** lines — those are the takes a
+player will replay. Unmapped kettle chatter stays a silent no-op.
 
 ---
 
-## 6. Implementation order (when we write code)
+## 8. Implementation order (when we write code)
 
 This document is the spec. When a cycle picks it up:
 
 1. **`playBeats` adapter** on top of `playScene` + `#dlgBiz` +
    `pauseMs` timers that die in `drainScenes` / cutscene skip. No
-   new queue.
+   new queue. Carry `heat` / `delivery` on the beat even if the
+   runtime only uses them for voice events at first.
 2. **Voice-map fields** `delivery` / `subtext`; observer ignores
-   `#dlgBiz` and empty/em-dash `#dlgText`.
+   `#dlgBiz` and empty/em-dash `#dlgText`. Map the refrain and the
+   **break** lineKeys (`wren.break_*`) — not only harbor greets.
 3. **Vell interior** as a small `MAPS.vell` (home-sized, like
-   `173`'s captain's house). Interactables from the table in 4.1.
-   Flags listed in 2.2. Visit 1 authored exactly as 2.3.
+   `173`'s captain's house). Interactables from the table in 6.1.
+   Flags listed in 4.2. Visit 1 authored exactly as 4.3, with
+   entrance business (§2.2) before anyone lectures.
 4. **Visits 2–3 + ambient deck.** Then the armed bomb as a
-   `L.cutscenes.play` id `vellBomb`.
+   `L.cutscenes.play` id `vellBomb`. Author `vellCrack` (`rising`)
+   and at least one §1.3 `break` in the same cycle — do not ship
+   a library with no pulse.
 5. **Smoke:** visit 1 is 5 boxes, one flag, no lore dump; SKIP
    mid-silence leaves no letterbox and no oscillator; SAVE mid-visit
    does not replay the reveal if the flag committed; unmapped
-   kettle bark does not blip.
+   kettle bark does not blip; a `heat: "break"` line plays
+   `delivery: "raw"`/`"fierce"` and does not placeholder-blip a
+   silence that follows.
 
 Do not start by voicing camps 1–6. They already play. Vell is the
-proof the format is livable.
+proof the format is livable — including that a room can make the
+player's chest tight.
 
 ---
 
-## 7. Authoring checklist (print this above a scene)
+## 9. Authoring checklist (print this above a scene)
 
 - [ ] 3–6 beats, counting silence and business.
 - [ ] At most one reveal, gated on a `P.q.scenes` key &lt; 40 chars.
@@ -892,8 +1229,14 @@ proof the format is livable.
 - [ ] `lineKey` + `speakerId` set for spoken beats; omitted for
       silence / business-only.
 - [ ] Wren does not explain the deep. She confirms a key, names a
-      bag, or tells the kettle.
+      bag, or tells the kettle — unless this is a `break`, in which
+      she talks to the captain.
 - [ ] No romance meter, no greyed choice, no "Wren +1/10 to unlock."
+- [ ] If this is a relationship scene: name its `heat`. If it is
+      `banked` forever, it is unfinished. If it `break`s, it is
+      unmistakable (devotion, jealousy, vulnerability) and one-shot.
+- [ ] First beat is presence: business, silhouette, the prop in
+      hand — not a biography.
 - [ ] SKIP / menu / biome: silence cannot outlive the room.
 
 If a draft fails two of these, it is not a Vell scene yet. It is
